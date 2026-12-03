@@ -1215,5 +1215,74 @@
       window.renderApp();
     })();
   </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      onSnapshot,
+      query,
+      orderBy
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC6ZFAolvBCoc-ZD8SpclibVwapl3TLJ70",
+      authDomain: "bilancio-familiare-39bd4.firebaseapp.com",
+      projectId: "bilancio-familiare-39bd4",
+      storageBucket: "bilancio-familiare-39bd4.firebasestorage.app",
+      messagingSenderId: "320243941396",
+      appId: "1:320243941396:web:a1e162baf572bb1bd6a701",
+      measurementId: "G-GV32S3W16V"
+    };
+
+    try {
+      const app = initializeApp(firebaseConfig);
+      const db = getFirestore(app);
+
+      onSnapshot(doc(db, "impostazioni", "principale"), (snap) => {
+        if (!snap.exists()) return;
+        const dati = snap.data() || {};
+        if (typeof dati.saldoIniziale === "number" && !Number.isNaN(dati.saldoIniziale)) {
+          window.__appState.saldoIniziale = Number(dati.saldoIniziale);
+        }
+        if (Array.isArray(dati.categoriePersonalizzate)) {
+          const mergeCat = Array.from(new Set([
+            ...(window.__appState.categoriePersonalizzate || []),
+            ...dati.categoriePersonalizzate.filter((c) => typeof c === "string" && c.trim() !== "")
+          ]));
+          window.__appState.categoriePersonalizzate = mergeCat;
+        }
+        window.renderApp();
+      }, () => {});
+
+      onSnapshot(query(collection(db, "movimenti"), orderBy("data", "desc")), (snapshot) => {
+        if (snapshot.empty) return;
+        const cloudMov = snapshot.docs.map((d) => {
+          const item = d.data() || {};
+          return {
+            id: d.id,
+            tipo: item.tipo === "entrata" ? "entrata" : "uscita",
+            utente: item.utente || "Andrea",
+            categoria: item.categoria || "Altro",
+            importo: Number(item.importo || 0),
+            data: String(item.data || "").slice(0, 10),
+            descrizione: item.descrizione || ""
+          };
+        }).filter((m) => m.importo > 0);
+
+        if (cloudMov.length > 0) {
+          const localiSolo = (window.__appState.movimenti || []).filter((m) => String(m.id || "").startsWith("mov_"));
+          const idsCloud = new Set(cloudMov.map((m) => m.id));
+          const uniti = [...cloudMov, ...localiSolo.filter((m) => !idsCloud.has(m.id))];
+          window.__appState.movimenti = uniti;
+          window.renderApp();
+        }
+      }, () => {});
+    } catch (err) {
+      console.error("Lettura cloud opzionale non attiva:", err);
+    }
+  </script>
 </body>
 </html>
