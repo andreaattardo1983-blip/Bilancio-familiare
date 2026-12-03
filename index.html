@@ -524,6 +524,17 @@
         }
       }
 
+      function eliminaMovimentoPerId(movId) {
+        if (!movId) return;
+        const attuali = Array.isArray(window.__appState.movimenti) ? window.__appState.movimenti : [];
+        window.__appState.movimenti = attuali.filter((m) => String(m.id) !== String(movId));
+        salvaStatoLocale(window.__appState);
+        if (typeof window.eliminaMovimentoCloud === "function") {
+          window.eliminaMovimentoCloud(movId);
+        }
+        window.renderApp();
+      }
+
       const statoIniziale = caricaStatoLocale();
       window.__appState = {
         movimenti: statoIniziale.movimenti,
@@ -671,7 +682,18 @@
                       <p class="font-bold text-stone-800 truncate">${v.descrizione || cat}</p>
                       <p class="text-[10px] text-stone-500">${formattaDataIt(v.data)} · ${v.utente || "Andrea"}</p>
                     </div>
-                    <span class="font-extrabold text-stone-900 shrink-0">${eur.format(Number(v.importo || 0))}</span>
+                    <div class="flex items-center gap-2 shrink-0">
+                      <span class="font-extrabold text-stone-900">${eur.format(Number(v.importo || 0))}</span>
+                      <button
+                        type="button"
+                        data-delete-mov-id="${String(v.id || "").replace(/"/g, "&quot;")}"
+                        title="Elimina voce"
+                        aria-label="Elimina voce"
+                        class="delete-mov-btn w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 flex items-center justify-center text-xs font-extrabold transition cursor-pointer"
+                      >
+                        ✕
+                      </button>
+                    </div>
                   </div>
                 `).join("")}
               </div>`
@@ -711,6 +733,14 @@
             const catNome = entry[0];
             window.__appState.categoriaEspansa = window.__appState.categoriaEspansa === catNome ? null : catNome;
             window.renderApp();
+          });
+        });
+
+        container.querySelectorAll(".delete-mov-btn[data-delete-mov-id]").forEach((btn) => {
+          btn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const movId = btn.getAttribute("data-delete-mov-id");
+            eliminaMovimentoPerId(movId);
           });
         });
       }
@@ -1079,6 +1109,7 @@
       getFirestore,
       collection,
       doc,
+      deleteDoc,
       onSnapshot,
       query,
       orderBy
@@ -1125,6 +1156,15 @@
     try {
       const app = initializeApp(firebaseConfig);
       const db = getFirestore(app);
+
+      window.eliminaMovimentoCloud = async function (movId) {
+        if (!movId || String(movId).startsWith("mov_")) return;
+        try {
+          await deleteDoc(doc(db, "movimenti", String(movId)));
+        } catch (err) {
+          console.error("Eliminazione cloud non riuscita:", err);
+        }
+      };
 
       onSnapshot(doc(db, "impostazioni", "principale"), (snap) => {
         if (!snap.exists()) return;
