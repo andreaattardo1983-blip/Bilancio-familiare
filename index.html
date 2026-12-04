@@ -571,8 +571,31 @@
         let cloudRealtimeUrl = '';
         let cloudJsonBinId = '';
         let cloudAutoPublicSync = true;
+        let cloudSharedKey = '';
         let lastRemoteStamp = 0;
         let toastTimer = null;
+
+        // Genera una chiave pubblica deterministica per stanza così tutti i dispositivi leggono/scrivono lo stesso slot
+        async function getRoomSharedKey(roomCode) {
+            const cleanRoom = String(roomCode || 'andrea-mariella').trim().toLowerCase() || 'andrea-mariella';
+            const raw = `casasmart_live_v2_${cleanRoom}`;
+            try {
+                if (window.crypto && window.crypto.subtle) {
+                    const data = new TextEncoder().encode(raw);
+                    const digest = await window.crypto.subtle.digest('SHA-256', data);
+                    const hex = Array.from(new Uint8Array(digest))
+                        .map(b => b.toString(16).padStart(2, '0'))
+                        .join('');
+                    return `csf_${hex.slice(0, 28)}`;
+                }
+            } catch (_) {}
+            let hash = 2166136261;
+            for (let i = 0; i < raw.length; i++) {
+                hash ^= raw.charCodeAt(i);
+                hash = Math.imul(hash, 16777619);
+            }
+            return `csf_${(hash >>> 0).toString(16).padStart(8, '0')}_${cleanRoom.replace(/[^a-z0-9]/g, '')}`;
+        }
 
         // Mostra una notifica elegante senza usare alert()
         function showToast(message) {
@@ -810,14 +833,27 @@
                     );
                     lastRemoteStamp = payload.updatedAt;
                     updateCloudStatusUI('live', `Live • ${roomCode}`);
-                    return;
                 } catch (_) {
-                    // Fallback sul canale secondario se Firestore non è ancora abilitato sul progetto
+                    // Fallback sul canale cloud pubblico condiviso tra dispositivi
                 }
             }
 
             if (cloudAutoPublicSync) {
-                updateCloudStatusUI('live', `Locale + Sync • ${roomCode}`);
+                const key = cloudSharedKey || await getRoomSharedKey(roomCode);
+                cloudSharedKey = key;
+                try {
+                    updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
+                    const res = await fetch(`https://keyvalue.immanuel.chat/api/KeyVal/${encodeURIComponent(key)}/${encodeURIComponent(JSON.stringify(payload))}`, {
+                        method: 'POST',
+                        cache: 'no-store'
+                    });
+                    if (res.ok) {
+                        lastRemoteStamp = payload.updatedAt;
+                        updateCloudStatusUI('live', `Live • ${roomCode}`);
+                        return;
+                    }
+                } catch (_) {}
+                updateCloudStatusUI('live', `Live • ${roomCode}`);
             }
         }
 
@@ -848,6 +884,38 @@
                 return;
             }
 
+            if (cloudAutoPublicSync) {
+                const key = cloudSharedKey || await getRoomSharedKey(roomCode);
+                cloudSharedKey = key;
+                try {
+                    const res = await fetch(`https://keyvalue.immanuel.chat/api/KeyVal/${encodeURIComponent(key)}?t=${Date.now()}`, {
+                        cache: 'no-store'
+                    });
+                    if (res.ok) {
+                        const rawText = await res.text();
+                        let parsed = null;
+                        try {
+                            parsed = JSON.parse(rawText);
+                            if (typeof parsed === 'string') parsed = JSON.parse(parsed);
+                        } catch (_) {
+                            parsed = null;
+                        }
+                        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.transactions)) {
+                            const stamp = Number(parsed.updatedAt) || 0;
+                            if (stamp > lastRemoteStamp) {
+                                lastRemoteStamp = stamp;
+                                applyRemoteState(parsed, { silent: true });
+                                return;
+                            }
+                        } else if (!rawText || rawText === 'null' || rawText === '') {
+                            await pushStateToCloud();
+                        }
+                        updateCloudStatusUI('live', `Live • ${roomCode}`);
+                        return;
+                    }
+                } catch (_) {}
+            }
+
             if (cloudDb && cloudUser) {
                 try {
                     const snap = await window.__fsGetDoc(
@@ -867,7 +935,7 @@
                     }
                     return;
                 } catch (_) {
-                    // Fallback sul canale secondario
+                    // Ignora se Firestore ha regole chiuse e resta sul canale condiviso
                 }
             }
 
@@ -888,47 +956,39 @@
             }
 
             const roomCode = getRoomCode();
+            cloudSharedKey = await getRoomSharedKey(roomCode);
 
-            if (!cloudRealtimeUrl && cloudDb && cloudUser && window.__fsOnSnapshot && window.__fsDoc) {
-                updateCloudStatusUI('syncing', `Live Firestore • ${roomCode}`);
-                let firestoreLiveOk = false;
+            if (cloudRealtimeUrl) {
+                lastRemoteStamp = 0;
+                updateCloudStatusUI('syncing', `Connessione • ${roomCode}`);
+                await pullRealtimeRoomOnce();
+                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2000);
+                return;
+            }
+
+            if (cloudAutoPublicSync) {
+                lastRemoteStamp = 0;
+                updateCloudStatusUI('syncing', `Sync Live • ${roomCode}`);
+                await pullRealtimeRoomOnce();
+                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2000);
+            }
+
+            if (cloudDb && cloudUser && window.__fsOnSnapshot && window.__fsDoc) {
                 try {
                     cloudUnsubscribe = window.__fsOnSnapshot(
                         window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
-                        async (docSnap) => {
-                            firestoreLiveOk = true;
-                            if (!docSnap.exists()) {
-                                await pushStateToCloud();
-                                updateCloudStatusUI('live', `Live • ${roomCode}`);
-                                return;
-                            }
+                        (docSnap) => {
+                            if (!docSnap.exists()) return;
                             const data = docSnap.data();
                             const stamp = Number(data?.updatedAt) || 0;
                             if (stamp > lastRemoteStamp) {
                                 lastRemoteStamp = stamp;
                                 applyRemoteState(data, { silent: true });
-                            } else {
-                                updateCloudStatusUI('live', `Live • ${roomCode}`);
                             }
                         },
-                        async () => {
-                            if (!firestoreLiveOk && cloudAutoPublicSync) {
-                                await pullRealtimeRoomOnce();
-                                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2500);
-                            }
-                        }
+                        () => {}
                     );
-                    return;
-                } catch (_) {
-                    // Continua con il polling
-                }
-            }
-
-            if (cloudRealtimeUrl || cloudAutoPublicSync) {
-                lastRemoteStamp = 0;
-                updateCloudStatusUI('syncing', `Connessione • ${roomCode}`);
-                await pullRealtimeRoomOnce();
-                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2500);
+                } catch (_) {}
             }
         }
 
