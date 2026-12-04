@@ -275,42 +275,53 @@
         </main>
 
         <!-- ==================== PAGINA 2: CATEGORIE & CONFRONTO ==================== -->
-        <section id="page-categories" class="hidden space-y-4">
-            <div class="bg-white text-stone-900 border border-stone-200/90 rounded-3xl p-4 sm:p-6 space-y-5 shadow-2xl">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 uppercase">
-                        Categorie &amp; Voci Registrate
-                    </h2>
-                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
-                        Tocca una categoria per aprire o chiudere le operazioni, modificarle o eliminarle
-                    </p>
+        <section id="page-categories" class="hidden space-y-3 sm:space-y-4">
+            <div class="panel-3d border rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-4 sm:space-y-5">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <h2 class="text-base sm:text-xl font-extrabold tracking-wider text-cyan-200 uppercase">
+                            Categorie &amp; Voci Registrate
+                        </h2>
+                        <p class="text-[11px] sm:text-xs text-sky-200/75 mt-0.5">
+                            Tocca una categoria per aprire o chiudere le operazioni, modificarle o eliminarle
+                        </p>
+                    </div>
+                    <span id="categories-tx-badge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-extrabold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35 tabular-nums">
+                        0 voci
+                    </span>
                 </div>
 
-                <!-- Selettore USC / ENT -->
-                <div class="inline-flex bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
+                <!-- Selettore USC / ENT in stile 3D -->
+                <div class="inline-flex bg-slate-950/90 p-1 rounded-2xl border border-cyan-500/30 shadow-inner">
                     <button
                         type="button"
                         id="filter-type-expense"
-                        class="px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-rose-600 text-white shadow-sm transition"
+                        style="--btn-depth: #9f1239;"
+                        class="btn-3d px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-gradient-to-b from-rose-500 to-rose-600 text-white transition"
                     >
                         USC
                     </button>
                     <button
                         type="button"
                         id="filter-type-income"
-                        class="px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-stone-600 hover:text-stone-900 transition"
+                        class="px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition"
                     >
                         ENT
                     </button>
                 </div>
 
-                <!-- Diagramma a Torta + Ripartizione -->
-                <div class="bg-stone-50/90 border border-stone-200/80 rounded-2xl p-4 sm:p-5">
+                <!-- Mini KPI 3D sintetici per il tipo selezionato -->
+                <div id="category-kpis-strip" class="grid grid-cols-3 gap-2 sm:gap-3">
+                    <!-- Popolato dinamicamente via JS -->
+                </div>
+
+                <!-- Diagramma a Torta + Ripartizione in stile cyber-glass 3D -->
+                <div class="bg-slate-950/75 border border-cyan-500/30 rounded-2xl p-3.5 sm:p-5 shadow-[inset_0_1px_0_rgba(125,211,252,0.18)]">
                     <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+                        <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-cyan-300/90 uppercase">
                             Diagramma a Torta Categorie
                         </span>
-                        <span id="pie-total-label" class="text-sm font-extrabold text-rose-600 tabular-nums">
+                        <span id="pie-total-label" class="text-xs sm:text-sm font-extrabold text-rose-400 tabular-nums drop-shadow-[0_0_6px_rgba(251,113,133,0.4)]">
                             Totale: 0,00 €
                         </span>
                     </div>
@@ -325,14 +336,14 @@
                 </div>
             </div>
 
-            <!-- Pannello Confronto Periodi a scomparsa posizionato sotto -->
-            <div class="bg-white text-stone-900 border border-stone-200/90 rounded-3xl p-4 sm:p-6 space-y-4 shadow-2xl">
+            <!-- Pannello Confronto Periodi 3D a scomparsa posizionato sotto -->
+            <div class="panel-3d border rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-4">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-base sm:text-lg font-extrabold text-stone-900 uppercase">
+                        <h3 class="text-sm sm:text-lg font-extrabold tracking-wide text-amber-200 uppercase">
                             Confronto Periodi
                         </h3>
-                        <p class="text-xs text-stone-500">
+                        <p class="text-[11px] sm:text-xs text-sky-200/75">
                             Confronta entrate, uscite e saldo netto tra mesi, anni o periodi
                         </p>
                     </div>
@@ -340,20 +351,21 @@
                         type="button"
                         id="toggle-compare-panel-btn"
                         aria-expanded="false"
-                        class="px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-stone-900 text-white hover:bg-stone-800 transition flex items-center gap-1.5"
+                        style="--btn-depth: #0284c7;"
+                        class="btn-3d px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-500 text-slate-950 border border-cyan-200/60 flex items-center gap-1.5"
                     >
                         <span id="toggle-compare-label">Apri Confronto</span>
                         <span id="toggle-compare-arrow">▼</span>
                     </button>
                 </div>
 
-                <div id="compare-collapsible-body" class="hidden space-y-4 pt-2 border-t border-stone-200/70">
+                <div id="compare-collapsible-body" class="hidden space-y-4 pt-3 border-t border-cyan-500/25">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-stone-600">Modalità confronto:</span>
-                        <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200">
-                            <button type="button" data-compare-mode="range" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white">Dal–Al vs Dal–Al</button>
-                            <button type="button" data-compare-mode="month" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600">Mese</button>
-                            <button type="button" data-compare-mode="year" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600">Anno</button>
+                        <span class="text-xs font-bold text-sky-200">Modalità confronto:</span>
+                        <div class="inline-flex bg-slate-950/90 p-1 rounded-xl border border-cyan-500/30">
+                            <button type="button" data-compare-mode="range" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950">Dal–Al vs Dal–Al</button>
+                            <button type="button" data-compare-mode="month" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Mese</button>
+                            <button type="button" data-compare-mode="year" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Anno</button>
                         </div>
                     </div>
 
@@ -1261,14 +1273,14 @@
 
             if (totalLabel) {
                 totalLabel.textContent = `Totale: ${formatEuro(total)}`;
-                totalLabel.className = `text-sm font-extrabold tabular-nums ${isIncome ? 'text-emerald-700' : 'text-rose-600'}`;
+                totalLabel.className = `text-xs sm:text-sm font-extrabold tabular-nums ${isIncome ? 'text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.4)]' : 'text-rose-400 drop-shadow-[0_0_6px_rgba(251,113,133,0.4)]'}`;
             }
 
             if (!container) return;
 
             if (!groups.length || total <= 0) {
                 container.innerHTML = `
-                    <div class="w-full py-6 text-center text-xs text-stone-500">
+                    <div class="w-full py-6 text-center text-xs text-sky-200/70">
                         Nessuna ${isIncome ? 'entrata' : 'uscita'} registrata da mostrare nel diagramma.
                     </div>
                 `;
@@ -1276,8 +1288,8 @@
             }
 
             const palette = isIncome
-                ? ['#059669', '#10b981', '#34d399', '#0d9488', '#65a30d', '#16a34a']
-                : ['#e11d48', '#f43f5e', '#fb7185', '#d97706', '#ea580c', '#be123c'];
+                ? ['#10b981', '#34d399', '#2dd4bf', '#38bdf8', '#a3e635', '#4ade80']
+                : ['#f43f5e', '#fb7185', '#f59e0b', '#38bdf8', '#e879f9', '#fb923c'];
 
             const radius = 54;
             const circumference = 2 * Math.PI * radius;
@@ -1306,79 +1318,110 @@
                 const color = palette[idx % palette.length];
                 const pctText = ((g.total / total) * 100).toFixed(1).replace('.', ',');
                 return `
-                    <div class="flex items-center justify-between gap-3 text-xs">
+                    <div class="flex items-center justify-between gap-3 text-xs bg-slate-900/70 border border-white/10 rounded-xl px-2.5 py-1.5">
                         <span class="flex items-center gap-2 min-w-0">
-                            <span class="w-3 h-3 rounded-full shrink-0" style="background:${color}"></span>
-                            <span class="font-semibold text-stone-800 truncate">${g.icon} ${escapeHtml(g.name)}</span>
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}; box-shadow: 0 0 8px ${color};"></span>
+                            <span class="font-bold text-slate-100 truncate">${g.icon} ${escapeHtml(g.name)}</span>
                         </span>
-                        <span class="font-bold text-stone-600 tabular-nums shrink-0">${pctText}%</span>
+                        <span class="font-extrabold text-cyan-200 tabular-nums shrink-0">${pctText}%</span>
                     </div>
                 `;
             }).join('');
 
             container.innerHTML = `
-                <svg width="136" height="136" viewBox="0 0 136 136" class="shrink-0">
-                    <circle cx="68" cy="68" r="${radius}" fill="transparent" stroke="#e7e5e4" stroke-width="22" />
+                <svg width="136" height="136" viewBox="0 0 136 136" class="shrink-0 drop-shadow-[0_0_12px_rgba(56,189,248,0.28)]">
+                    <circle cx="68" cy="68" r="${radius}" fill="transparent" stroke="#1e293b" stroke-width="22" />
                     ${circlesSvg}
                 </svg>
-                <div class="flex-1 w-full space-y-2">
+                <div class="flex-1 w-full space-y-1.5">
                     ${legendHtml}
                 </div>
             `;
         }
 
-        // Renderizza l'elenco unico espandibile con linea orizzontale e totale a destra
+        // Renderizza l'elenco unico espandibile con linea orizzontale, info extra 3D e totale a destra
         function renderCategoriesAccordion() {
             const listEl = document.getElementById('categories-accordion-list');
+            const kpiEl = document.getElementById('category-kpis-strip');
+            const badgeEl = document.getElementById('categories-tx-badge');
             if (!listEl) return;
 
             const isIncome = activeCategoryFilterType === 'income';
             const groups = groupTransactionsByCategory(activeCategoryFilterType);
             const grandTotal = groups.reduce((acc, g) => acc + g.total, 0);
+            const totalItemsCount = groups.reduce((acc, g) => acc + g.items.length, 0);
+            const avgPerTx = totalItemsCount > 0 ? grandTotal / totalItemsCount : 0;
+
+            if (badgeEl) {
+                badgeEl.textContent = `${totalItemsCount} ${totalItemsCount === 1 ? 'voce' : 'voci'} • ${groups.length} cat.`;
+            }
+
+            if (kpiEl) {
+                kpiEl.innerHTML = `
+                    <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-2.5 sm:p-3 shadow-inner">
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-300/75">Categorie</p>
+                        <p class="text-sm sm:text-lg font-extrabold text-cyan-200 tabular-nums mt-0.5">${groups.length}</p>
+                    </div>
+                    <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-2.5 sm:p-3 shadow-inner">
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-300/75">Operazioni</p>
+                        <p class="text-sm sm:text-lg font-extrabold text-amber-200 tabular-nums mt-0.5">${totalItemsCount}</p>
+                    </div>
+                    <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-2.5 sm:p-3 shadow-inner">
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-300/75">Media Voce</p>
+                        <p class="text-sm sm:text-lg font-extrabold ${isIncome ? 'text-emerald-300' : 'text-rose-300'} tabular-nums mt-0.5 truncate">${formatEuro(avgPerTx)}</p>
+                    </div>
+                `;
+            }
 
             renderCategoryPieChart(groups, grandTotal);
 
             if (!groups.length) {
                 listEl.innerHTML = `
-                    <div class="text-center py-8 text-sm text-stone-500 bg-stone-50 rounded-2xl border border-stone-200/70">
+                    <div class="text-center py-8 text-xs sm:text-sm text-sky-200/70 bg-slate-950/70 rounded-2xl border border-dashed border-cyan-500/30">
                         Nessuna voce registrata per ${isIncome ? 'le entrate' : 'le uscite'}.
                     </div>
                 `;
                 return;
             }
 
-            const barFillClass = isIncome ? 'bg-emerald-600' : 'bg-rose-600';
-            const barTrackClass = isIncome ? 'bg-emerald-100' : 'bg-rose-100';
-            const totalColorClass = isIncome ? 'text-emerald-700' : 'text-rose-600';
+            const barFillClass = isIncome
+                ? 'bg-gradient-to-r from-emerald-500 to-teal-300 shadow-[0_0_10px_rgba(52,211,153,0.5)]'
+                : 'bg-gradient-to-r from-rose-500 to-amber-400 shadow-[0_0_10px_rgba(251,113,133,0.5)]';
+            const barTrackClass = 'bg-slate-800/90 border border-white/10';
+            const totalColorClass = isIncome ? 'text-emerald-300' : 'text-rose-300';
 
             listEl.innerHTML = groups.map(group => {
                 const isOpen = expandedCategoryNames.has(group.name);
-                const widthPct = grandTotal > 0 ? Math.max(4, Math.min(100, (group.total / grandTotal) * 100)) : 0;
+                const pct = grandTotal > 0 ? (group.total / grandTotal) * 100 : 0;
+                const widthPct = grandTotal > 0 ? Math.max(4, Math.min(100, pct)) : 0;
+                const pctLabel = pct.toFixed(0) + '%';
 
                 const itemsHtml = group.items
                     .slice()
                     .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
                     .map(tx => `
-                        <div class="flex items-center justify-between gap-2 py-2.5 px-3 bg-white rounded-xl border border-stone-200/70">
+                        <div class="flex items-center justify-between gap-2 py-2 px-3 bg-slate-900/95 rounded-xl border border-cyan-500/20">
                             <div class="min-w-0">
-                                <p class="text-xs sm:text-sm font-bold text-stone-900 tabular-nums">
+                                <p class="text-xs sm:text-sm font-extrabold text-white tabular-nums">
                                     ${formatEuro(tx.amount)}
-                                    <span class="text-xs font-medium text-stone-500 ml-1.5">${escapeHtml(tx.date || '')}</span>
+                                    <span class="text-[11px] font-medium text-sky-300/75 ml-1.5">${escapeHtml(tx.date || '')}</span>
                                 </p>
-                                ${tx.note ? `<p class="text-xs text-stone-600 truncate mt-0.5">${escapeHtml(tx.note)}</p>` : ''}
+                                ${tx.note ? `<p class="text-[11px] text-slate-300 truncate mt-0.5">${escapeHtml(tx.note)}</p>` : ''}
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
                                 <button
                                     type="button"
                                     data-edit-tx-id="${tx.id}"
-                                    class="edit-tx-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-800 hover:bg-stone-200 transition"
+                                    style="--btn-depth: #1e293b;"
+                                    class="btn-3d edit-tx-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-cyan-200 border border-cyan-500/30 hover:bg-slate-700 transition"
                                 >
                                     Modifica
                                 </button>
                                 <button
                                     type="button"
                                     data-del-tx-id="${tx.id}"
-                                    class="del-tx-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition"
+                                    style="--btn-depth: #881337;"
+                                    class="btn-3d del-tx-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/40 hover:bg-rose-600 hover:text-white transition"
                                 >
                                     Elimina
                                 </button>
@@ -1387,28 +1430,31 @@
                     `).join('');
 
                 return `
-                    <div class="bg-stone-50/75 border border-stone-200/90 rounded-2xl overflow-hidden transition">
+                    <div style="border-bottom: 2px solid rgba(56, 189, 248, 0.28);" class="bg-slate-900/85 border border-cyan-500/25 rounded-2xl overflow-hidden shadow-[0_8px_18px_-10px_rgba(0,0,0,0.75)] transition">
                         <button
                             type="button"
                             data-toggle-cat="${escapeHtml(group.name)}"
-                            class="accordion-cat-btn w-full p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-stone-100/70 transition"
+                            class="accordion-cat-btn w-full p-3 sm:p-4 flex items-center justify-between gap-2.5 text-left hover:bg-slate-800/70 transition"
                         >
-                            <div class="flex items-center gap-2 min-w-0 w-36 sm:w-44 shrink-0">
-                                <span class="text-xs text-stone-400 font-bold">${isOpen ? '▼' : '▶'}</span>
-                                <span class="text-base">${group.icon}</span>
-                                <span class="font-bold text-sm text-stone-900 truncate">${escapeHtml(group.name)}</span>
+                            <div class="flex items-center gap-1.5 min-w-0 w-32 sm:w-44 shrink-0">
+                                <span class="text-[10px] text-cyan-400 font-extrabold">${isOpen ? '▼' : '▶'}</span>
+                                <span class="text-sm sm:text-base">${group.icon}</span>
+                                <div class="min-w-0">
+                                    <p class="font-extrabold text-xs sm:text-sm text-white truncate">${escapeHtml(group.name)}</p>
+                                    <p class="text-[10px] text-sky-300/70 tabular-nums">${group.items.length} ${group.items.length === 1 ? 'voce' : 'voci'} • ${pctLabel}</p>
+                                </div>
                             </div>
 
                             <div class="flex-1 h-2.5 rounded-full overflow-hidden ${barTrackClass}">
                                 <div class="h-full rounded-full ${barFillClass} transition-all duration-300" style="width:${widthPct.toFixed(1)}%"></div>
                             </div>
 
-                            <span class="text-sm sm:text-base font-extrabold tabular-nums shrink-0 ${totalColorClass}">
+                            <span class="text-xs sm:text-base font-extrabold tabular-nums shrink-0 ${totalColorClass}">
                                 ${formatEuro(group.total)}
                             </span>
                         </button>
 
-                        ${isOpen ? `<div class="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-stone-200/70 bg-stone-100/50">${itemsHtml}</div>` : ''}
+                        ${isOpen ? `<div class="px-3 pb-3 pt-2 space-y-2 border-t border-cyan-500/20 bg-slate-950/70">${itemsHtml}</div>` : ''}
                     </div>
                 `;
             }).join('');
@@ -1492,6 +1538,71 @@
             const defaultPrevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
             const defaultPrevYear = String((Number(currentYear) || 2026) - 1);
 
+            const formatPctDelta = (curr, prev) => {
+                if (prev === 0) return curr === 0 ? '0%' : (curr > 0 ? '+100%' : '−100%');
+                const pct = ((curr - prev) / Math.abs(prev)) * 100;
+                return `${pct > 0 ? '+' : ''}${pct.toFixed(1).replace('.', ',')}%`;
+            };
+
+            const renderTwoPeriodResults = (title1, p1, title2, p2, expLabel, netLabel) => {
+                const diffExp = p2.exp - p1.exp;
+                const diffNet = p2.net - p1.net;
+                const pctExp = formatPctDelta(p2.exp, p1.exp);
+
+                resultEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2 shadow-inner">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-extrabold text-cyan-200 truncate">${escapeHtml(title1)}</p>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 tabular-nums">${p1.count} op.</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-400 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-300 tabular-nums">${formatEuro(p1.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-400 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-300 tabular-nums">${formatEuro(p1.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-white/10">
+                                <span class="text-slate-300 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${p1.net >= 0 ? 'text-emerald-300' : 'text-rose-300'} tabular-nums">${formatEuro(p1.net)}</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/80 border border-amber-400/30 rounded-2xl p-3.5 space-y-2 shadow-inner">
+                            <div class="flex items-center justify-between gap-2">
+                                <p class="text-xs font-extrabold text-amber-200 truncate">${escapeHtml(title2)}</p>
+                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25 tabular-nums">${p2.count} op.</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-400 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-300 tabular-nums">${formatEuro(p2.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-400 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-300 tabular-nums">${formatEuro(p2.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-white/10">
+                                <span class="text-slate-300 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${p2.net >= 0 ? 'text-emerald-300' : 'text-rose-300'} tabular-nums">${formatEuro(p2.net)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-sky-200">${expLabel} <span class="text-[11px] text-cyan-300/80 tabular-nums">(${pctExp})</span></span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-300' : 'text-rose-300'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                        </div>
+                        <div class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-3 flex items-center justify-between gap-2">
+                            <span class="text-xs font-bold text-sky-200">${netLabel}</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
+                        </div>
+                    </div>
+                `;
+            };
+
             if (compareMode === 'range') {
                 const aFromDefault = document.getElementById('cmp-a-from')?.value || `${currentMonth}-01`;
                 const aToDefault = document.getElementById('cmp-a-to')?.value || today;
@@ -1500,30 +1611,30 @@
 
                 controlsEl.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
                 controlsEl.innerHTML = `
-                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2.5">
-                        <p class="text-xs font-extrabold text-stone-800 uppercase tracking-wide">Periodo 1</p>
+                    <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2.5">
+                        <p class="text-xs font-extrabold text-cyan-300 uppercase tracking-wide">Periodo 1</p>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label for="cmp-a-from" class="block text-[11px] font-bold text-stone-600 mb-1">Dal</label>
-                                <input id="cmp-a-from" type="date" value="${aFromDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                                <label for="cmp-a-from" class="block text-[11px] font-bold text-sky-200/80 mb-1">Dal</label>
+                                <input id="cmp-a-from" type="date" value="${aFromDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
                             </div>
                             <div>
-                                <label for="cmp-a-to" class="block text-[11px] font-bold text-stone-600 mb-1">Al</label>
-                                <input id="cmp-a-to" type="date" value="${aToDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                                <label for="cmp-a-to" class="block text-[11px] font-bold text-sky-200/80 mb-1">Al</label>
+                                <input id="cmp-a-to" type="date" value="${aToDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
                             </div>
                         </div>
                     </div>
 
-                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2.5">
-                        <p class="text-xs font-extrabold text-stone-800 uppercase tracking-wide">Periodo 2</p>
+                    <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-3.5 space-y-2.5">
+                        <p class="text-xs font-extrabold text-amber-300 uppercase tracking-wide">Periodo 2</p>
                         <div class="grid grid-cols-2 gap-2">
                             <div>
-                                <label for="cmp-b-from" class="block text-[11px] font-bold text-stone-600 mb-1">Dal</label>
-                                <input id="cmp-b-from" type="date" value="${bFromDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                                <label for="cmp-b-from" class="block text-[11px] font-bold text-sky-200/80 mb-1">Dal</label>
+                                <input id="cmp-b-from" type="date" value="${bFromDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
                             </div>
                             <div>
-                                <label for="cmp-b-to" class="block text-[11px] font-bold text-stone-600 mb-1">Al</label>
-                                <input id="cmp-b-to" type="date" value="${bToDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                                <label for="cmp-b-to" class="block text-[11px] font-bold text-sky-200/80 mb-1">Al</label>
+                                <input id="cmp-b-to" type="date" value="${bToDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
                             </div>
                         </div>
                     </div>
@@ -1540,64 +1651,23 @@
 
                 const calcPeriod = (fromD, toD) => {
                     const match = t => (!fromD || (t.date || '') >= fromD) && (!toD || (t.date || '') <= toD);
-                    const inc = state.transactions.filter(t => t.type === 'income' && match(t)).reduce((s, t) => s + t.amount, 0);
-                    const exp = state.transactions.filter(t => t.type === 'expense' && match(t)).reduce((s, t) => s + t.amount, 0);
-                    return { inc, exp, net: inc - exp };
+                    const matched = state.transactions.filter(match);
+                    const inc = matched.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                    const exp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                    return { inc, exp, net: inc - exp, count: matched.length };
                 };
 
                 const p1 = calcPeriod(aFrom, aTo);
                 const p2 = calcPeriod(bFrom, bTo);
-                const diffExp = p2.exp - p1.exp;
-                const diffNet = p2.net - p1.net;
-
-                resultEl.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                            <p class="text-xs font-extrabold text-stone-800">Periodo 1 (${escapeHtml(aFrom || '...')} → ${escapeHtml(aTo || '...')})</p>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-700 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(p1.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-600 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(p1.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
-                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${p1.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(p1.net)}</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                            <p class="text-xs font-extrabold text-stone-800">Periodo 2 (${escapeHtml(bFrom || '...')} → ${escapeHtml(bTo || '...')})</p>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-700 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(p2.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-600 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(p2.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
-                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${p2.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(p2.net)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between">
-                            <span class="text-xs font-bold text-amber-950">Differenza Uscite (P2 − P1)</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
-                        </div>
-                        <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3 flex items-center justify-between">
-                            <span class="text-xs font-bold text-stone-700">Differenza Netto (P2 − P1)</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
-                        </div>
-                    </div>
-                `;
+                renderTwoPeriodResults(
+                    `Periodo 1 (${aFrom || '...'} → ${aTo || '...'})`,
+                    p1,
+                    `Periodo 2 (${bFrom || '...'} → ${bTo || '...'})`,
+                    p2,
+                    'Differenza Uscite (P2 − P1)',
+                    'Differenza Netto (P2 − P1)'
+                );
             } else if (compareMode === 'month') {
-                // Raccoglie i mesi presenti nelle operazioni più i mesi standard per selezione rapida
                 const monthSet = new Set([currentMonth, defaultPrevMonth]);
                 for (const t of state.transactions) {
                     if (/^\d{4}-\d{2}/.test(String(t.date || ''))) {
@@ -1618,19 +1688,19 @@
 
                 controlsEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
                 controlsEl.innerHTML = `
-                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-month-a" class="block text-xs font-extrabold text-stone-800 uppercase">Mese 1</label>
-                        <select id="cmp-month-a" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                    <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-month-a" class="block text-xs font-extrabold text-cyan-300 uppercase">Mese 1</label>
+                        <select id="cmp-month-a" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
                             ${buildMonthOptions(monthAVal)}
                         </select>
-                        <input id="cmp-month-a-custom" type="month" value="${monthAVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                        <input id="cmp-month-a-custom" type="month" value="${monthAVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
                     </div>
-                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-month-b" class="block text-xs font-extrabold text-stone-800 uppercase">Mese 2</label>
-                        <select id="cmp-month-b" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                    <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-month-b" class="block text-xs font-extrabold text-amber-300 uppercase">Mese 2</label>
+                        <select id="cmp-month-b" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
                             ${buildMonthOptions(monthBVal)}
                         </select>
-                        <input id="cmp-month-b-custom" type="month" value="${monthBVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                        <input id="cmp-month-b-custom" type="month" value="${monthBVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
                     </div>
                 `;
 
@@ -1666,62 +1736,21 @@
                 const mB = customB.value || selectB.value || currentMonth;
 
                 const calcMonth = (ym) => {
-                    const inc = state.transactions.filter(t => t.type === 'income' && (t.date || '').startsWith(ym)).reduce((s, t) => s + t.amount, 0);
-                    const exp = state.transactions.filter(t => t.type === 'expense' && (t.date || '').startsWith(ym)).reduce((s, t) => s + t.amount, 0);
-                    return { inc, exp, net: inc - exp };
+                    const matched = state.transactions.filter(t => (t.date || '').startsWith(ym));
+                    const inc = matched.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                    const exp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                    return { inc, exp, net: inc - exp, count: matched.length };
                 };
 
-                const resA = calcMonth(mA);
-                const resB = calcMonth(mB);
-                const diffExp = resB.exp - resA.exp;
-                const diffNet = resB.net - resA.net;
-
-                resultEl.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                            <p class="text-xs font-extrabold text-stone-800">Mese 1 (${escapeHtml(mA)})</p>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-700 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resA.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-600 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resA.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
-                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${resA.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resA.net)}</span>
-                            </div>
-                        </div>
-                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                            <p class="text-xs font-extrabold text-stone-800">Mese 2 (${escapeHtml(mB)})</p>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-700 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resB.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-600 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resB.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
-                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${resB.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resB.net)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between">
-                            <span class="text-xs font-bold text-amber-950">Differenza Uscite (M2 − M1)</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
-                        </div>
-                        <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3 flex items-center justify-between">
-                            <span class="text-xs font-bold text-stone-700">Differenza Netto (M2 − M1)</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
-                        </div>
-                    </div>
-                `;
+                renderTwoPeriodResults(
+                    `Mese 1 (${mA})`,
+                    calcMonth(mA),
+                    `Mese 2 (${mB})`,
+                    calcMonth(mB),
+                    'Differenza Uscite (M2 − M1)',
+                    'Differenza Netto (M2 − M1)'
+                );
             } else {
-                // Modalità Anno: confronto tra Anno 1 e Anno 2 con elenco anni + input numerico libero
                 const yearSet = new Set([currentYear, defaultPrevYear]);
                 for (const t of state.transactions) {
                     if (/^\d{4}-\d{2}-\d{2}/.test(String(t.date || ''))) {
@@ -1742,19 +1771,19 @@
 
                 controlsEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
                 controlsEl.innerHTML = `
-                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-year-a-select" class="block text-xs font-extrabold text-stone-800 uppercase">Anno 1</label>
-                        <select id="cmp-year-a-select" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                    <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-year-a-select" class="block text-xs font-extrabold text-cyan-300 uppercase">Anno 1</label>
+                        <select id="cmp-year-a-select" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
                             ${buildYearOptions(yearAVal)}
                         </select>
-                        <input id="cmp-year-a" type="number" min="2000" max="2099" value="${yearAVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                        <input id="cmp-year-a" type="number" min="2000" max="2099" value="${yearAVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
                     </div>
-                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-year-b-select" class="block text-xs font-extrabold text-stone-800 uppercase">Anno 2</label>
-                        <select id="cmp-year-b-select" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                    <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-year-b-select" class="block text-xs font-extrabold text-amber-300 uppercase">Anno 2</label>
+                        <select id="cmp-year-b-select" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
                             ${buildYearOptions(yearBVal)}
                         </select>
-                        <input id="cmp-year-b" type="number" min="2000" max="2099" value="${yearBVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                        <input id="cmp-year-b" type="number" min="2000" max="2099" value="${yearBVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
                     </div>
                 `;
 
@@ -1790,60 +1819,20 @@
                 const yB = String(inpB.value || selB.value || currentYear);
 
                 const calcYear = (yr) => {
-                    const inc = state.transactions.filter(t => t.type === 'income' && (t.date || '').startsWith(yr)).reduce((s, t) => s + t.amount, 0);
-                    const exp = state.transactions.filter(t => t.type === 'expense' && (t.date || '').startsWith(yr)).reduce((s, t) => s + t.amount, 0);
-                    return { inc, exp, net: inc - exp };
+                    const matched = state.transactions.filter(t => (t.date || '').startsWith(yr));
+                    const inc = matched.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
+                    const exp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
+                    return { inc, exp, net: inc - exp, count: matched.length };
                 };
 
-                const resA = calcYear(yA);
-                const resB = calcYear(yB);
-                const diffExp = resB.exp - resA.exp;
-                const diffNet = resB.net - resA.net;
-
-                resultEl.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                            <p class="text-xs font-extrabold text-stone-800">Anno 1 (${escapeHtml(yA)})</p>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-700 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resA.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-600 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resA.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
-                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${resA.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resA.net)}</span>
-                            </div>
-                        </div>
-                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
-                            <p class="text-xs font-extrabold text-stone-800">Anno 2 (${escapeHtml(yB)})</p>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-700 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resB.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-600 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resB.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
-                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${resB.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resB.net)}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between">
-                            <span class="text-xs font-bold text-amber-950">Differenza Uscite (A2 − A1)</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
-                        </div>
-                        <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3 flex items-center justify-between">
-                            <span class="text-xs font-bold text-stone-700">Differenza Netto (A2 − A1)</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
-                        </div>
-                    </div>
-                `;
+                renderTwoPeriodResults(
+                    `Anno 1 (${yA})`,
+                    calcYear(yA),
+                    `Anno 2 (${yB})`,
+                    calcYear(yB),
+                    'Differenza Uscite (A2 − A1)',
+                    'Differenza Netto (A2 − A1)'
+                );
             }
         }
 
