@@ -490,13 +490,15 @@
         const DEFAULT_ROOM_CODE = 'andrea-mariella';
 
         const DEFAULT_QUICK_COMMANDS = [
-            { id: 'qc-spesa', label: 'Spesa', icon: '🛒', type: 'expense', amount: 52.55, note: 'Spesa alimentare' },
-            { id: 'qc-bolletta', label: 'Bolletta', icon: '💡', type: 'expense', amount: 40.00, note: 'Utenza domestica' },
-            { id: 'qc-casa', label: 'Casa', icon: '🏠', type: 'expense', amount: 0, note: 'Spese casa' },
-            { id: 'qc-auto', label: 'Auto', icon: '🚗', type: 'expense', amount: 0, note: 'Spese auto' },
-            { id: 'qc-svago', label: 'Svago', icon: '🎮', type: 'expense', amount: 0, note: 'Tempo libero' },
-            { id: 'qc-stipendio', label: 'Stipendio', icon: '💼', type: 'income', amount: 0, note: 'Accredito stipendio' },
-            { id: 'qc-extra', label: 'Extra', icon: '✨', type: 'income', amount: 0, note: 'Entrata extra' },
+            { id: 'qc-spesa', label: 'Spesa', icon: '🛒', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-bolletta', label: 'Bolletta', icon: '💡', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-casa', label: 'Casa', icon: '🏠', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-ristorante', label: 'Ristorante', icon: '🍕', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-aperitivo', label: 'Aperitivo', icon: '🥂', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-logopedista', label: 'Logopedista', icon: '🗣️', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-clinica-sale', label: 'Clinica del Sale', icon: '🧂', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-palestra-tom', label: 'Palestra Tommaso', icon: '🏋️', type: 'expense', amount: 0, note: '' },
+            { id: 'qc-entrata-mensile', label: 'Entrata Mensile', icon: '💰', type: 'income', amount: 0, note: '' },
         ];
 
         function inferCategoryIcon(name, type = 'expense') {
@@ -507,13 +509,17 @@
                 { keys: ['bolletta', 'luce', 'gas', 'acqua', 'corrente', 'enel', 'utenza', 'wifi', 'internet', 'telefono'], icon: '💡' },
                 { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'arredo', 'mobili', 'pulizie'], icon: '🏠' },
                 { keys: ['auto', 'benzina', 'carburante', 'diesel', 'gasolio', 'parcheggio', 'treno', 'bus', 'metro', 'moto'], icon: '🚗' },
-                { keys: ['svago', 'cinema', 'pizza', 'ristorante', 'bar', 'aperitivo', 'viaggio', 'vacanza', 'gioco'], icon: '🍕' },
-                { keys: ['farmacia', 'medico', 'medicina', 'salute', 'dentista', 'visita', 'ospedale'], icon: '🩺' },
+                { keys: ['aperitivo', 'cocktail', 'drink', 'brindisi'], icon: '🥂' },
+                { keys: ['ristorante', 'pizza', 'cena', 'pranzo', 'bar', 'trattoria', 'sushi'], icon: '🍕' },
+                { keys: ['logopedista', 'logopedia', 'terapia', 'linguaggio'], icon: '🗣️' },
+                { keys: ['clinica del sale', 'sale', 'grotta', 'haloterapia'], icon: '🧂' },
+                { keys: ['svago', 'cinema', 'viaggio', 'vacanza', 'gioco'], icon: '🎮' },
+                { keys: ['farmacia', 'medico', 'medicina', 'salute', 'dentista', 'visita', 'ospedale', 'clinica'], icon: '🩺' },
                 { keys: ['abbigliamento', 'vestiti', 'scarpe', 'moda', 'shopping', 'negozio'], icon: '👕' },
                 { keys: ['cane', 'gatto', 'animale', 'animali', 'veterinario'], icon: '🐾' },
                 { keys: ['scuola', 'universita', 'università', 'libri', 'corso', 'studio'], icon: '📚' },
                 { keys: ['stipendio', 'paga', 'busta', 'lavoro', 'cliente', 'fattura', 'compenso'], icon: '💼' },
-                { keys: ['bonus', 'rimborso', 'regalo', 'extra', 'entrata', 'dividendo'], icon: '💰' },
+                { keys: ['bonus', 'rimborso', 'regalo', 'extra', 'entrata', 'dividendo', 'mensile'], icon: '💰' },
             ];
             for (const rule of rules) {
                 if (rule.keys.some((k) => text.includes(k))) {
@@ -661,8 +667,8 @@
                 label: String(cmd.label || 'Categoria').trim() || 'Categoria',
                 icon: cmd.icon || inferCategoryIcon(cmd.label, cmd.type),
                 type: cmd.type === 'income' ? 'income' : 'expense',
-                amount: Number(cmd.amount) || 0,
-                note: cmd.note || String(cmd.label || 'Voce rapida'),
+                amount: 0,
+                note: '',
             }));
 
             return {
@@ -726,14 +732,16 @@
             try {
                 updateCloudStatusUI('syncing', `Sync • ${getRoomCode()}`);
                 const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'casasmart-finance';
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
                 const roomCode = getRoomCode();
                 const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'casasmart_rooms', roomCode);
                 await setDoc(docRef, {
                     roomCode,
                     selectedMonth: window.appState.selectedMonth || '2026-12',
                     initialBalance: Number(window.appState.initialBalance) || 0,
-                    quickCommands: Array.isArray(window.appState.quickCommands) ? window.appState.quickCommands : [],
+                    quickCommands: Array.isArray(window.appState.quickCommands)
+                        ? window.appState.quickCommands.map((c) => ({ ...c, amount: 0, note: '' }))
+                        : [],
                     customQuickCommands: [],
                     transactions: Array.isArray(window.appState.transactions) ? window.appState.transactions : [],
                     updatedAt: Date.now(),
@@ -753,7 +761,7 @@
             }
             try {
                 const { doc, onSnapshot, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'casasmart-finance';
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
                 const roomCode = getRoomCode();
                 const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'casasmart_rooms', roomCode);
 
@@ -799,11 +807,11 @@
                     : __firebase_config;
                 if (!firebaseConfig || !firebaseConfig.apiKey) return;
 
-                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
                 const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
                 const { getFirestore } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
 
-                const app = initializeApp(firebaseConfig);
+                const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
                 cloudAuth = getAuth(app);
                 cloudDb = getFirestore(app);
 
@@ -1008,6 +1016,17 @@
 
         function renderCategoriesSection() {
             const filterType = window.appState.categoryFilter === 'income' ? 'income' : 'expense';
+            const btnExp = document.getElementById('cat-filter-expense');
+            const btnInc = document.getElementById('cat-filter-income');
+            if (btnExp && btnInc) {
+                if (filterType === 'expense') {
+                    btnExp.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-rose-600 text-white';
+                    btnInc.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-stone-600 hover:text-stone-900';
+                } else {
+                    btnInc.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emerald-600 text-white';
+                    btnExp.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-stone-600 hover:text-stone-900';
+                }
+            }
             const txs = Array.isArray(window.appState.transactions) ? window.appState.transactions : [];
             const entries = groupTransactionsByCategory(txs, filterType);
             renderCategoryPieChart(entries, filterType);
@@ -1288,6 +1307,32 @@
             renderComparisonPanel();
         }
 
+        function setModalType(type) {
+            const nextType = type === 'income' ? 'income' : 'expense';
+            window.__modalType = nextType;
+            const btnExp = document.getElementById('modal-type-expense');
+            const btnInc = document.getElementById('modal-type-income');
+            if (btnExp && btnInc) {
+                if (nextType === 'expense') {
+                    btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer';
+                    btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
+                } else {
+                    btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer';
+                    btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
+                }
+            }
+        }
+
+        function closeMovementModal() {
+            const modal = document.getElementById('movement-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('movement-form')?.reset();
+            const editField = document.getElementById('movement-edit-id');
+            if (editField) editField.value = '';
+        }
+
         function openMovementModal(options = {}) {
             const modal = document.getElementById('movement-modal');
             if (!modal) return;
@@ -1295,9 +1340,9 @@
             const editId = options.editId || '';
             const type = options.type === 'income' ? 'income' : 'expense';
             const category = options.category || '';
-            const amount = options.amount ? String(options.amount) : '';
+            const amount = editId && options.amount ? String(options.amount) : '';
             const date = options.date || `${window.appState.selectedMonth || '2026-12'}-04`;
-            const note = options.note || '';
+            const note = editId ? (options.note || '') : '';
 
             document.getElementById('movement-edit-id').value = editId;
             document.getElementById('movement-modal-title').textContent = editId ? 'Modifica Operazione' : 'Nuova Operazione';
@@ -1309,28 +1354,8 @@
             setModalType(type);
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-        }
-
-        function closeMovementModal() {
-            const modal = document.getElementById('movement-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-        }
-
-        function setModalType(type) {
-            const nextType = type === 'income' ? 'income' : 'expense';
-            window.__modalType = nextType;
-            const btnExp = document.getElementById('modal-type-expense');
-            const btnInc = document.getElementById('modal-type-income');
-            if (!btnExp || !btnInc) return;
-
-            if (nextType === 'income') {
-                btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer';
-                btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
-            } else {
-                btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer';
-                btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
+            if (!editId) {
+                setTimeout(() => document.getElementById('movement-amount')?.focus(), 50);
             }
         }
 
@@ -1411,8 +1436,8 @@
                 openMovementModal({
                     type: cmd.type,
                     category: cmd.label,
-                    amount: Number(cmd.amount) > 0 ? cmd.amount : '',
-                    note: cmd.note || '',
+                    amount: '',
+                    note: '',
                 });
             });
 
@@ -1445,8 +1470,8 @@
                     label: name,
                     icon,
                     type,
-                    amount,
-                    note: name,
+                    amount: 0,
+                    note: '',
                 });
                 saveState(true);
                 renderQuickCommands();
