@@ -1,1220 +1,1618 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#A87B23" />
-  <title>CasaSmart Finance – Gold Card Familiare</title>
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ["Inter", "sans-serif"],
-            display: ["Plus Jakarta Sans", "sans-serif"]
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CasaSmart Finance — ANDREA & MARIELLA</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f6f4ef;
+            color: #1c1917;
+            overflow-x: hidden;
         }
-      }
-    };
-  </script>
-  <style>
-    body {
-      background-color: #faf8f3;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .gold-bank-card {
-      background: linear-gradient(125deg, #1f1a11 0%, #3a2d15 38%, #8a631b 76%, #c6983b 100%);
-      box-shadow: 0 16px 32px -12px rgba(58, 45, 21, 0.38);
-    }
-    .gold-chip {
-      background: linear-gradient(145deg, #f3d488 0%, #c89738 55%, #f6df9e 100%);
-    }
-    .gold-btn {
-      background: linear-gradient(135deg, #c99a3e 0%, #a87b23 100%);
-    }
-    .gold-btn:hover {
-      background: linear-gradient(135deg, #d4a648 0%, #b58528 100%);
-    }
-    .cat-chevron {
-      transition: transform 0.2s ease;
-    }
-    .cat-chevron.open {
-      transform: rotate(90deg);
-    }
-    /* Interruttore orizzontale Off (sinistra) / On (destra) */
-    .switch-track {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      width: 68px;
-      height: 28px;
-      border-radius: 9999px;
-      padding: 2px;
-      transition: background-color 0.2s ease, border-color 0.2s ease;
-      user-select: none;
-    }
-    .switch-thumb {
-      position: absolute;
-      top: 2px;
-      left: 2px;
-      width: 24px;
-      height: 24px;
-      border-radius: 9999px;
-      background-color: #ffffff;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
-      transition: transform 0.2s ease;
-      z-index: 2;
-    }
-    /* Sinistra = Uscite (posizione base), Destra = Entrate (traslazione a destra) */
-    .switch-track.is-right .switch-thumb {
-      transform: translateX(40px);
-    }
-  </style>
+        .font-display {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        }
+        .gold-card {
+            background: linear-gradient(135deg, #2b210d 0%, #5e4718 46%, #8f6b20 100%);
+            box-shadow: 0 18px 34px -14px rgba(43, 33, 13, 0.45);
+        }
+        .gold-shimmer {
+            background: radial-gradient(circle at 85% 18%, rgba(254, 240, 138, 0.24), transparent 52%);
+        }
+        .tab-panel {
+            display: none;
+        }
+        .tab-panel.active {
+            display: block;
+        }
+    </style>
 </head>
-<body class="text-stone-800 min-h-screen pb-24">
-  <div class="max-w-lg mx-auto px-4 pt-4 space-y-4">
-
-    <!-- VISTA 1: HOME -->
-    <main id="viewHome" class="space-y-4">
-
-      <!-- Gold Card Bancaria -->
-      <section class="gold-bank-card rounded-3xl p-5 text-white space-y-4 relative overflow-hidden border border-amber-300/30">
-        <div class="absolute -right-10 -bottom-10 w-40 h-40 rounded-full bg-amber-200/10 pointer-events-none"></div>
-
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <div class="gold-chip w-9 h-7 rounded-md border border-amber-100/60 shadow-inner"></div>
-            <span class="text-[10px] font-extrabold uppercase tracking-[0.22em] text-amber-200/95">Gold Card</span>
-          </div>
-          <span class="px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-white/10 text-amber-100 border border-amber-200/20">
-            Saldo Reale
-          </span>
-        </div>
-
-        <div class="pt-0.5">
-          <p class="text-[10px] uppercase tracking-widest text-amber-200/75 font-semibold">Saldo Disponibile</p>
-          <p id="kpiSaldo" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-amber-50 mt-0.5">€ 0,00</p>
-        </div>
-
-        <!-- Mini-widget Saldo Iniziale -->
-        <div class="bg-black/20 backdrop-blur-xs border border-amber-200/20 rounded-2xl p-2.5 flex items-center justify-between gap-2">
-          <label for="inputSaldoIniziale" class="text-[11px] font-semibold text-amber-100 shrink-0 pl-1">
-            Saldo iniziale (€)
-          </label>
-          <div class="flex items-center gap-1.5">
-            <input
-              id="inputSaldoIniziale"
-              type="number"
-              step="0.01"
-              placeholder="0.00"
-              class="w-24 px-2.5 py-1.5 rounded-xl bg-white text-stone-900 text-xs font-bold focus:outline-none focus:ring-2 focus:ring-amber-300"
-            />
-            <button
-              id="btnSalvaSaldo"
-              type="button"
-              class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-200 text-stone-950 text-xs font-extrabold transition cursor-pointer"
-            >
-              Salva
-            </button>
-          </div>
-        </div>
-
-        <div class="flex items-end justify-between pt-1 border-t border-amber-200/15">
-          <div>
-            <p class="text-[9px] uppercase tracking-widest text-amber-200/65">Intestatari Card</p>
-            <p class="font-display text-xs sm:text-sm font-extrabold tracking-wider text-amber-100 uppercase mt-0.5">
-              ANDREA &amp; MARIELLA
-            </p>
-          </div>
-          <div class="text-right">
-            <p id="etichettaMese" class="text-[10px] font-semibold text-amber-200/85 capitalize"></p>
-            <p id="kpiConteggioTotale" class="text-[10px] text-amber-200/70">0 voci</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Quadrato Entrate (+) / Uscite (−) -->
-      <section class="bg-white p-3.5 rounded-3xl border border-amber-200/70 shadow-xs space-y-3">
-        <div class="grid grid-cols-2 gap-3">
-          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-emerald-50 to-teal-50/70 border border-emerald-200/70 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800">Entrate</span>
-              <button
-                id="btnApriEntrata"
-                type="button"
-                title="Inserisci entrata"
-                class="w-7 h-7 rounded-xl bg-emerald-600 hover:bg-emerald-700 active:scale-95 text-white flex items-center justify-center font-extrabold text-base shadow-xs transition cursor-pointer"
-              >
-                +
-              </button>
-            </div>
-            <div>
-              <p id="kpiEntrate" class="font-display text-lg font-extrabold text-emerald-900 leading-tight">€ 0,00</p>
-              <p id="kpiConteggioEntrate" class="text-[10px] text-emerald-700">0 entrate</p>
-            </div>
-            <div class="bg-white/80 rounded-xl px-2 py-1 text-[10px] flex items-center justify-between border border-emerald-100">
-              <span class="text-stone-500">Mese</span>
-              <strong id="meseEntrate" class="font-bold text-emerald-800">€ 0,00</strong>
-            </div>
-          </div>
-
-          <div class="rounded-2xl p-3.5 bg-gradient-to-br from-rose-50 to-amber-50/50 border border-rose-200/70 flex flex-col justify-between gap-2">
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-rose-800">Uscite</span>
-              <button
-                id="btnApriUscita"
-                type="button"
-                title="Inserisci uscita"
-                class="w-7 h-7 rounded-xl bg-rose-600 hover:bg-rose-700 active:scale-95 text-white flex items-center justify-center font-extrabold text-base shadow-xs transition cursor-pointer"
-              >
-                −
-              </button>
-            </div>
-            <div>
-              <p id="kpiUscite" class="font-display text-lg font-extrabold text-rose-900 leading-tight">€ 0,00</p>
-              <p id="kpiConteggioUscite" class="text-[10px] text-rose-700">0 uscite</p>
-            </div>
-            <div class="bg-white/80 rounded-xl px-2 py-1 text-[10px] flex items-center justify-between border border-rose-100">
-              <span class="text-stone-500">Mese</span>
-              <strong id="meseUscite" class="font-bold text-rose-800">€ 0,00</strong>
-            </div>
-          </div>
-        </div>
-
-        <!-- Pannello Inserimento Integrato -->
-        <form id="formMovimento" class="hidden pt-2 border-t border-amber-200/70 space-y-3">
-          <div class="flex items-center justify-between">
-            <div class="flex items-center gap-2">
-              <span id="badgeTipoForm" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800">
-                Nuova Uscita (−)
-              </span>
-              <select id="tipo" class="text-xs font-bold bg-stone-100 border border-stone-200 rounded-xl px-2 py-1 text-stone-800">
-                <option value="uscita">Uscita (−)</option>
-                <option value="entrata">Entrata (+)</option>
-              </select>
-            </div>
-            <button id="btnChiudiForm" type="button" class="text-xs font-semibold text-stone-400 hover:text-stone-700 cursor-pointer">
-              Chiudi ✕
-            </button>
-          </div>
-
-          <div id="boxCategoriaUscita" class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 space-y-2">
-            <label for="inputCategoriaScritta" class="block text-xs font-extrabold text-amber-950">
-              Categoria spesa (scrivi o scegli)
-            </label>
-            <input
-              id="inputCategoriaScritta"
-              list="suggerimentiCategorie"
-              type="text"
-              placeholder="Es. Spesa, Bolletta, Clinica del Sale..."
-              class="w-full px-3 py-2.5 rounded-xl border border-amber-300 bg-white text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
-            />
-            <datalist id="suggerimentiCategorie"></datalist>
-          </div>
-
-          <div id="boxCategoriaEntrata" class="hidden space-y-1">
-            <label for="inputCategoriaEntrata" class="block text-[11px] font-semibold text-stone-600">
-              Categoria entrata
-            </label>
-            <input
-              id="inputCategoriaEntrata"
-              type="text"
-              value="Stipendio"
-              placeholder="Es. Stipendio, Quota Mensile..."
-              class="w-full px-3 py-2 rounded-xl border border-stone-200 bg-stone-50/70 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-400"
-            />
-          </div>
-
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="utente" class="block text-[11px] font-semibold text-stone-600 mb-1">Chi registra</label>
-              <select id="utente" class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400">
-                <option value="Andrea">Andrea</option>
-                <option value="Mariella">Mariella</option>
-                <option value="Tommaso">Tommaso</option>
-              </select>
-            </div>
-            <div>
-              <label for="data" class="block text-[11px] font-semibold text-stone-600 mb-1">Data</label>
-              <input id="data" type="date" required class="w-full px-3 py-2 rounded-xl border border-stone-200 text-sm bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-12 gap-2.5">
-            <div class="col-span-5">
-              <label for="importo" class="block text-[11px] font-semibold text-stone-600 mb-1">Importo (€)</label>
-              <input id="importo" type="number" step="0.01" min="0.01" required placeholder="0.00" class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm font-bold bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            </div>
-            <div class="col-span-7">
-              <label for="descrizione" class="block text-[11px] font-semibold text-stone-600 mb-1">Dettaglio / Voce</label>
-              <input id="descrizione" type="text" placeholder="Es. supermercato, luce..." class="w-full px-3 py-2.5 rounded-xl border border-stone-200 text-sm bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            </div>
-          </div>
-
-          <button type="submit" class="w-full py-3 rounded-2xl gold-btn text-white font-bold text-sm shadow-sm active:scale-[0.99] transition cursor-pointer">
-            Salva Voce
-          </button>
-        </form>
-      </section>
-
-      <!-- Comandi Rapidi + Aggiungi Nuova Categoria Rapida -->
-      <section id="sezioneComandiRapidi" class="bg-white p-4 rounded-3xl border border-amber-200/70 shadow-xs space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div id="headerComandiRapidi" class="cursor-pointer select-none group">
-            <h2 class="font-display text-xs font-extrabold uppercase tracking-wider text-amber-900 group-hover:text-amber-700 transition flex items-center gap-1.5">
-              <span>Comandi Rapidi</span>
-              <span id="badgeConteggioComandiRapidi" class="text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-amber-900"></span>
-            </h2>
-            <p class="text-[11px] text-stone-400">Tocca per compilare o aggiungi una categoria rapida</p>
-          </div>
-          <button
-            id="btnToggleNuovaCatRapida"
-            type="button"
-            class="px-3 py-1.5 rounded-xl text-xs font-extrabold bg-amber-100 hover:bg-amber-200/80 text-amber-950 border border-amber-200/80 transition cursor-pointer shrink-0"
-          >
-            + Categoria
-          </button>
-        </div>
-
-        <!-- Mini-form per aggiungere categorie rapide -->
-        <form id="formNuovaCatRapida" class="hidden bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 space-y-2.5">
-          <div class="grid grid-cols-12 gap-2">
-            <div class="col-span-3">
-              <label for="inputIconaCatRapida" class="block text-[10px] font-bold text-stone-600 mb-1">Icona</label>
-              <input
-                id="inputIconaCatRapida"
-                type="text"
-                maxlength="4"
-                value="🏷️"
-                class="w-full px-2 py-2 rounded-xl border border-amber-200 bg-white text-center text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
-              />
-            </div>
-            <div class="col-span-5">
-              <label for="inputNomeCatRapida" class="block text-[10px] font-bold text-stone-600 mb-1">Nome categoria</label>
-              <input
-                id="inputNomeCatRapida"
-                type="text"
-                required
-                placeholder="Es. Farmacia"
-                class="w-full px-2.5 py-2 rounded-xl border border-amber-200 bg-white text-xs font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
-              />
-            </div>
-            <div class="col-span-4">
-              <label for="selectTipoCatRapida" class="block text-[10px] font-bold text-stone-600 mb-1">Tipo</label>
-              <select
-                id="selectTipoCatRapida"
-                class="w-full px-2 py-2 rounded-xl border border-amber-200 bg-white text-xs font-bold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-400"
-              >
-                <option value="uscita">Uscita</option>
-                <option value="entrata">Entrata</option>
-              </select>
-            </div>
-          </div>
-          <div class="flex items-center justify-end gap-2">
-            <button id="btnAnnullaCatRapida" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold text-stone-500 hover:text-stone-800 cursor-pointer">
-              Annulla
-            </button>
-            <button type="submit" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold gold-btn text-white shadow-2xs cursor-pointer">
-              Salva Categoria
-            </button>
-          </div>
-        </form>
-
-        <div id="grigliaComandiRapidi" class="grid grid-cols-3 gap-2"></div>
-      </section>
-
-    </main>
-
-    <!-- VISTA 2: DIAGRAMMA PER CATEGORIA & CONFRONTO MESE/ANNO -->
-    <section id="viewVoci" class="hidden space-y-4">
-      <div class="bg-white p-4 rounded-3xl border border-amber-200/70 shadow-xs space-y-3.5">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="font-display text-base font-extrabold text-stone-900">Spese per Categoria</h2>
-            <p class="text-[11px] text-stone-500">Premi una categoria per mostrare o nascondere le spese</p>
-          </div>
-          <button id="btnResetFiltri" type="button" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200/70 transition cursor-pointer">
-            Azzera
-          </button>
-        </div>
-
-        <!-- Filtri Compatti + Tasto Confronto -->
-        <div class="flex items-center justify-between gap-2 flex-wrap">
-          <div class="flex items-center gap-2.5">
-            <button
-              id="btnInterruttoreCategorie"
-              type="button"
-              role="switch"
-              aria-checked="false"
-              aria-label="Sinistra Uscite, Destra Entrate"
-              class="switch-track bg-rose-600 border border-rose-700 cursor-pointer"
-            >
-              <span class="text-[9px] font-extrabold text-white/95 pl-1.5 pr-1 z-10">USC</span>
-              <span class="text-[9px] font-extrabold text-white/95 pl-1 pr-1.5 z-10">ENT</span>
-              <span class="switch-thumb"></span>
-            </button>
-            <div class="leading-tight">
-              <span id="etichettaInterruttoreTipo" class="block text-xs font-extrabold text-rose-800">Uscite (Sinistra)</span>
-              <span id="statoInterruttoreVisibilita" class="block text-[10px] text-stone-500">Sinistra = Uscite · Destra = Entrate</span>
-            </div>
-          </div>
-
-          <button
-            id="btnToggleConfronto"
-            type="button"
-            class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-100/90 hover:bg-amber-200/80 text-amber-950 border border-amber-200/80 transition cursor-pointer shrink-0"
-          >
-            ⚖️ Confronto
-          </button>
-        </div>
-
-        <!-- Linea Confronto Mese o Anno -->
-        <div id="pannelloConfronto" class="hidden pt-2 border-t border-amber-200/70 space-y-2">
-          <div class="flex items-center gap-2">
-            <select id="confrontoModoSelect" aria-label="Tipo confronto" class="px-2.5 py-1.5 rounded-xl border border-amber-300 bg-amber-50/70 text-xs font-extrabold text-amber-950 focus:outline-none focus:ring-2 focus:ring-amber-400 shrink-0">
-              <option value="mese">Mese</option>
-              <option value="anno">Anno</option>
-            </select>
-
-            <div id="campiConfrontoMese" class="flex-1 grid grid-cols-2 gap-1.5">
-              <input id="confrontoMeseA" type="month" aria-label="Mese A" class="w-full px-2 py-1.5 rounded-xl border border-stone-200 text-xs font-bold bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-              <input id="confrontoMeseB" type="month" aria-label="Mese B" class="w-full px-2 py-1.5 rounded-xl border border-stone-200 text-xs font-bold bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            </div>
-
-            <div id="campiConfrontoAnno" class="hidden flex-1 grid grid-cols-2 gap-1.5">
-              <input id="confrontoAnnoA" type="number" min="2000" max="2100" step="1" placeholder="Anno A" aria-label="Anno A" class="w-full px-2 py-1.5 rounded-xl border border-stone-200 text-xs font-bold bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-              <input id="confrontoAnnoB" type="number" min="2000" max="2100" step="1" placeholder="Anno B" aria-label="Anno B" class="w-full px-2 py-1.5 rounded-xl border border-stone-200 text-xs font-bold bg-stone-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-amber-400" />
-            </div>
-          </div>
-
-          <div id="risultatoConfrontoBox" class="rounded-2xl bg-amber-50/60 border border-amber-200/70 p-2.5 space-y-1.5 text-xs"></div>
-        </div>
-      </div>
-
-      <!-- Solo Diagramma per Categoria (le singole spese compaiono solo premendo la categoria e spariscono ricliccando) -->
-      <div class="bg-white p-4 rounded-3xl border border-amber-200/70 shadow-xs space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="font-display text-xs font-extrabold uppercase tracking-wider text-amber-900">Diagramma per Categoria</h3>
-          <span class="text-[10px] font-semibold text-stone-400">Premi una categoria</span>
-        </div>
-
-        <div id="diagrammaCategorieContainer" class="flex flex-col sm:flex-row items-center gap-4">
-          <p class="text-stone-400 text-xs py-2">Nessun dato da visualizzare nel diagramma</p>
-        </div>
-
-        <div id="dettaglioCategoriaSelezionata" class="space-y-2.5 text-xs"></div>
-      </div>
-    </section>
-
-  </div>
-
-  <!-- Barra in Basso per Cambiare Pagina -->
-  <nav id="barraCambioPagina" aria-label="Cambio pagina" class="fixed bottom-3 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-md z-40 bg-white/95 backdrop-blur-md border-2 border-amber-300/85 rounded-3xl p-1.5 shadow-lg">
-    <div class="grid grid-cols-2 gap-1.5">
-      <button type="button" data-tab="Home" class="nav-tab-btn w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-200/80 text-amber-950 font-extrabold text-xs transition cursor-pointer">
-        <span>💳</span>
-        <span>Card &amp; +/−</span>
-      </button>
-      <button type="button" data-tab="Voci" class="nav-tab-btn w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-50/70 text-stone-700 hover:text-stone-950 hover:bg-amber-100/70 font-bold text-xs transition cursor-pointer">
-        <span>🧾</span>
-        <span>Categorie &amp; Confronto</span>
-      </button>
+<body class="min-h-screen pb-28">
+    <!-- Toast di notifica -->
+    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
+        <div id="toast-text" class="px-4 py-2 rounded-2xl bg-stone-900 text-white text-xs sm:text-sm font-bold shadow-lg"></div>
     </div>
-  </nav>
 
-  <script>
-    (function () {
-      const STORAGE_KEY = "casasmart_preview_state_v1";
-      const eur = new Intl.NumberFormat("it-IT", { style: "currency", currency: "EUR" });
-
-      const oggi = new Date();
-      const annoCorr = oggi.getFullYear();
-      const meseCorr = String(oggi.getMonth() + 1).padStart(2, "0");
-      const oggiIso = `${annoCorr}-${meseCorr}-${String(oggi.getDate()).padStart(2, "0")}`;
-      const meseCorrenteStr = `${annoCorr}-${meseCorr}`;
-
-      const dtMesePrec = new Date(annoCorr, oggi.getMonth() - 1, 1);
-      const mesePrecStr = `${dtMesePrec.getFullYear()}-${String(dtMesePrec.getMonth() + 1).padStart(2, "0")}`;
-
-      const paletteColori = [
-        "#c99a3e",
-        "#be123c",
-        "#0f766e",
-        "#b45309",
-        "#4338ca",
-        "#15803d",
-        "#9333ea",
-        "#0369a1"
-      ];
-
-      const categorieBase = [
-        "Spesa",
-        "Bolletta",
-        "Quota Mensile",
-        "Clinica del Sale",
-        "Logopedista Tommy",
-        "Viaggi e Vacanze",
-        "Stipendio",
-        "Altro"
-      ];
-
-      const comandiRapidiBase = [
-        { id: "qr_spesa", icona: "🛒", etichetta: "Spesa", tipo: "uscita", categoria: "Spesa", descrizione: "Spesa alimentare" },
-        { id: "qr_bolletta", icona: "⚡", etichetta: "Bolletta", tipo: "uscita", categoria: "Bolletta", descrizione: "Bolletta casa" },
-        { id: "qr_quota", icona: "🏠", etichetta: "Quota", tipo: "uscita", categoria: "Quota Mensile", descrizione: "Quota mensile familiare" },
-        { id: "qr_sale", icona: "🧂", etichetta: "Clinica Sale", tipo: "uscita", categoria: "Clinica del Sale", descrizione: "Seduta Clinica del Sale" },
-        { id: "qr_logo", icona: "🗣️", etichetta: "Logopedista", tipo: "uscita", categoria: "Logopedista Tommy", descrizione: "Logopedista Tommaso" },
-        { id: "qr_entrata", icona: "💶", etichetta: "Entrata", tipo: "entrata", categoria: "Stipendio", descrizione: "Entrata familiare" }
-      ];
-
-      function creaDatiDemo() {
-        return {
-          saldoIniziale: 1200,
-          categoriePersonalizzate: [],
-          comandiRapidiExtra: [],
-          movimenti: [
-            { id: "d1", tipo: "entrata", utente: "Andrea", categoria: "Stipendio", importo: 2150, data: `${meseCorrenteStr}-02`, descrizione: "Stipendio mensile" },
-            { id: "d2", tipo: "uscita", utente: "Mariella", categoria: "Spesa", importo: 148.5, data: `${meseCorrenteStr}-05`, descrizione: "Supermercato settimanale" },
-            { id: "d3", tipo: "uscita", utente: "Andrea", categoria: "Bolletta", importo: 112.4, data: `${meseCorrenteStr}-08`, descrizione: "Luce e gas" },
-            { id: "d4", tipo: "uscita", utente: "Tommaso", categoria: "Logopedista Tommy", importo: 160, data: `${meseCorrenteStr}-10`, descrizione: "Sedute del mese" },
-            { id: "d5", tipo: "uscita", utente: "Mariella", categoria: "Clinica del Sale", importo: 90, data: `${meseCorrenteStr}-12`, descrizione: "Haloterapia" },
-            { id: "d6", tipo: "uscita", utente: "Andrea", categoria: "Spesa", importo: 185, data: `${mesePrecStr}-14`, descrizione: "Spesa mese scorso" },
-            { id: "d7", tipo: "uscita", utente: "Mariella", categoria: "Bolletta", importo: 134, data: `${mesePrecStr}-19`, descrizione: "Bolletta mese scorso" },
-            { id: "d8", tipo: "uscita", utente: "Andrea", categoria: "Viaggi e Vacanze", importo: 420, data: `${annoCorr - 1}-07-18`, descrizione: "Weekend estate anno scorso" }
-          ]
-        };
-      }
-
-      function caricaStatoLocale() {
-        try {
-          const grezzo = localStorage.getItem(STORAGE_KEY);
-          if (!grezzo) return creaDatiDemo();
-          const parsed = JSON.parse(grezzo);
-          if (!Array.isArray(parsed.movimenti)) return creaDatiDemo();
-          return {
-            saldoIniziale: Number(parsed.saldoIniziale || 0),
-            saldoInizialeBloccato: Boolean(parsed.saldoInizialeBloccato),
-            categoriePersonalizzate: Array.isArray(parsed.categoriePersonalizzate) ? parsed.categoriePersonalizzate : [],
-            comandiRapidiExtra: Array.isArray(parsed.comandiRapidiExtra) ? parsed.comandiRapidiExtra : [],
-            movimenti: parsed.movimenti
-          };
-        } catch (err) {
-          console.error("Errore lettura stato:", err);
-          return creaDatiDemo();
-        }
-      }
-
-      function salvaStatoLocale(stato) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify({
-            saldoIniziale: Number(stato.saldoIniziale || 0),
-            saldoInizialeBloccato: Boolean(stato.saldoInizialeBloccato),
-            categoriePersonalizzate: stato.categoriePersonalizzate || [],
-            comandiRapidiExtra: stato.comandiRapidiExtra || [],
-            movimenti: stato.movimenti || []
-          }));
-        } catch (err) {
-          console.error("Errore salvataggio stato:", err);
-        }
-      }
-
-      function eliminaMovimentoPerId(movId) {
-        if (!movId) return;
-        const attuali = Array.isArray(window.__appState.movimenti) ? window.__appState.movimenti : [];
-        window.__appState.movimenti = attuali.filter((m) => String(m.id) !== String(movId));
-        salvaStatoLocale(window.__appState);
-        if (typeof window.eliminaMovimentoCloud === "function") {
-          window.eliminaMovimentoCloud(movId);
-        }
-        window.renderApp();
-      }
-
-      const statoIniziale = caricaStatoLocale();
-      window.__appState = {
-        movimenti: statoIniziale.movimenti,
-        categoriePersonalizzate: statoIniziale.categoriePersonalizzate,
-        comandiRapidiExtra: statoIniziale.comandiRapidiExtra,
-        saldoIniziale: statoIniziale.saldoIniziale,
-        saldoInizialeBloccato: statoIniziale.saldoInizialeBloccato,
-        tabAttiva: "Home",
-        categoriaEspansa: null,
-        tipoFiltroCategorie: "uscita",
-        interruttoreCategorieOn: true,
-        confrontoAperto: false,
-        confrontoModo: "mese",
-        confrontoMeseA: meseCorrenteStr,
-        confrontoMeseB: mesePrecStr,
-        confrontoAnnoA: String(annoCorr),
-        confrontoAnnoB: String(annoCorr - 1)
-      };
-
-      const inputSaldoEl = document.getElementById("inputSaldoIniziale");
-      const dataInputEl = document.getElementById("data");
-      const formMovimentoEl = document.getElementById("formMovimento");
-      const tipoSelectEl = document.getElementById("tipo");
-      const badgeTipoEl = document.getElementById("badgeTipoForm");
-      const boxCatUscitaEl = document.getElementById("boxCategoriaUscita");
-      const boxCatEntrataEl = document.getElementById("boxCategoriaEntrata");
-      const inputCatScrittaEl = document.getElementById("inputCategoriaScritta");
-      const inputCatEntrataEl = document.getElementById("inputCategoriaEntrata");
-      const btnInterruttoreCatEl = document.getElementById("btnInterruttoreCategorie");
-      const btnResetFiltriEl = document.getElementById("btnResetFiltri");
-
-      if (dataInputEl && !dataInputEl.value) dataInputEl.value = oggiIso;
-
-      const etichettaMeseEl = document.getElementById("etichettaMese");
-      if (etichettaMeseEl) {
-        etichettaMeseEl.textContent = oggi.toLocaleDateString("it-IT", { month: "long", year: "numeric" });
-      }
-
-      const confrontoMeseAEl = document.getElementById("confrontoMeseA");
-      const confrontoMeseBEl = document.getElementById("confrontoMeseB");
-      const confrontoAnnoAEl = document.getElementById("confrontoAnnoA");
-      const confrontoAnnoBEl = document.getElementById("confrontoAnnoB");
-      const confrontoModoSelectEl = document.getElementById("confrontoModoSelect");
-
-      if (confrontoMeseAEl) confrontoMeseAEl.value = window.__appState.confrontoMeseA;
-      if (confrontoMeseBEl) confrontoMeseBEl.value = window.__appState.confrontoMeseB;
-      if (confrontoAnnoAEl) confrontoAnnoAEl.value = window.__appState.confrontoAnnoA;
-      if (confrontoAnnoBEl) confrontoAnnoBEl.value = window.__appState.confrontoAnnoB;
-      if (confrontoModoSelectEl) confrontoModoSelectEl.value = window.__appState.confrontoModo || "mese";
-
-      function formattaDataIt(isoStr) {
-        if (!isoStr || typeof isoStr !== "string") return "";
-        const parti = isoStr.split("-");
-        if (parti.length !== 3) return isoStr;
-        const dt = new Date(Number(parti[0]), Number(parti[1]) - 1, Number(parti[2]));
-        if (Number.isNaN(dt.getTime())) return isoStr;
-        return dt.toLocaleDateString("it-IT", { day: "2-digit", month: "short", year: "numeric" });
-      }
-
-      function formattaMeseIt(ymStr) {
-        if (!ymStr || !/^\d{4}-\d{2}$/.test(ymStr)) return ymStr || "";
-        const [y, m] = ymStr.split("-").map(Number);
-        const dt = new Date(y, m - 1, 1);
-        return dt.toLocaleDateString("it-IT", { month: "short", year: "numeric" });
-      }
-
-      function cambiaSchedaApp(tab) {
-        const targetTab = tab === "Voci" ? "Voci" : "Home";
-        window.__appState.tabAttiva = targetTab;
-
-        const viewHome = document.getElementById("viewHome");
-        const viewVoci = document.getElementById("viewVoci");
-
-        if (viewHome && viewVoci) {
-          if (targetTab === "Voci") {
-            viewHome.classList.add("hidden");
-            viewVoci.classList.remove("hidden");
-          } else {
-            viewHome.classList.remove("hidden");
-            viewVoci.classList.add("hidden");
-          }
-        }
-
-        document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
-          const isAttivo = btn.getAttribute("data-tab") === targetTab;
-          btn.className = isAttivo
-            ? "nav-tab-btn w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-200/80 text-amber-950 font-extrabold text-xs transition cursor-pointer"
-            : "nav-tab-btn w-full flex items-center justify-center gap-2 py-2.5 px-3 rounded-2xl bg-amber-50/70 text-stone-700 hover:text-stone-950 hover:bg-amber-100/70 font-bold text-xs transition cursor-pointer";
-        });
-
-        window.scrollTo({ top: 0, behavior: "smooth" });
-      }
-
-      window.aggiornaSuggerimentiCategorie = function () {
-        const datalist = document.getElementById("suggerimentiCategorie");
-        if (!datalist) return;
-        const unite = Array.from(new Set([
-          ...categorieBase,
-          ...(window.__appState.categoriePersonalizzate || []),
-          ...(window.__appState.movimenti || []).map((m) => m.categoria).filter(Boolean)
-        ]));
-        datalist.innerHTML = unite.map((cat) => `<option value="${String(cat).replace(/"/g, "&quot;")}"></option>`).join("");
-      };
-
-      function renderDiagrammaCategorie(ordinati, totaleFiltrato) {
-        const container = document.getElementById("diagrammaCategorieContainer");
-        const dettaglioEl = document.getElementById("dettaglioCategoriaSelezionata");
-        if (!container || !dettaglioEl) return;
-
-        dettaglioEl.innerHTML = "";
-
-        if (!window.__appState.interruttoreCategorieOn) {
-          container.innerHTML = `<p class="text-stone-400 text-xs py-2">Interruttore disattivato</p>`;
-          return;
-        }
-
-        if (!ordinati || ordinati.length === 0 || totaleFiltrato <= 0) {
-          container.innerHTML = `<p class="text-stone-400 text-xs py-2">Nessun dato da visualizzare nel diagramma</p>`;
-          return;
-        }
-
-        const raggio = 42;
-        const circonferenza = 2 * Math.PI * raggio;
-        let offsetAccumulato = 0;
-
-        const cerchiSvg = ordinati.map(([cat, dati], idx) => {
-          const quota = dati.totale / totaleFiltrato;
-          const lunghezzaArco = quota * circonferenza;
-          const colore = paletteColori[idx % paletteColori.length];
-          const circle = `<circle cx="54" cy="54" r="${raggio}" fill="transparent" stroke="${colore}" stroke-width="14" stroke-dasharray="${lunghezzaArco} ${circonferenza}" stroke-dashoffset="${-offsetAccumulato}" transform="rotate(-90 54 54)" />`;
-          offsetAccumulato += lunghezzaArco;
-          return circle;
-        }).join("");
-
-        const legendaHtml = ordinati.map(([cat, dati], idx) => {
-          const colore = paletteColori[idx % paletteColori.length];
-          const pct = ((dati.totale / totaleFiltrato) * 100).toFixed(1);
-          const isAperta = window.__appState.categoriaEspansa === cat;
-
-          const vociHtml = isAperta
-            ? `<div class="mt-2 pt-2 border-t border-amber-200/70 space-y-1.5">
-                ${dati.voci.slice().reverse().map((v) => `
-                  <div class="flex items-center justify-between gap-2 bg-white rounded-xl px-2.5 py-2 border border-amber-100">
-                    <div class="min-w-0">
-                      <p class="font-bold text-stone-800 truncate">${v.descrizione || cat}</p>
-                      <p class="text-[10px] text-stone-500">${formattaDataIt(v.data)} · ${v.utente || "Andrea"}</p>
-                    </div>
-                    <div class="flex items-center gap-2 shrink-0">
-                      <span class="font-extrabold text-stone-900">${eur.format(Number(v.importo || 0))}</span>
-                      <button
-                        type="button"
-                        data-delete-mov-id="${String(v.id || "").replace(/"/g, "&quot;")}"
-                        title="Elimina voce"
-                        aria-label="Elimina voce"
-                        class="delete-mov-btn w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200/80 flex items-center justify-center text-xs font-extrabold transition cursor-pointer"
-                      >
-                        ✕
-                      </button>
-                    </div>
-                  </div>
-                `).join("")}
-              </div>`
-            : "";
-
-          return `
-            <div class="rounded-2xl border ${isAperta ? "border-amber-400 bg-amber-50/70" : "border-amber-200/70 bg-amber-50/35"} p-2.5 transition">
-              <button type="button" data-cat-index="${idx}" class="cat-toggle-btn w-full flex items-center justify-between gap-2 text-left cursor-pointer">
-                <span class="flex items-center gap-2 min-w-0">
-                  <span class="cat-chevron text-stone-500 text-xs ${isAperta ? "open" : ""}">▸</span>
-                  <span class="w-3 h-3 rounded-full shrink-0" style="background-color:${colore}"></span>
-                  <span class="font-bold text-stone-800 truncate">${cat}</span>
-                  <span class="text-[10px] text-stone-500 shrink-0">(${pct}%)</span>
+    <!-- Contenuto principale -->
+    <div class="max-w-2xl mx-auto px-3.5 sm:px-5 pt-4 sm:pt-6 space-y-4">
+        <!-- Intestazione con stato cloud e selezione mese -->
+        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
+                <span class="font-display text-xs sm:text-sm font-extrabold tracking-tight text-stone-800 truncate">
+                    ANDREA & MARIELLA
                 </span>
-                <span class="font-extrabold text-stone-900 shrink-0">${eur.format(dati.totale)}</span>
-              </button>
-              ${vociHtml}
+                <span id="cloud-status-label" class="text-[11px] font-bold text-stone-500 truncate">
+                    Locale • andrea-mariella
+                </span>
             </div>
-          `;
-        }).join("");
+            <div class="flex items-center gap-1.5">
+                <button
+                    id="prev-month-btn"
+                    type="button"
+                    aria-label="Mese precedente"
+                    class="w-7 h-7 rounded-xl bg-white border border-stone-200/90 text-stone-700 font-bold text-xs flex items-center justify-center hover:bg-stone-50 cursor-pointer"
+                >
+                    ‹
+                </button>
+                <span id="current-month-badge" class="px-2.5 py-1 rounded-xl bg-white border border-stone-200/90 text-xs font-extrabold text-stone-800">
+                    Dicembre 2026
+                </span>
+                <button
+                    id="next-month-btn"
+                    type="button"
+                    aria-label="Mese successivo"
+                    class="w-7 h-7 rounded-xl bg-white border border-stone-200/90 text-stone-700 font-bold text-xs flex items-center justify-center hover:bg-stone-50 cursor-pointer"
+                >
+                    ›
+                </button>
+            </div>
+        </div>
 
-        container.innerHTML = `
-          <div class="flex items-center justify-center shrink-0">
-            <svg width="108" height="108" viewBox="0 0 108 108" aria-hidden="true">
-              <circle cx="54" cy="54" r="${raggio}" fill="transparent" stroke="#f3ead5" stroke-width="14" />
-              ${cerchiSvg}
-            </svg>
-          </div>
-          <div class="flex-1 w-full space-y-2">${legendaHtml}</div>
-        `;
+        <!-- Barra Stanza Cloud in tempo reale tra dispositivi -->
+        <div class="rounded-2xl bg-white/95 border border-stone-200/80 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
+            <div class="flex items-center gap-2 min-w-0">
+                <span class="font-extrabold text-stone-700 shrink-0">☁️ Stanza Cloud:</span>
+                <input
+                    id="cloud-room-input"
+                    type="text"
+                    value="andrea-mariella"
+                    aria-label="Codice stanza cloud"
+                    class="w-36 sm:w-44 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                >
+            </div>
+            <div class="flex items-center gap-1.5">
+                <button
+                    id="cloud-connect-btn"
+                    type="button"
+                    class="px-3 py-1 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-[11px] cursor-pointer"
+                >
+                    Collega / Sync
+                </button>
+            </div>
+        </div>
 
-        container.querySelectorAll(".cat-toggle-btn[data-cat-index]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-cat-index"));
-            const entry = ordinati[idx];
-            if (!entry) return;
-            const catNome = entry[0];
-            window.__appState.categoriaEspansa = window.__appState.categoriaEspansa === catNome ? null : catNome;
-            window.renderApp();
-          });
-        });
+        <!-- SCHEDA 1: CARD & +/− -->
+        <section id="tab-card" class="tab-panel active space-y-4">
+            <!-- Gold Card -->
+            <div class="gold-card rounded-3xl p-5 sm:p-6 text-white relative overflow-hidden">
+                <div class="gold-shimmer absolute inset-0 pointer-events-none"></div>
+                <div class="relative z-10 flex items-start justify-between gap-3">
+                    <div>
+                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200/85">
+                            Disponibilità Attuale
+                        </p>
+                        <p id="card-available-balance" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">
+                            707,45 €
+                        </p>
+                    </div>
+                    <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold text-amber-100">
+                        GOLD CARD
+                    </span>
+                </div>
 
-        container.querySelectorAll(".delete-mov-btn[data-delete-mov-id]").forEach((btn) => {
-          btn.addEventListener("click", (e) => {
-            e.stopPropagation();
-            const movId = btn.getAttribute("data-delete-mov-id");
-            eliminaMovimentoPerId(movId);
-          });
-        });
-      }
+                <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex flex-wrap items-end justify-between gap-3 text-xs">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-wider text-amber-200/75">Intestatari</p>
+                        <p class="font-display font-extrabold tracking-wide text-sm text-white mt-0.5">
+                            ANDREA & MARIELLA
+                        </p>
+                    </div>
+                    <div class="text-right">
+                        <p class="text-[10px] uppercase tracking-wider text-amber-200/75">Saldo Iniziale</p>
+                        <button
+                            id="edit-initial-balance-btn"
+                            type="button"
+                            class="font-display font-extrabold text-sm text-amber-200 underline decoration-amber-300/60 underline-offset-4 hover:text-white cursor-pointer mt-0.5"
+                        >
+                            <span id="card-initial-balance">800,00 €</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
 
-      function renderConfrontoSpese() {
-        const pannello = document.getElementById("pannelloConfronto");
-        const boxRisultato = document.getElementById("risultatoConfrontoBox");
-        const campiMese = document.getElementById("campiConfrontoMese");
-        const campiAnno = document.getElementById("campiConfrontoAnno");
-        if (!pannello || !boxRisultato) return;
+            <!-- Riquadri Entrate (+) e Uscite (−) -->
+            <div class="grid grid-cols-2 gap-3">
+                <div class="rounded-3xl bg-emerald-50/90 border border-emerald-200/80 p-4 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Entrate</p>
+                            <p id="box-income-month" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">
+                                0,00 €
+                            </p>
+                        </div>
+                        <button
+                            id="quick-add-income-btn"
+                            type="button"
+                            aria-label="Aggiungi entrata"
+                            class="w-9 h-9 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg flex items-center justify-center shadow-sm cursor-pointer shrink-0"
+                        >
+                            +
+                        </button>
+                    </div>
+                    <p id="box-income-count" class="text-[11px] font-semibold text-emerald-700/80 mt-2">
+                        0 entrate nel mese
+                    </p>
+                </div>
 
-        const aperto = Boolean(window.__appState.confrontoAperto);
-        pannello.classList.toggle("hidden", !aperto);
-        if (!aperto) return;
+                <div class="rounded-3xl bg-rose-50/90 border border-rose-200/80 p-4 flex flex-col justify-between">
+                    <div class="flex items-start justify-between gap-2">
+                        <div>
+                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800">Uscite</p>
+                            <p id="box-expense-month" class="font-display text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">
+                                92,55 €
+                            </p>
+                        </div>
+                        <button
+                            id="quick-add-expense-btn"
+                            type="button"
+                            aria-label="Aggiungi uscita"
+                            class="w-9 h-9 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-lg flex items-center justify-center shadow-sm cursor-pointer shrink-0"
+                        >
+                            −
+                        </button>
+                    </div>
+                    <p id="box-expense-count" class="text-[11px] font-semibold text-rose-700/80 mt-2">
+                        2 uscite nel mese
+                    </p>
+                </div>
+            </div>
 
-        const modo = window.__appState.confrontoModo === "anno" ? "anno" : "mese";
-        const tipoConfronto = window.__appState.tipoFiltroCategorie === "entrata" ? "entrata" : "uscita";
-        const movimenti = (window.__appState.movimenti || []).filter((m) => m.tipo === tipoConfronto);
+            <!-- Comandi Rapidi -->
+            <div class="rounded-3xl bg-white border border-stone-200/80 p-4 sm:p-5 space-y-3 shadow-sm">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h2 class="font-display text-sm sm:text-base font-extrabold text-stone-900">
+                                COMANDI RAPIDI
+                            </h2>
+                            <span id="quick-commands-count" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">
+                                7
+                            </span>
+                        </div>
+                        <p class="text-xs text-stone-500 mt-0.5">
+                            Tocca per inserire una voce, sposta con ↑ ↓ o elimina categorie
+                        </p>
+                    </div>
+                    <button
+                        id="open-new-category-btn"
+                        type="button"
+                        class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs cursor-pointer shrink-0"
+                    >
+                        + Categoria
+                    </button>
+                </div>
 
-        if (campiMese && campiAnno) {
-          campiMese.classList.toggle("hidden", modo !== "mese");
-          campiAnno.classList.toggle("hidden", modo !== "anno");
-        }
+                <div id="quick-commands-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+            </div>
+        </section>
 
-        let totA = 0;
-        let totB = 0;
-        let etichettaA = "";
-        let etichettaB = "";
+        <!-- SCHEDA 2: CATEGORIE & CONFRONTO -->
+        <section id="tab-categories" class="tab-panel space-y-4">
+            <div class="rounded-3xl bg-white border border-stone-200/80 p-4 sm:p-5 space-y-4 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h2 class="font-display text-base sm:text-lg font-extrabold text-stone-900">
+                            CATEGORIE & VOCI REGISTRATE
+                        </h2>
+                        <p class="text-xs text-stone-500 mt-0.5">
+                            Tocca una categoria per aprire o chiudere le operazioni, modificarle o eliminarle
+                        </p>
+                    </div>
 
-        if (modo === "anno") {
-          const annoA = String(confrontoAnnoAEl?.value || window.__appState.confrontoAnnoA || annoCorr).trim();
-          const annoB = String(confrontoAnnoBEl?.value || window.__appState.confrontoAnnoB || (annoCorr - 1)).trim();
-          window.__appState.confrontoAnnoA = annoA;
-          window.__appState.confrontoAnnoB = annoB;
-          etichettaA = annoA || "Anno A";
-          etichettaB = annoB || "Anno B";
+                    <!-- Switch USC / ENT -->
+                    <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200/80">
+                        <button
+                            id="cat-filter-expense"
+                            type="button"
+                            class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-rose-600 text-white"
+                        >
+                            USC
+                        </button>
+                        <button
+                            id="cat-filter-income"
+                            type="button"
+                            class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-stone-600 hover:text-stone-900"
+                        >
+                            ENT
+                        </button>
+                    </div>
+                </div>
 
-          totA = movimenti.filter((m) => String(m.data || "").startsWith(`${annoA}-`)).reduce((s, m) => s + Number(m.importo || 0), 0);
-          totB = movimenti.filter((m) => String(m.data || "").startsWith(`${annoB}-`)).reduce((s, m) => s + Number(m.importo || 0), 0);
-        } else {
-          const meseA = String(confrontoMeseAEl?.value || window.__appState.confrontoMeseA || meseCorrenteStr).trim();
-          const meseB = String(confrontoMeseBEl?.value || window.__appState.confrontoMeseB || mesePrecStr).trim();
-          window.__appState.confrontoMeseA = meseA;
-          window.__appState.confrontoMeseB = meseB;
-          etichettaA = formattaMeseIt(meseA) || "Periodo A";
-          etichettaB = formattaMeseIt(meseB) || "Periodo B";
+                <!-- Diagramma a Torta -->
+                <div class="rounded-2xl bg-stone-50/90 border border-stone-200/80 p-3.5">
+                    <div class="flex items-center justify-between gap-2 mb-2">
+                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
+                            Diagramma a Torta Categorie
+                        </p>
+                        <span id="categories-diagram-total-badge" class="text-xs font-display font-extrabold text-rose-600">
+                            Totale: 92,55 €
+                        </span>
+                    </div>
+                    <div class="h-52 sm:h-56 relative">
+                        <canvas id="categories-pie-canvas"></canvas>
+                    </div>
+                </div>
 
-          totA = movimenti.filter((m) => String(m.data || "").startsWith(meseA)).reduce((s, m) => s + Number(m.importo || 0), 0);
-          totB = movimenti.filter((m) => String(m.data || "").startsWith(meseB)).reduce((s, m) => s + Number(m.importo || 0), 0);
-        }
+                <!-- Elenco unico senza ripetizioni: riga con barra orizzontale + totale a destra + apertura operazioni al clic -->
+                <div id="categories-accordion-list" class="space-y-2.5"></div>
+            </div>
 
-        const diff = totA - totB;
-        const segno = diff > 0 ? "+" : "";
+            <!-- Tasto Confronto posto sotto Categorie & Voci Registrate -->
+            <div class="rounded-3xl bg-white border border-stone-200/80 p-4 sm:p-5 space-y-4 shadow-sm">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900">
+                            CONFRONTO PERIODI
+                        </h3>
+                        <p class="text-xs text-stone-500 mt-0.5">
+                            Confronta mese, anno o periodi più lunghi da / a
+                        </p>
+                    </div>
+                    <button
+                        id="toggle-comparison-btn"
+                        type="button"
+                        class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs cursor-pointer shrink-0"
+                    >
+                        Confronto
+                    </button>
+                </div>
 
-        boxRisultato.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-semibold text-stone-600">${etichettaA}: <strong class="text-stone-900">${eur.format(totA)}</strong></span>
-            <span class="font-semibold text-stone-600">${etichettaB}: <strong class="text-stone-900">${eur.format(totB)}</strong></span>
-          </div>
-          <div class="flex items-center justify-between pt-1 border-t border-amber-200/60">
-            <span class="text-[11px] text-stone-500">Differenza (${tipoConfronto === "entrata" ? "Entrate" : "Uscite"})</span>
-            <span class="font-extrabold ${diff > 0 ? (tipoConfronto === "entrata" ? "text-emerald-700" : "text-rose-700") : diff < 0 ? (tipoConfronto === "entrata" ? "text-rose-700" : "text-emerald-700") : "text-stone-700"}">${segno}${eur.format(diff)}</span>
-          </div>
-        `;
-      }
+                <div id="comparison-panel" class="hidden pt-3 border-t border-stone-200/80 space-y-3">
+                    <div class="grid grid-cols-3 gap-2">
+                        <button
+                            type="button"
+                            data-compare-mode="month"
+                            class="compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-900 text-white border-stone-900 cursor-pointer"
+                        >
+                            Mese
+                        </button>
+                        <button
+                            type="button"
+                            data-compare-mode="year"
+                            class="compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 cursor-pointer"
+                        >
+                            Anno
+                        </button>
+                        <button
+                            type="button"
+                            data-compare-mode="range"
+                            class="compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 cursor-pointer"
+                        >
+                            Periodo lungo
+                        </button>
+                    </div>
 
-      function aggiornaVistaTipoForm() {
-        const tipo = tipoSelectEl ? tipoSelectEl.value : "uscita";
-        if (badgeTipoEl) {
-          if (tipo === "entrata") {
-            badgeTipoEl.textContent = "Nuova Entrata (+)";
-            badgeTipoEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800";
-          } else {
-            badgeTipoEl.textContent = "Nuova Uscita (−)";
-            badgeTipoEl.className = "px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-rose-100 text-rose-800";
-          }
-        }
-        if (boxCatUscitaEl && boxCatEntrataEl) {
-          if (tipo === "uscita") {
-            boxCatUscitaEl.classList.remove("hidden");
-            boxCatEntrataEl.classList.add("hidden");
-          } else {
-            boxCatUscitaEl.classList.add("hidden");
-            boxCatEntrataEl.classList.remove("hidden");
-          }
-        }
-      }
+                    <!-- Controlli DA / A -->
+                    <div id="compare-controls-month" class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DA MESE</label>
+                            <input id="compare-month-from" type="month" value="2026-11" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">A MESE</label>
+                            <input id="compare-month-to" type="month" value="2026-12" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                        </div>
+                    </div>
 
-      function apriFormPerTipo(tipo, categoriaPrefill, descrizionePrefill) {
-        cambiaSchedaApp("Home");
-        if (tipoSelectEl) tipoSelectEl.value = tipo || "uscita";
-        aggiornaVistaTipoForm();
+                    <div id="compare-controls-year" class="hidden grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DA ANNO</label>
+                            <input id="compare-year-from" type="number" min="2020" max="2040" value="2025" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">A ANNO</label>
+                            <input id="compare-year-to" type="number" min="2020" max="2040" value="2026" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                        </div>
+                    </div>
 
-        if (tipo === "uscita") {
-          if (inputCatScrittaEl) inputCatScrittaEl.value = categoriaPrefill || "";
-        } else if (inputCatEntrataEl) {
-          inputCatEntrataEl.value = categoriaPrefill || "Stipendio";
-        }
+                    <div id="compare-controls-range" class="hidden grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DAL GIORNO</label>
+                            <input id="compare-date-from" type="date" value="2026-07-01" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">AL GIORNO</label>
+                            <input id="compare-date-to" type="date" value="2026-12-31" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                        </div>
+                    </div>
 
-        const descEl = document.getElementById("descrizione");
-        if (descEl && descrizionePrefill !== undefined) {
-          descEl.value = descrizionePrefill;
-        }
+                    <div id="compare-result-box" class="rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 text-xs space-y-2"></div>
+                </div>
+            </div>
+        </section>
+    </div>
 
-        if (formMovimentoEl) {
-          formMovimentoEl.classList.remove("hidden");
-          formMovimentoEl.scrollIntoView({ behavior: "smooth", block: "center" });
-        }
-
-        if (tipo === "uscita" && inputCatScrittaEl && !categoriaPrefill) {
-          setTimeout(() => inputCatScrittaEl.focus(), 120);
-        } else {
-          const impEl = document.getElementById("importo");
-          if (impEl) setTimeout(() => impEl.focus(), 120);
-        }
-      }
-
-      function renderComandiRapidi() {
-        const griglia = document.getElementById("grigliaComandiRapidi");
-        if (!griglia) return;
-        const tuttiComandi = [...comandiRapidiBase, ...(window.__appState.comandiRapidiExtra || [])];
-        const badgeEl = document.getElementById("badgeConteggioComandiRapidi");
-        if (badgeEl) badgeEl.textContent = String(tuttiComandi.length);
-
-        griglia.classList.remove("hidden");
-        griglia.innerHTML = tuttiComandi.map((cmd, idx) => {
-          const isEntrata = cmd.tipo === "entrata";
-          const styleClass = isEntrata
-            ? "bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border-emerald-200/80"
-            : "bg-amber-50/70 hover:bg-amber-100/90 text-amber-950 border-amber-200/80";
-          return `
+    <!-- Barra di navigazione fissa in basso -->
+    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200/90 px-3 py-2.5 shadow-lg">
+        <div class="max-w-2xl mx-auto grid grid-cols-2 gap-2.5">
             <button
-              type="button"
-              data-quick-index="${idx}"
-              class="quick-btn px-2.5 py-3 rounded-2xl text-xs font-bold active:scale-95 border transition truncate cursor-pointer ${styleClass}"
-              title="${cmd.categoria}"
+                id="bottom-tab-card"
+                type="button"
+                class="py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-900 text-white shadow-sm cursor-pointer transition"
             >
-              ${cmd.icona || "🏷️"} ${cmd.etichetta}
+                Card & +/−
             </button>
-          `;
-        }).join("");
+            <button
+                id="bottom-tab-categories"
+                type="button"
+                class="py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-stone-200/70 cursor-pointer transition"
+            >
+                Categorie & Confronto
+            </button>
+        </div>
+    </nav>
 
-        griglia.querySelectorAll(".quick-btn[data-quick-index]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-quick-index"));
-            const cmd = tuttiComandi[idx];
-            if (!cmd) return;
-            apriFormPerTipo(cmd.tipo, cmd.categoria, cmd.descrizione || "");
-          });
-        });
-      }
+    <!-- Modale Nuova / Modifica Operazione -->
+    <div id="movement-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+        <div class="w-full max-w-md rounded-3xl bg-white p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 id="movement-modal-title" class="font-display text-base font-extrabold text-stone-900">
+                    Nuova Operazione
+                </h3>
+                <button id="close-movement-modal" type="button" class="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer">✕</button>
+            </div>
 
-      function aggiornaBottoniTipoCategorie() {
-        const tipo = window.__appState.tipoFiltroCategorie === "entrata" ? "entrata" : "uscita";
-        document.querySelectorAll(".btn-tipo-categoria").forEach((btn) => {
-          const attivo = btn.getAttribute("data-tipo-cat") === tipo;
-          btn.className = attivo
-            ? "btn-tipo-categoria px-2.5 py-1 rounded-lg text-[11px] font-extrabold bg-white text-stone-900 shadow-2xs cursor-pointer"
-            : "btn-tipo-categoria px-2.5 py-1 rounded-lg text-[11px] font-bold text-stone-600 cursor-pointer";
-        });
-      }
+            <form id="movement-form" class="space-y-3">
+                <input type="hidden" id="movement-edit-id">
+                <div class="grid grid-cols-2 gap-2">
+                    <button type="button" id="modal-type-expense" class="py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer">
+                        Uscita (−)
+                    </button>
+                    <button type="button" id="modal-type-income" class="py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer">
+                        Entrata (+)
+                    </button>
+                </div>
 
-      function aggiornaInterruttoreCategorieUi() {
-        const isOn = Boolean(window.__appState.interruttoreCategorieOn);
-        const isEntrata = window.__appState.tipoFiltroCategorie === "entrata";
-        const etichettaTipoEl = document.getElementById("etichettaInterruttoreTipo");
-        const statoVisEl = document.getElementById("statoInterruttoreVisibilita");
+                <div>
+                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">CATEGORIA</label>
+                    <input id="movement-category" type="text" required placeholder="Es. Spesa, Bolletta, Stipendio..." class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+                </div>
 
-        if (btnInterruttoreCatEl) {
-          btnInterruttoreCatEl.setAttribute("aria-checked", String(isEntrata));
-          // Sinistra = Uscite (base), Destra = Entrate (.is-right)
-          btnInterruttoreCatEl.classList.toggle("is-right", isEntrata);
-          btnInterruttoreCatEl.classList.toggle("bg-emerald-600", isEntrata && isOn);
-          btnInterruttoreCatEl.classList.toggle("border-emerald-700", isEntrata && isOn);
-          btnInterruttoreCatEl.classList.toggle("bg-rose-600", !isEntrata && isOn);
-          btnInterruttoreCatEl.classList.toggle("border-rose-700", !isEntrata && isOn);
-          btnInterruttoreCatEl.classList.toggle("bg-stone-400", !isOn);
-          btnInterruttoreCatEl.classList.toggle("border-stone-500", !isOn);
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">IMPORTO (€)</label>
+                        <input id="movement-amount" type="number" step="0.01" min="0.01" required placeholder="0,00" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DATA</label>
+                        <input id="movement-date" type="date" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">NOTA / DESCRIZIONE</label>
+                    <input id="movement-note" type="text" placeholder="Opzionale" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-movement-btn" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs cursor-pointer">
+                        Annulla
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs cursor-pointer">
+                        Salva
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale Nuova Categoria Rapida -->
+    <div id="new-category-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-white p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-base font-extrabold text-stone-900">Nuova Categoria Rapida</h3>
+                <button id="close-new-category-modal" type="button" class="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer">✕</button>
+            </div>
+            <form id="new-category-form" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">NOME CATEGORIA</label>
+                    <input id="new-cat-name" type="text" required placeholder="Es. Farmacia, Carburante..." class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">TIPO</label>
+                        <select id="new-cat-type" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+                            <option value="expense">Uscita (−)</option>
+                            <option value="income">Entrata (+)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">IMPORTO BASE (€)</label>
+                        <input id="new-cat-amount" type="number" step="0.01" min="0" value="0" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+                    </div>
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-new-category-btn" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs cursor-pointer">
+                        Annulla
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold text-xs cursor-pointer">
+                        Aggiungi
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modale Saldo Iniziale -->
+    <div id="initial-balance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-white p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-display text-base font-extrabold text-stone-900">Saldo Iniziale Card</h3>
+                <button id="close-balance-modal" type="button" class="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer">✕</button>
+            </div>
+            <form id="balance-form" class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">IMPORTO SALDO INIZIALE (€)</label>
+                    <input id="initial-balance-input" type="number" step="0.01" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" id="cancel-balance-btn" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs cursor-pointer">
+                        Annulla
+                    </button>
+                    <button type="submit" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs cursor-pointer">
+                        Aggiorna Saldo
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const STORAGE_KEY = 'casasmart_finance_clean_v2';
+        const DEFAULT_ROOM_CODE = 'andrea-mariella';
+
+        const DEFAULT_QUICK_COMMANDS = [
+            { id: 'qc-spesa', label: 'Spesa', icon: '🛒', type: 'expense', amount: 52.55, note: 'Spesa alimentare' },
+            { id: 'qc-bolletta', label: 'Bolletta', icon: '💡', type: 'expense', amount: 40.00, note: 'Utenza domestica' },
+            { id: 'qc-casa', label: 'Casa', icon: '🏠', type: 'expense', amount: 0, note: 'Spese casa' },
+            { id: 'qc-auto', label: 'Auto', icon: '🚗', type: 'expense', amount: 0, note: 'Spese auto' },
+            { id: 'qc-svago', label: 'Svago', icon: '🎮', type: 'expense', amount: 0, note: 'Tempo libero' },
+            { id: 'qc-stipendio', label: 'Stipendio', icon: '💼', type: 'income', amount: 0, note: 'Accredito stipendio' },
+            { id: 'qc-extra', label: 'Extra', icon: '✨', type: 'income', amount: 0, note: 'Entrata extra' },
+        ];
+
+        function inferCategoryIcon(name, type = 'expense') {
+            const text = String(name || '').toLowerCase().trim();
+            const rules = [
+                { keys: ['spesa', 'supermercato', 'alimentari', 'carrello', 'cibo', 'frutta', 'verdura', 'pane'], icon: '🛒' },
+                { keys: ['palestra', 'fitness', 'allenamento', 'sport', 'piscina', 'yoga', 'corsa'], icon: '🏋️' },
+                { keys: ['bolletta', 'luce', 'gas', 'acqua', 'corrente', 'enel', 'utenza', 'wifi', 'internet', 'telefono'], icon: '💡' },
+                { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'arredo', 'mobili', 'pulizie'], icon: '🏠' },
+                { keys: ['auto', 'benzina', 'carburante', 'diesel', 'gasolio', 'parcheggio', 'treno', 'bus', 'metro', 'moto'], icon: '🚗' },
+                { keys: ['svago', 'cinema', 'pizza', 'ristorante', 'bar', 'aperitivo', 'viaggio', 'vacanza', 'gioco'], icon: '🍕' },
+                { keys: ['farmacia', 'medico', 'medicina', 'salute', 'dentista', 'visita', 'ospedale'], icon: '🩺' },
+                { keys: ['abbigliamento', 'vestiti', 'scarpe', 'moda', 'shopping', 'negozio'], icon: '👕' },
+                { keys: ['cane', 'gatto', 'animale', 'animali', 'veterinario'], icon: '🐾' },
+                { keys: ['scuola', 'universita', 'università', 'libri', 'corso', 'studio'], icon: '📚' },
+                { keys: ['stipendio', 'paga', 'busta', 'lavoro', 'cliente', 'fattura', 'compenso'], icon: '💼' },
+                { keys: ['bonus', 'rimborso', 'regalo', 'extra', 'entrata', 'dividendo'], icon: '💰' },
+            ];
+            for (const rule of rules) {
+                if (rule.keys.some((k) => text.includes(k))) {
+                    return rule.icon;
+                }
+            }
+            return type === 'income' ? '💰' : '🏷️';
         }
 
-        if (etichettaTipoEl) {
-          if (!isOn) {
-            etichettaTipoEl.textContent = "Disattivato";
-            etichettaTipoEl.className = "block text-xs font-extrabold text-stone-500";
-          } else if (isEntrata) {
-            etichettaTipoEl.textContent = "Entrate (Destra)";
-            etichettaTipoEl.className = "block text-xs font-extrabold text-emerald-800";
-          } else {
-            etichettaTipoEl.textContent = "Uscite (Sinistra)";
-            etichettaTipoEl.className = "block text-xs font-extrabold text-rose-800";
-          }
-        }
-
-        if (statoVisEl) {
-          statoVisEl.textContent = isOn ? "Sinistra = Uscite · Destra = Entrate" : "Premi per riattivare";
-        }
-      }
-
-      window.renderApp = function () {
-        window.aggiornaSuggerimentiCategorie();
-        renderComandiRapidi();
-        aggiornaBottoniTipoCategorie();
-        aggiornaInterruttoreCategorieUi();
-
-        const movimenti = window.__appState.movimenti || [];
-        const saldoIniziale = Number(window.__appState.saldoIniziale || 0);
-        const fTipo = window.__appState.tipoFiltroCategorie === "entrata" ? "entrata" : "uscita";
-
-        const filtrati = movimenti.filter((m) => m.tipo === fTipo);
-
-        const entrate = movimenti.filter((m) => m.tipo === "entrata").reduce((a, b) => a + Number(b.importo || 0), 0);
-        const uscite = movimenti.filter((m) => m.tipo === "uscita").reduce((a, b) => a + Number(b.importo || 0), 0);
-        const saldo = saldoIniziale + entrate - uscite;
-
-        const movMese = movimenti.filter((m) => String(m.data || "").startsWith(meseCorrenteStr));
-        const entrateMese = movMese.filter((m) => m.tipo === "entrata").reduce((a, b) => a + Number(b.importo || 0), 0);
-        const usciteMese = movMese.filter((m) => m.tipo === "uscita").reduce((a, b) => a + Number(b.importo || 0), 0);
-
-        document.getElementById("kpiSaldo").textContent = eur.format(saldo);
-        document.getElementById("kpiEntrate").textContent = eur.format(entrate);
-        document.getElementById("kpiUscite").textContent = eur.format(uscite);
-        document.getElementById("meseEntrate").textContent = eur.format(entrateMese);
-        document.getElementById("meseUscite").textContent = eur.format(usciteMese);
-        document.getElementById("kpiConteggioTotale").textContent = `${movimenti.length} voci`;
-        document.getElementById("kpiConteggioEntrate").textContent = `${movimenti.filter((m) => m.tipo === "entrata").length} entrate`;
-        document.getElementById("kpiConteggioUscite").textContent = `${movimenti.filter((m) => m.tipo === "uscita").length} uscite`;
-
-        if (inputSaldoEl && document.activeElement !== inputSaldoEl) {
-          inputSaldoEl.value = saldoIniziale.toFixed(2);
-        }
-
-        const gruppiCategoria = new Map();
-        filtrati.forEach((m) => {
-          const cat = (m.categoria && String(m.categoria).trim()) || "Senza categoria";
-          if (!gruppiCategoria.has(cat)) {
-            gruppiCategoria.set(cat, { totale: 0, voci: [] });
-          }
-          const entry = gruppiCategoria.get(cat);
-          entry.totale += Number(m.importo || 0);
-          entry.voci.push(m);
-        });
-
-        const ordinati = Array.from(gruppiCategoria.entries()).sort((a, b) => b[1].totale - a[1].totale);
-        const totaleFiltrato = filtrati.reduce((acc, m) => acc + Number(m.importo || 0), 0);
-
-        renderDiagrammaCategorie(ordinati, totaleFiltrato);
-        renderConfrontoSpese();
-      };
-
-      document.getElementById("btnApriEntrata")?.addEventListener("click", () => apriFormPerTipo("entrata", "Stipendio", ""));
-      document.getElementById("btnApriUscita")?.addEventListener("click", () => apriFormPerTipo("uscita", "", ""));
-      document.getElementById("btnChiudiForm")?.addEventListener("click", () => formMovimentoEl?.classList.add("hidden"));
-      tipoSelectEl?.addEventListener("change", aggiornaVistaTipoForm);
-
-      document.getElementById("headerComandiRapidi")?.addEventListener("click", () => {
-        renderComandiRapidi();
-        const griglia = document.getElementById("grigliaComandiRapidi");
-        if (!griglia) return;
-        griglia.classList.remove("hidden");
-        griglia.scrollIntoView({ behavior: "smooth", block: "nearest" });
-        const primoTasto = griglia.querySelector(".quick-btn");
-        if (primoTasto) {
-          primoTasto.classList.add("ring-2", "ring-amber-400");
-          setTimeout(() => primoTasto.classList.remove("ring-2", "ring-amber-400"), 500);
-        }
-      });
-
-      document.getElementById("btnToggleNuovaCatRapida")?.addEventListener("click", () => {
-        const formCat = document.getElementById("formNuovaCatRapida");
-        formCat?.classList.toggle("hidden");
-        if (formCat && !formCat.classList.contains("hidden")) {
-          document.getElementById("inputNomeCatRapida")?.focus();
-        }
-      });
-
-      document.getElementById("btnAnnullaCatRapida")?.addEventListener("click", () => {
-        document.getElementById("formNuovaCatRapida")?.classList.add("hidden");
-      });
-
-      document.getElementById("formNuovaCatRapida")?.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const icona = (document.getElementById("inputIconaCatRapida")?.value || "🏷️").trim() || "🏷️";
-        const nome = (document.getElementById("inputNomeCatRapida")?.value || "").trim();
-        const tipo = document.getElementById("selectTipoCatRapida")?.value === "entrata" ? "entrata" : "uscita";
-        if (!nome) return;
-
-        window.__appState.comandiRapidiExtra.push({
-          id: `qr_${Date.now()}`,
-          icona,
-          etichetta: nome,
-          tipo,
-          categoria: nome,
-          descrizione: nome
-        });
-
-        if (!window.__appState.categoriePersonalizzate.includes(nome)) {
-          window.__appState.categoriePersonalizzate.push(nome);
-        }
-
-        salvaStatoLocale(window.__appState);
-        document.getElementById("inputNomeCatRapida").value = "";
-        document.getElementById("formNuovaCatRapida")?.classList.add("hidden");
-        window.renderApp();
-      });
-
-      document.getElementById("btnSalvaSaldo")?.addEventListener("click", () => {
-        const valore = Number(inputSaldoEl?.value || 0);
-        window.__appState.saldoIniziale = Number.isNaN(valore) ? 0 : valore;
-        salvaStatoLocale(window.__appState);
-        window.renderApp();
-      });
-
-      btnInterruttoreCatEl?.addEventListener("click", () => {
-        if (!window.__appState.interruttoreCategorieOn) {
-          // Riattiva partendo da Sinistra = Uscite
-          window.__appState.interruttoreCategorieOn = true;
-          window.__appState.tipoFiltroCategorie = "uscita";
-        } else if (window.__appState.tipoFiltroCategorie === "uscita") {
-          // Sposta a Destra = Entrate
-          window.__appState.tipoFiltroCategorie = "entrata";
-        } else {
-          // Riporta a Sinistra = Uscite
-          window.__appState.tipoFiltroCategorie = "uscita";
-        }
-        window.__appState.categoriaEspansa = null;
-        window.renderApp();
-      });
-
-      btnResetFiltriEl?.addEventListener("click", () => {
-        window.__appState.tipoFiltroCategorie = "uscita";
-        window.__appState.interruttoreCategorieOn = true;
-        window.__appState.categoriaEspansa = null;
-        window.renderApp();
-      });
-
-      document.getElementById("btnToggleConfronto")?.addEventListener("click", () => {
-        window.__appState.confrontoAperto = !Boolean(window.__appState.confrontoAperto);
-        renderConfrontoSpese();
-      });
-
-      confrontoModoSelectEl?.addEventListener("change", () => {
-        window.__appState.confrontoModo = confrontoModoSelectEl.value === "anno" ? "anno" : "mese";
-        renderConfrontoSpese();
-      });
-
-      [confrontoMeseAEl, confrontoMeseBEl, confrontoAnnoAEl, confrontoAnnoBEl].forEach((inp) => {
-        inp?.addEventListener("input", () => renderConfrontoSpese());
-        inp?.addEventListener("change", () => renderConfrontoSpese());
-      });
-
-      document.querySelectorAll(".nav-tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const tab = btn.getAttribute("data-tab") || "Home";
-          cambiaSchedaApp(tab);
-        });
-      });
-
-      aggiornaVistaTipoForm();
-      window.renderApp();
-    })();
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getFirestore,
-      collection,
-      doc,
-      deleteDoc,
-      onSnapshot,
-      query,
-      orderBy
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyC6ZFAolvBCoc-ZD8SpclibVwapl3TLJ70",
-      authDomain: "bilancio-familiare-39bd4.firebaseapp.com",
-      projectId: "bilancio-familiare-39bd4",
-      storageBucket: "bilancio-familiare-39bd4.firebasestorage.app",
-      messagingSenderId: "320243941396",
-      appId: "1:320243941396:web:a1e162baf572bb1bd6a701",
-      measurementId: "G-GV32S3W16V"
-    };
-
-    // Ensure __appState exists even if module script runs before main script initializes it
-    function ensureAppState() {
-      if (!window.__appState || typeof window.__appState !== "object") {
-        const now = new Date();
-        const ym = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-        window.__appState = {
-          movimenti: [],
-          categoriePersonalizzate: [],
-          comandiRapidiExtra: [],
-          saldoIniziale: 0,
-          saldoInizialeBloccato: false,
-          tabAttiva: "Home",
-          categoriaEspansa: null,
-          tipoFiltroCategorie: "uscita",
-          interruttoreCategorieOn: true,
-          confrontoAperto: false,
-          confrontoModo: "mese",
-          confrontoMeseA: ym,
-          confrontoMeseB: ym,
-          confrontoAnnoA: String(now.getFullYear()),
-          confrontoAnnoB: String(now.getFullYear() - 1)
+        const INITIAL_SEED_STATE = {
+            activeTab: 'card',
+            categoryFilter: 'expense',
+            expandedCategoryKey: null,
+            comparisonOpen: false,
+            comparisonMode: 'month',
+            selectedMonth: '2026-12',
+            initialBalance: 800.00,
+            roomCode: DEFAULT_ROOM_CODE,
+            quickCommands: JSON.parse(JSON.stringify(DEFAULT_QUICK_COMMANDS)),
+            customQuickCommands: [],
+            transactions: [
+                {
+                    id: 'tx-seed-1',
+                    type: 'expense',
+                    category: 'Spesa',
+                    amount: 52.55,
+                    date: '2026-12-03',
+                    note: 'Supermercato',
+                },
+                {
+                    id: 'tx-seed-2',
+                    type: 'expense',
+                    category: 'Bolletta',
+                    amount: 40.00,
+                    date: '2026-12-02',
+                    note: 'Luce e gas',
+                },
+            ],
         };
-      } else if (!Array.isArray(window.__appState.movimenti)) {
-        window.__appState.movimenti = [];
-      }
-      return window.__appState;
-    }
 
-    try {
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
+        let categoriesPieChart = null;
+        let cloudDb = null;
+        let cloudAuth = null;
+        let cloudUser = null;
+        let cloudUnsubscribe = null;
+        let isApplyingCloudSnapshot = false;
 
-      window.eliminaMovimentoCloud = async function (movId) {
-        if (!movId || String(movId).startsWith("mov_")) return;
-        try {
-          await deleteDoc(doc(db, "movimenti", String(movId)));
-        } catch (err) {
-          console.error("Eliminazione cloud non riuscita:", err);
+        function escapeHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
-      };
 
-      onSnapshot(doc(db, "impostazioni", "principale"), (snap) => {
-        if (!snap.exists()) return;
-        const state = ensureAppState();
-        const dati = snap.data() || {};
-        if (typeof dati.saldoIniziale === "number" && !Number.isNaN(dati.saldoIniziale)) {
-          state.saldoIniziale = Number(dati.saldoIniziale);
-          state.saldoInizialeBloccato = true;
+        function formatEuro(val) {
+            const num = Number(val) || 0;
+            return num.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
         }
-        if (Array.isArray(dati.categoriePersonalizzate)) {
-          const mergeCat = Array.from(new Set([
-            ...(state.categoriePersonalizzate || []),
-            ...dati.categoriePersonalizzate.filter((c) => typeof c === "string" && c.trim() !== "")
-          ]));
-          state.categoriePersonalizzate = mergeCat;
-        }
-        if (typeof window.renderApp === "function") {
-          window.renderApp();
-        }
-      }, () => {});
 
-      onSnapshot(query(collection(db, "movimenti"), orderBy("data", "desc")), (snapshot) => {
-        if (snapshot.empty) return;
-        const state = ensureAppState();
-        const cloudMov = snapshot.docs.map((d) => {
-          const item = d.data() || {};
-          return {
-            id: d.id,
-            tipo: item.tipo === "entrata" ? "entrata" : "uscita",
-            utente: item.utente || "Andrea",
-            categoria: item.categoria || "Altro",
-            importo: Number(item.importo || 0),
-            data: String(item.data || "").slice(0, 10),
-            descrizione: item.descrizione || ""
-          };
-        }).filter((m) => m.importo > 0);
-
-        if (cloudMov.length > 0) {
-          const localiSolo = (state.movimenti || []).filter((m) => String(m.id || "").startsWith("mov_"));
-          const idsCloud = new Set(cloudMov.map((m) => m.id));
-          const uniti = [...cloudMov, ...localiSolo.filter((m) => !idsCloud.has(m.id))];
-          state.movimenti = uniti;
-          if (typeof window.renderApp === "function") {
-            window.renderApp();
-          }
+        function formatMonthLabel(ym) {
+            const parts = String(ym || '2026-12').split('-');
+            const year = Number(parts[0]) || 2026;
+            const monthIndex = (Number(parts[1]) || 12) - 1;
+            const date = new Date(year, Math.max(0, Math.min(11, monthIndex)), 1);
+            const label = date.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
+            return label.charAt(0).toUpperCase() + label.slice(1);
         }
-      }, () => {});
-    } catch (err) {
-      console.error("Lettura cloud opzionale non attiva:", err);
-    }
-  </script>
+
+        function shiftMonth(ym, delta) {
+            const parts = String(ym || '2026-12').split('-');
+            const year = Number(parts[0]) || 2026;
+            const monthIndex = (Number(parts[1]) || 12) - 1;
+            const d = new Date(year, monthIndex + delta, 1);
+            const yStr = String(d.getFullYear());
+            const mStr = String(d.getMonth() + 1).padStart(2, '0');
+            return `${yStr}-${mStr}`;
+        }
+
+        function showToast(message) {
+            const box = document.getElementById('toast-box');
+            const text = document.getElementById('toast-text');
+            if (!box || !text) return;
+            text.textContent = message;
+            box.classList.remove('opacity-0');
+            box.classList.add('opacity-100');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                box.classList.remove('opacity-100');
+                box.classList.add('opacity-0');
+            }, 2200);
+        }
+
+        function getRoomCode() {
+            const raw = window.appState?.roomCode || DEFAULT_ROOM_CODE;
+            const cleaned = String(raw).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-');
+            return cleaned || DEFAULT_ROOM_CODE;
+        }
+
+        function updateCloudStatusUI(status, detailText) {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-label');
+            const roomInput = document.getElementById('cloud-room-input');
+            const room = getRoomCode();
+
+            if (roomInput && document.activeElement !== roomInput && roomInput.value !== room) {
+                roomInput.value = room;
+            }
+            if (!dot || !label) return;
+
+            if (status === 'live') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+                label.textContent = detailText || `Live • ${room}`;
+            } else if (status === 'syncing') {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0';
+                label.textContent = detailText || `Sync • ${room}`;
+            } else {
+                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
+                label.textContent = detailText || `Locale • ${room}`;
+            }
+        }
+
+        function loadInitialState() {
+            let parsed = null;
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) parsed = JSON.parse(raw);
+            } catch (err) {
+                parsed = null;
+            }
+            const base = JSON.parse(JSON.stringify(INITIAL_SEED_STATE));
+            if (!parsed || typeof parsed !== 'object') return base;
+
+            const hasValidTxs = Array.isArray(parsed.transactions) && parsed.transactions.length > 0;
+            let commandsList = [];
+            if (Array.isArray(parsed.quickCommands) && parsed.quickCommands.length > 0) {
+                commandsList = parsed.quickCommands;
+            } else {
+                const legacyCustom = Array.isArray(parsed.customQuickCommands) ? parsed.customQuickCommands : [];
+                commandsList = [...DEFAULT_QUICK_COMMANDS, ...legacyCustom];
+            }
+            commandsList = commandsList.map((cmd, idx) => ({
+                id: cmd.id || `qc-${idx}-${Date.now()}`,
+                label: String(cmd.label || 'Categoria').trim() || 'Categoria',
+                icon: cmd.icon || inferCategoryIcon(cmd.label, cmd.type),
+                type: cmd.type === 'income' ? 'income' : 'expense',
+                amount: Number(cmd.amount) || 0,
+                note: cmd.note || String(cmd.label || 'Voce rapida'),
+            }));
+
+            return {
+                ...base,
+                activeTab: parsed.activeTab === 'categories' ? 'categories' : 'card',
+                categoryFilter: parsed.categoryFilter === 'income' ? 'income' : 'expense',
+                expandedCategoryKey: typeof parsed.expandedCategoryKey === 'string' ? parsed.expandedCategoryKey : null,
+                comparisonOpen: Boolean(parsed.comparisonOpen),
+                comparisonMode: ['month', 'year', 'range'].includes(parsed.comparisonMode) ? parsed.comparisonMode : 'month',
+                selectedMonth: typeof parsed.selectedMonth === 'string' && parsed.selectedMonth ? parsed.selectedMonth : base.selectedMonth,
+                initialBalance: typeof parsed.initialBalance === 'number' && !Number.isNaN(parsed.initialBalance)
+                    ? parsed.initialBalance
+                    : base.initialBalance,
+                roomCode: typeof parsed.roomCode === 'string' && parsed.roomCode.trim()
+                    ? parsed.roomCode.trim().toLowerCase()
+                    : DEFAULT_ROOM_CODE,
+                quickCommands: commandsList,
+                customQuickCommands: [],
+                transactions: hasValidTxs ? parsed.transactions : base.transactions,
+            };
+        }
+
+        function applyRemoteState(remoteData) {
+            if (!remoteData || typeof remoteData !== 'object') return;
+            isApplyingCloudSnapshot = true;
+            try {
+                const current = window.appState || JSON.parse(JSON.stringify(INITIAL_SEED_STATE));
+                const nextCommands = Array.isArray(remoteData.quickCommands)
+                    ? remoteData.quickCommands
+                    : (Array.isArray(remoteData.customQuickCommands) && remoteData.customQuickCommands.length
+                        ? [...(current.quickCommands || DEFAULT_QUICK_COMMANDS), ...remoteData.customQuickCommands]
+                        : current.quickCommands);
+                const nextState = {
+                    ...current,
+                    roomCode: typeof remoteData.roomCode === 'string' && remoteData.roomCode.trim()
+                        ? remoteData.roomCode.trim().toLowerCase()
+                        : (current.roomCode || DEFAULT_ROOM_CODE),
+                    selectedMonth: typeof remoteData.selectedMonth === 'string' && remoteData.selectedMonth
+                        ? remoteData.selectedMonth
+                        : current.selectedMonth,
+                    initialBalance: typeof remoteData.initialBalance === 'number' && !Number.isNaN(remoteData.initialBalance)
+                        ? remoteData.initialBalance
+                        : current.initialBalance,
+                    quickCommands: nextCommands,
+                    customQuickCommands: [],
+                    transactions: Array.isArray(remoteData.transactions)
+                        ? remoteData.transactions
+                        : current.transactions,
+                };
+                window.appState = nextState;
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
+                renderAll();
+                updateCloudStatusUI('live', `Live • ${getRoomCode()}`);
+            } finally {
+                isApplyingCloudSnapshot = false;
+            }
+        }
+
+        async function pushStateToCloud() {
+            if (!cloudDb || !cloudUser || !window.appState || isApplyingCloudSnapshot) return;
+            try {
+                updateCloudStatusUI('syncing', `Sync • ${getRoomCode()}`);
+                const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'casasmart-finance';
+                const roomCode = getRoomCode();
+                const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'casasmart_rooms', roomCode);
+                await setDoc(docRef, {
+                    roomCode,
+                    selectedMonth: window.appState.selectedMonth || '2026-12',
+                    initialBalance: Number(window.appState.initialBalance) || 0,
+                    quickCommands: Array.isArray(window.appState.quickCommands) ? window.appState.quickCommands : [],
+                    customQuickCommands: [],
+                    transactions: Array.isArray(window.appState.transactions) ? window.appState.transactions : [],
+                    updatedAt: Date.now(),
+                    updatedBy: cloudUser.uid,
+                }, { merge: true });
+                updateCloudStatusUI('live', `Live • ${roomCode}`);
+            } catch (err) {
+                updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+            }
+        }
+
+        async function subscribeCloudRoom() {
+            if (!cloudDb || !cloudUser) return;
+            if (typeof cloudUnsubscribe === 'function') {
+                cloudUnsubscribe();
+                cloudUnsubscribe = null;
+            }
+            try {
+                const { doc, onSnapshot, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'casasmart-finance';
+                const roomCode = getRoomCode();
+                const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'casasmart_rooms', roomCode);
+
+                updateCloudStatusUI('syncing', `Connessione • ${roomCode}`);
+                const snap = await getDoc(docRef);
+                if (snap.exists()) {
+                    const data = snap.data();
+                    const localTxs = Array.isArray(window.appState?.transactions) ? window.appState.transactions : [];
+                    if (Array.isArray(data.transactions) && (data.transactions.length > 0 || localTxs.length === 0)) {
+                        applyRemoteState(data);
+                    } else if (localTxs.length > 0) {
+                        await pushStateToCloud();
+                    }
+                } else {
+                    await pushStateToCloud();
+                }
+
+                updateCloudStatusUI('live', `Live • ${roomCode}`);
+
+                cloudUnsubscribe = onSnapshot(
+                    docRef,
+                    (snapshot) => {
+                        if (!snapshot.exists()) return;
+                        const data = snapshot.data();
+                        if (!data) return;
+                        applyRemoteState(data);
+                    },
+                    () => {
+                        updateCloudStatusUI('local', `Locale • ${roomCode}`);
+                    }
+                );
+            } catch (err) {
+                updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+            }
+        }
+
+        async function initCloudSync() {
+            updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+            try {
+                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
+                const firebaseConfig = typeof __firebase_config === 'string'
+                    ? JSON.parse(__firebase_config)
+                    : __firebase_config;
+                if (!firebaseConfig || !firebaseConfig.apiKey) return;
+
+                const { initializeApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
+                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
+                const { getFirestore } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
+
+                const app = initializeApp(firebaseConfig);
+                cloudAuth = getAuth(app);
+                cloudDb = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(cloudAuth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(cloudAuth);
+                }
+                cloudUser = cloudAuth.currentUser;
+                if (cloudUser) {
+                    await subscribeCloudRoom();
+                }
+            } catch (err) {
+                updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+            }
+        }
+
+        function saveState(syncCloud = true) {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
+            } catch (err) {
+                // Ignora errori quota storage
+            }
+            if (syncCloud) {
+                pushStateToCloud();
+            }
+        }
+
+        function computeSummary(state) {
+            const txs = Array.isArray(state.transactions) ? state.transactions : [];
+            const selectedMonth = state.selectedMonth || '2026-12';
+
+            let totalIncomeAll = 0;
+            let totalExpenseAll = 0;
+            let monthIncome = 0;
+            let monthExpense = 0;
+            let monthIncomeCount = 0;
+            let monthExpenseCount = 0;
+
+            for (const tx of txs) {
+                const amt = Number(tx.amount) || 0;
+                const isMonth = String(tx.date || '').startsWith(selectedMonth);
+                if (tx.type === 'income') {
+                    totalIncomeAll += amt;
+                    if (isMonth) {
+                        monthIncome += amt;
+                        monthIncomeCount += 1;
+                    }
+                } else {
+                    totalExpenseAll += amt;
+                    if (isMonth) {
+                        monthExpense += amt;
+                        monthExpenseCount += 1;
+                    }
+                }
+            }
+
+            const availableBalance = (Number(state.initialBalance) || 0) + totalIncomeAll - totalExpenseAll;
+            return {
+                availableBalance,
+                monthIncome,
+                monthExpense,
+                monthIncomeCount,
+                monthExpenseCount,
+            };
+        }
+
+        function setActiveTab(tabName) {
+            const nextTab = tabName === 'categories' ? 'categories' : 'card';
+            window.appState.activeTab = nextTab;
+            saveState(false);
+
+            const cardPanel = document.getElementById('tab-card');
+            const catPanel = document.getElementById('tab-categories');
+            const btnCard = document.getElementById('bottom-tab-card');
+            const btnCat = document.getElementById('bottom-tab-categories');
+
+            if (cardPanel) cardPanel.classList.toggle('active', nextTab === 'card');
+            if (catPanel) catPanel.classList.toggle('active', nextTab === 'categories');
+
+            if (btnCard && btnCat) {
+                if (nextTab === 'card') {
+                    btnCard.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-900 text-white shadow-sm cursor-pointer transition';
+                    btnCat.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-stone-200/70 cursor-pointer transition';
+                } else {
+                    btnCat.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-900 text-white shadow-sm cursor-pointer transition';
+                    btnCard.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-stone-200/70 cursor-pointer transition';
+                }
+            }
+
+            if (nextTab === 'categories') {
+                renderCategoriesSection();
+                renderComparisonPanel();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderCardAndBoxes() {
+            const state = window.appState;
+            const summary = computeSummary(state);
+
+            const monthBadge = document.getElementById('current-month-badge');
+            if (monthBadge) monthBadge.textContent = formatMonthLabel(state.selectedMonth);
+
+            const availEl = document.getElementById('card-available-balance');
+            if (availEl) availEl.textContent = formatEuro(summary.availableBalance);
+
+            const initEl = document.getElementById('card-initial-balance');
+            if (initEl) initEl.textContent = formatEuro(state.initialBalance);
+
+            const incMonthEl = document.getElementById('box-income-month');
+            if (incMonthEl) incMonthEl.textContent = formatEuro(summary.monthIncome);
+
+            const expMonthEl = document.getElementById('box-expense-month');
+            if (expMonthEl) expMonthEl.textContent = formatEuro(summary.monthExpense);
+
+            const incCountEl = document.getElementById('box-income-count');
+            if (incCountEl) incCountEl.textContent = `${summary.monthIncomeCount} ${summary.monthIncomeCount === 1 ? 'entrata' : 'entrate'} nel mese`;
+
+            const expCountEl = document.getElementById('box-expense-count');
+            if (expCountEl) expCountEl.textContent = `${summary.monthExpenseCount} ${summary.monthExpenseCount === 1 ? 'uscita' : 'uscite'} nel mese`;
+        }
+
+        function renderQuickCommands() {
+            const grid = document.getElementById('quick-commands-grid');
+            const badge = document.getElementById('quick-commands-count');
+            if (!grid) return;
+
+            const allCommands = Array.isArray(window.appState.quickCommands) ? window.appState.quickCommands : [];
+            if (badge) badge.textContent = String(allCommands.length);
+
+            if (!allCommands.length) {
+                grid.innerHTML = `
+                    <div class="col-span-2 sm:col-span-3 rounded-2xl border border-dashed border-stone-200 p-4 text-center text-xs text-stone-500">
+                        Nessun comando rapido presente. Premi <strong>+ Categoria</strong> per aggiungerne uno.
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = allCommands.map((cmd, idx) => {
+                const isIncome = cmd.type === 'income';
+                const badgeClass = isIncome
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : 'bg-rose-100 text-rose-800';
+                const sign = isIncome ? '+' : '−';
+                const icon = cmd.icon || inferCategoryIcon(cmd.label, cmd.type);
+
+                return `
+                    <div class="rounded-2xl border border-stone-200/80 bg-stone-50 hover:bg-amber-50/60 hover:border-amber-300 p-2.5 transition flex flex-col justify-between gap-2">
+                        <button
+                            type="button"
+                            data-qc-id="${escapeHTML(cmd.id)}"
+                            class="quick-command-trigger w-full text-left flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                            <div class="flex items-center gap-2 min-w-0">
+                                <span class="text-base leading-none shrink-0">${escapeHTML(icon)}</span>
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-stone-900 truncate">
+                                    ${escapeHTML(cmd.label)}
+                                </p>
+                            </div>
+                            <span class="w-6 h-6 rounded-xl ${badgeClass} font-extrabold text-xs flex items-center justify-center shrink-0">
+                                ${sign}
+                            </span>
+                        </button>
+                        <div class="flex items-center justify-between pt-1.5 border-t border-stone-200/70 gap-1">
+                            <div class="flex items-center gap-1">
+                                <button
+                                    type="button"
+                                    data-move-qc-id="${escapeHTML(cmd.id)}"
+                                    data-move-dir="-1"
+                                    ${idx === 0 ? 'disabled' : ''}
+                                    title="Sposta su"
+                                    class="move-qc-btn px-1.5 py-0.5 rounded-lg bg-white border border-stone-200 text-[11px] font-extrabold text-stone-700 hover:bg-stone-100 disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                                >
+                                    ↑
+                                </button>
+                                <button
+                                    type="button"
+                                    data-move-qc-id="${escapeHTML(cmd.id)}"
+                                    data-move-dir="1"
+                                    ${idx === allCommands.length - 1 ? 'disabled' : ''}
+                                    title="Sposta giù"
+                                    class="move-qc-btn px-1.5 py-0.5 rounded-lg bg-white border border-stone-200 text-[11px] font-extrabold text-stone-700 hover:bg-stone-100 disabled:opacity-35 cursor-pointer disabled:cursor-default"
+                                >
+                                    ↓
+                                </button>
+                            </div>
+                            <button
+                                type="button"
+                                data-delete-qc-id="${escapeHTML(cmd.id)}"
+                                title="Elimina categoria"
+                                class="delete-qc-btn px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[10px] font-extrabold text-rose-700 cursor-pointer"
+                            >
+                                Elimina
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderCategoriesSection() {
+            const filterType = window.appState.categoryFilter === 'income' ? 'income' : 'expense';
+            const txs = Array.isArray(window.appState.transactions) ? window.appState.transactions : [];
+            const entries = groupTransactionsByCategory(txs, filterType);
+            renderCategoryPieChart(entries, filterType);
+            renderCategoriesAccordion(entries, filterType);
+        }
+
+        function groupTransactionsByCategory(txs, filterType) {
+            const map = new Map();
+            for (const tx of txs) {
+                if (!tx || tx.type !== filterType) continue;
+                const catName = String(tx.category || 'Altro').trim() || 'Altro';
+                const amt = Number(tx.amount) || 0;
+                if (!map.has(catName)) {
+                    map.set(catName, {
+                        key: `${filterType}::${catName}`,
+                        category: catName,
+                        icon: inferCategoryIcon(catName, filterType),
+                        total: 0,
+                        items: [],
+                    });
+                }
+                const entry = map.get(catName);
+                entry.total += amt;
+                entry.items.push(tx);
+            }
+            return Array.from(map.values()).sort((a, b) => b.total - a.total);
+        }
+
+        function renderCategoryPieChart(entries, filterType) {
+            const canvas = document.getElementById('categories-pie-canvas');
+            const totalBadge = document.getElementById('categories-diagram-total-badge');
+            const totalSum = entries.reduce((acc, item) => acc + item.total, 0);
+
+            if (totalBadge) {
+                totalBadge.className = filterType === 'income'
+                    ? 'text-xs font-display font-extrabold text-emerald-700'
+                    : 'text-xs font-display font-extrabold text-rose-600';
+                totalBadge.textContent = `Totale: ${formatEuro(totalSum)}`;
+            }
+
+            if (!canvas || typeof Chart === 'undefined') return;
+
+            if (categoriesPieChart) {
+                categoriesPieChart.destroy();
+                categoriesPieChart = null;
+            }
+
+            if (!entries.length || totalSum <= 0) {
+                return;
+            }
+
+            const palette = filterType === 'income'
+                ? ['#059669', '#10b981', '#0d9488', '#65a30d', '#ca8a04', '#0284c7']
+                : ['#e11d48', '#d97706', '#9333ea', '#2563eb', '#db2777', '#ea580c'];
+
+            const ctx = canvas.getContext('2d');
+            categoriesPieChart = new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: entries.map((e) => `${e.icon} ${e.category}`),
+                    datasets: [{
+                        data: entries.map((e) => Number(e.total.toFixed(2))),
+                        backgroundColor: entries.map((_, i) => palette[i % palette.length]),
+                        borderColor: '#ffffff',
+                        borderWidth: 2,
+                    }],
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                boxWidth: 12,
+                                padding: 10,
+                                font: { size: 11, weight: 'bold' },
+                            },
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => {
+                                    const val = Number(context.raw) || 0;
+                                    const pct = totalSum > 0 ? ((val / totalSum) * 100).toFixed(1) : '0.0';
+                                    return ` ${formatEuro(val)} (${pct}%)`;
+                                },
+                            },
+                        },
+                    },
+                },
+            });
+        }
+
+        function renderCategoriesAccordion(entries, filterType) {
+            const container = document.getElementById('categories-accordion-list');
+            if (!container) return;
+
+            if (!entries.length) {
+                container.innerHTML = `
+                    <div class="rounded-2xl border border-dashed border-stone-200 p-5 text-center text-xs text-stone-500">
+                        Nessuna ${filterType === 'income' ? 'entrata' : 'uscita'} registrata al momento.
+                    </div>
+                `;
+                return;
+            }
+
+            const maxTotal = Math.max(...entries.map((e) => e.total), 1);
+            const isIncome = filterType === 'income';
+            const barColorClass = isIncome ? 'bg-emerald-500' : 'bg-rose-500';
+            const amountColorClass = isIncome ? 'text-emerald-700' : 'text-rose-600';
+            const expandedKey = window.appState.expandedCategoryKey;
+
+            container.innerHTML = entries.map((entry) => {
+                const isOpen = expandedKey === entry.key;
+                const widthPct = Math.max(8, Math.min(100, (entry.total / maxTotal) * 100));
+
+                const itemsHtml = entry.items.map((tx) => `
+                    <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-stone-200/80 px-3 py-2 text-xs">
+                        <div class="min-w-0">
+                            <p class="font-bold text-stone-800 truncate">${escapeHTML(tx.note || tx.category)}</p>
+                            <p class="text-[11px] text-stone-500">${escapeHTML(tx.date || '')}</p>
+                        </div>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <span class="font-display font-extrabold ${amountColorClass}">${formatEuro(tx.amount)}</span>
+                            <button
+                                type="button"
+                                data-edit-tx-id="${escapeHTML(tx.id)}"
+                                class="edit-tx-btn px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-[11px] cursor-pointer"
+                            >
+                                Modifica
+                            </button>
+                            <button
+                                type="button"
+                                data-delete-tx-id="${escapeHTML(tx.id)}"
+                                class="delete-tx-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] cursor-pointer"
+                            >
+                                Elimina
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                return `
+                    <div class="rounded-2xl border border-stone-200/90 bg-stone-50/80 overflow-hidden">
+                        <button
+                            type="button"
+                            data-cat-key="${escapeHTML(entry.key)}"
+                            class="category-toggle-btn w-full px-3.5 py-3 flex items-center gap-3 text-left hover:bg-stone-100/70 transition cursor-pointer"
+                        >
+                            <span class="text-base shrink-0">${escapeHTML(entry.icon)}</span>
+                            <div class="w-24 sm:w-32 shrink-0">
+                                <p class="font-display font-extrabold text-xs sm:text-sm text-stone-900 truncate">
+                                    ${escapeHTML(entry.category)}
+                                </p>
+                                <p class="text-[10px] font-semibold text-stone-500">
+                                    ${entry.items.length} ${entry.items.length === 1 ? 'voce' : 'voci'} • ${isOpen ? 'Chiudi' : 'Apri'}
+                                </p>
+                            </div>
+                            <div class="flex-1 h-2.5 rounded-full bg-stone-200/80 overflow-hidden">
+                                <div class="h-full rounded-full ${barColorClass} transition-all duration-300" style="width: ${widthPct.toFixed(1)}%"></div>
+                            </div>
+                            <span class="font-display font-extrabold text-xs sm:text-sm ${amountColorClass} shrink-0 text-right">
+                                ${formatEuro(entry.total)}
+                            </span>
+                        </button>
+                        ${isOpen ? `<div class="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-stone-200/70">${itemsHtml}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function sumPeriod(txs, predicate) {
+            let income = 0;
+            let expense = 0;
+            for (const tx of txs) {
+                if (!predicate(tx)) continue;
+                const amt = Number(tx.amount) || 0;
+                if (tx.type === 'income') income += amt;
+                else expense += amt;
+            }
+            return { income, expense, net: income - expense };
+        }
+
+        function renderComparisonPanel() {
+            const state = window.appState;
+            const panel = document.getElementById('comparison-panel');
+            if (!panel) return;
+            panel.classList.toggle('hidden', !state.comparisonOpen);
+            if (!state.comparisonOpen) return;
+
+            const mode = state.comparisonMode || 'month';
+            document.querySelectorAll('.compare-mode-btn').forEach((btn) => {
+                const active = btn.dataset.compareMode === mode;
+                btn.className = active
+                    ? 'compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-900 text-white border-stone-900 cursor-pointer'
+                    : 'compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 cursor-pointer';
+            });
+
+            const mCtrl = document.getElementById('compare-controls-month');
+            const yCtrl = document.getElementById('compare-controls-year');
+            const rCtrl = document.getElementById('compare-controls-range');
+            if (mCtrl) mCtrl.className = mode === 'month' ? 'grid grid-cols-2 gap-2.5' : 'hidden grid-cols-2 gap-2.5';
+            if (yCtrl) yCtrl.className = mode === 'year' ? 'grid grid-cols-2 gap-2.5' : 'hidden grid-cols-2 gap-2.5';
+            if (rCtrl) rCtrl.className = mode === 'range' ? 'grid grid-cols-2 gap-2.5' : 'hidden grid-cols-2 gap-2.5';
+
+            const txs = Array.isArray(state.transactions) ? state.transactions : [];
+            const box = document.getElementById('compare-result-box');
+            if (!box) return;
+
+            if (mode === 'month') {
+                const mFrom = document.getElementById('compare-month-from')?.value || '2026-11';
+                const mTo = document.getElementById('compare-month-to')?.value || '2026-12';
+                const resFrom = sumPeriod(txs, (t) => String(t.date || '').startsWith(mFrom));
+                const resTo = sumPeriod(txs, (t) => String(t.date || '').startsWith(mTo));
+                const diffExp = resTo.expense - resFrom.expense;
+                box.innerHTML = `
+                    <div class="flex justify-between font-bold text-stone-700">
+                        <span>DA ${escapeHTML(formatMonthLabel(mFrom))}:</span>
+                        <span class="text-rose-600">Uscite ${formatEuro(resFrom.expense)}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-stone-700">
+                        <span>A ${escapeHTML(formatMonthLabel(mTo))}:</span>
+                        <span class="text-rose-600">Uscite ${formatEuro(resTo.expense)}</span>
+                    </div>
+                    <div class="pt-1.5 border-t border-stone-200 flex justify-between font-extrabold text-stone-900">
+                        <span>Differenza uscite:</span>
+                        <span>${diffExp >= 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                    </div>
+                `;
+            } else if (mode === 'year') {
+                const yFrom = String(document.getElementById('compare-year-from')?.value || '2025');
+                const yTo = String(document.getElementById('compare-year-to')?.value || '2026');
+                const resFrom = sumPeriod(txs, (t) => String(t.date || '').startsWith(yFrom + '-'));
+                const resTo = sumPeriod(txs, (t) => String(t.date || '').startsWith(yTo + '-'));
+                const diffExp = resTo.expense - resFrom.expense;
+                box.innerHTML = `
+                    <div class="flex justify-between font-bold text-stone-700">
+                        <span>DA Anno ${escapeHTML(yFrom)}:</span>
+                        <span class="text-rose-600">Uscite ${formatEuro(resFrom.expense)}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-stone-700">
+                        <span>A Anno ${escapeHTML(yTo)}:</span>
+                        <span class="text-rose-600">Uscite ${formatEuro(resTo.expense)}</span>
+                    </div>
+                    <div class="pt-1.5 border-t border-stone-200 flex justify-between font-extrabold text-stone-900">
+                        <span>Differenza annuale uscite:</span>
+                        <span>${diffExp >= 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                    </div>
+                `;
+            } else {
+                const dFrom = document.getElementById('compare-date-from')?.value || '2026-07-01';
+                const dTo = document.getElementById('compare-date-to')?.value || '2026-12-31';
+                const resRange = sumPeriod(txs, (t) => {
+                    const d = String(t.date || '');
+                    return d >= dFrom && d <= dTo;
+                });
+                box.innerHTML = `
+                    <div class="flex justify-between font-bold text-stone-700">
+                        <span>Periodo ${escapeHTML(dFrom)} → ${escapeHTML(dTo)}:</span>
+                        <span class="text-emerald-700">Entrate ${formatEuro(resRange.income)}</span>
+                    </div>
+                    <div class="flex justify-between font-bold text-stone-700">
+                        <span>Totale uscite nel periodo:</span>
+                        <span class="text-rose-600">${formatEuro(resRange.expense)}</span>
+                    </div>
+                    <div class="pt-1.5 border-t border-stone-200 flex justify-between font-extrabold text-stone-900">
+                        <span>Saldo netto periodo:</span>
+                        <span>${formatEuro(resRange.net)}</span>
+                    </div>
+                `;
+            }
+        }
+
+        function renderAll() {
+            renderCardAndBoxes();
+            renderQuickCommands();
+            renderCategoriesSection();
+            renderComparisonPanel();
+        }
+
+        function openMovementModal(options = {}) {
+            const modal = document.getElementById('movement-modal');
+            if (!modal) return;
+
+            const editId = options.editId || '';
+            const type = options.type === 'income' ? 'income' : 'expense';
+            const category = options.category || '';
+            const amount = options.amount ? String(options.amount) : '';
+            const date = options.date || `${window.appState.selectedMonth || '2026-12'}-04`;
+            const note = options.note || '';
+
+            document.getElementById('movement-edit-id').value = editId;
+            document.getElementById('movement-modal-title').textContent = editId ? 'Modifica Operazione' : 'Nuova Operazione';
+            document.getElementById('movement-category').value = category;
+            document.getElementById('movement-amount').value = amount;
+            document.getElementById('movement-date').value = date;
+            document.getElementById('movement-note').value = note;
+
+            setModalType(type);
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeMovementModal() {
+            const modal = document.getElementById('movement-modal');
+            if (!modal) return;
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function setModalType(type) {
+            const nextType = type === 'income' ? 'income' : 'expense';
+            window.__modalType = nextType;
+            const btnExp = document.getElementById('modal-type-expense');
+            const btnInc = document.getElementById('modal-type-income');
+            if (!btnExp || !btnInc) return;
+
+            if (nextType === 'income') {
+                btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer';
+                btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
+            } else {
+                btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer';
+                btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
+            }
+        }
+
+        function bindEvents() {
+            document.getElementById('bottom-tab-card')?.addEventListener('click', () => setActiveTab('card'));
+            document.getElementById('bottom-tab-categories')?.addEventListener('click', () => setActiveTab('categories'));
+
+            document.getElementById('prev-month-btn')?.addEventListener('click', () => {
+                window.appState.selectedMonth = shiftMonth(window.appState.selectedMonth, -1);
+                saveState(true);
+                renderAll();
+            });
+
+            document.getElementById('next-month-btn')?.addEventListener('click', () => {
+                window.appState.selectedMonth = shiftMonth(window.appState.selectedMonth, 1);
+                saveState(true);
+                renderAll();
+            });
+
+            document.getElementById('cloud-connect-btn')?.addEventListener('click', async () => {
+                const input = document.getElementById('cloud-room-input');
+                const cleaned = String(input?.value || DEFAULT_ROOM_CODE)
+                    .trim()
+                    .toLowerCase()
+                    .replace(/[^a-z0-9_-]/g, '-') || DEFAULT_ROOM_CODE;
+                window.appState.roomCode = cleaned;
+                if (input) input.value = cleaned;
+                saveState(false);
+                if (cloudDb && cloudUser) {
+                    await subscribeCloudRoom();
+                    showToast(`Stanza "${cleaned}" sincronizzata`);
+                } else {
+                    updateCloudStatusUI('local', `Locale • ${cleaned}`);
+                    showToast(`Stanza impostata su "${cleaned}"`);
+                }
+            });
+
+            document.getElementById('quick-add-income-btn')?.addEventListener('click', () => {
+                openMovementModal({ type: 'income' });
+            });
+
+            document.getElementById('quick-add-expense-btn')?.addEventListener('click', () => {
+                openMovementModal({ type: 'expense' });
+            });
+
+            document.getElementById('quick-commands-grid')?.addEventListener('click', (e) => {
+                const delBtn = e.target.closest('.delete-qc-btn');
+                if (delBtn) {
+                    const qcId = delBtn.dataset.deleteQcId;
+                    window.appState.quickCommands = (window.appState.quickCommands || []).filter((c) => c.id !== qcId);
+                    saveState(true);
+                    renderQuickCommands();
+                    showToast('Categoria rimossa');
+                    return;
+                }
+
+                const moveBtn = e.target.closest('.move-qc-btn');
+                if (moveBtn) {
+                    const qcId = moveBtn.dataset.moveQcId;
+                    const dir = Number(moveBtn.dataset.moveDir) || 0;
+                    const list = Array.isArray(window.appState.quickCommands) ? window.appState.quickCommands : [];
+                    const idx = list.findIndex((c) => c.id === qcId);
+                    const targetIdx = idx + dir;
+                    if (idx !== -1 && targetIdx >= 0 && targetIdx < list.length) {
+                        const [moved] = list.splice(idx, 1);
+                        list.splice(targetIdx, 0, moved);
+                        saveState(true);
+                        renderQuickCommands();
+                    }
+                    return;
+                }
+
+                const trigger = e.target.closest('.quick-command-trigger');
+                if (!trigger) return;
+                const qcId = trigger.dataset.qcId;
+                const cmd = (window.appState.quickCommands || []).find((c) => c.id === qcId);
+                if (!cmd) return;
+                openMovementModal({
+                    type: cmd.type,
+                    category: cmd.label,
+                    amount: Number(cmd.amount) > 0 ? cmd.amount : '',
+                    note: cmd.note || '',
+                });
+            });
+
+            // Nuovo comando rapido categoria
+            const newCatModal = document.getElementById('new-category-modal');
+            document.getElementById('open-new-category-btn')?.addEventListener('click', () => {
+                newCatModal?.classList.remove('hidden');
+                newCatModal?.classList.add('flex');
+            });
+            document.getElementById('close-new-category-modal')?.addEventListener('click', () => {
+                newCatModal?.classList.add('hidden');
+                newCatModal?.classList.remove('flex');
+            });
+            document.getElementById('cancel-new-category-btn')?.addEventListener('click', () => {
+                newCatModal?.classList.add('hidden');
+                newCatModal?.classList.remove('flex');
+            });
+            document.getElementById('new-category-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = String(document.getElementById('new-cat-name')?.value || '').trim();
+                const type = document.getElementById('new-cat-type')?.value === 'income' ? 'income' : 'expense';
+                const amount = Number(document.getElementById('new-cat-amount')?.value) || 0;
+                if (!name) return;
+                const icon = inferCategoryIcon(name, type);
+                if (!Array.isArray(window.appState.quickCommands)) {
+                    window.appState.quickCommands = [];
+                }
+                window.appState.quickCommands.push({
+                    id: 'qc-' + Date.now(),
+                    label: name,
+                    icon,
+                    type,
+                    amount,
+                    note: name,
+                });
+                saveState(true);
+                renderQuickCommands();
+                e.target.reset();
+                newCatModal?.classList.add('hidden');
+                newCatModal?.classList.remove('flex');
+                showToast(`${icon} Categoria "${name}" aggiunta`);
+            });
+
+            // Saldo iniziale
+            const balModal = document.getElementById('initial-balance-modal');
+            document.getElementById('edit-initial-balance-btn')?.addEventListener('click', () => {
+                document.getElementById('initial-balance-input').value = String(window.appState.initialBalance ?? 800);
+                balModal?.classList.remove('hidden');
+                balModal?.classList.add('flex');
+            });
+            document.getElementById('close-balance-modal')?.addEventListener('click', () => {
+                balModal?.classList.add('hidden');
+                balModal?.classList.remove('flex');
+            });
+            document.getElementById('cancel-balance-btn')?.addEventListener('click', () => {
+                balModal?.classList.add('hidden');
+                balModal?.classList.remove('flex');
+            });
+            document.getElementById('balance-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = Number(document.getElementById('initial-balance-input')?.value);
+                if (Number.isNaN(val)) return;
+                window.appState.initialBalance = val;
+                saveState(true);
+                renderCardAndBoxes();
+                balModal?.classList.add('hidden');
+                balModal?.classList.remove('flex');
+                showToast('Saldo iniziale aggiornato');
+            });
+
+            // Modale operazione
+            document.getElementById('modal-type-expense')?.addEventListener('click', () => setModalType('expense'));
+            document.getElementById('modal-type-income')?.addEventListener('click', () => setModalType('income'));
+            document.getElementById('close-movement-modal')?.addEventListener('click', closeMovementModal);
+            document.getElementById('cancel-movement-btn')?.addEventListener('click', closeMovementModal);
+
+            document.getElementById('movement-form')?.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('movement-edit-id')?.value || '';
+                const type = window.__modalType === 'income' ? 'income' : 'expense';
+                const category = String(document.getElementById('movement-category')?.value || '').trim();
+                const amount = Number(document.getElementById('movement-amount')?.value);
+                const date = String(document.getElementById('movement-date')?.value || '').trim();
+                const note = String(document.getElementById('movement-note')?.value || '').trim();
+
+                if (!category || Number.isNaN(amount) || amount <= 0 || !date) return;
+
+                if (editId) {
+                    const idx = window.appState.transactions.findIndex((t) => t.id === editId);
+                    if (idx !== -1) {
+                        window.appState.transactions[idx] = {
+                            ...window.appState.transactions[idx],
+                            type,
+                            category,
+                            amount,
+                            date,
+                            note,
+                        };
+                    }
+                    showToast('Operazione modificata');
+                } else {
+                    window.appState.transactions.unshift({
+                        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        type,
+                        category,
+                        amount,
+                        date,
+                        note,
+                    });
+                    if (/^\d{4}-\d{2}/.test(date)) {
+                        window.appState.selectedMonth = date.slice(0, 7);
+                    }
+                    showToast('Operazione salvata');
+                }
+
+                saveState(true);
+                renderAll();
+                closeMovementModal();
+            });
+
+            // Filtro USC / ENT nella seconda pagina
+            document.getElementById('cat-filter-expense')?.addEventListener('click', () => {
+                window.appState.categoryFilter = 'expense';
+                window.appState.expandedCategoryKey = null;
+                saveState(false);
+                renderCategoriesSection();
+            });
+
+            document.getElementById('cat-filter-income')?.addEventListener('click', () => {
+                window.appState.categoryFilter = 'income';
+                window.appState.expandedCategoryKey = null;
+                saveState(false);
+                renderCategoriesSection();
+            });
+
+            // Apertura/chiusura categoria + modifica/elimina operazione
+            document.getElementById('categories-accordion-list')?.addEventListener('click', (e) => {
+                const editBtn = e.target.closest('.edit-tx-btn');
+                if (editBtn) {
+                    const txId = editBtn.dataset.editTxId;
+                    const tx = window.appState.transactions.find((t) => t.id === txId);
+                    if (tx) {
+                        openMovementModal({
+                            editId: tx.id,
+                            type: tx.type,
+                            category: tx.category,
+                            amount: tx.amount,
+                            date: tx.date,
+                            note: tx.note,
+                        });
+                    }
+                    return;
+                }
+
+                const delBtn = e.target.closest('.delete-tx-btn');
+                if (delBtn) {
+                    const txId = delBtn.dataset.deleteTxId;
+                    window.appState.transactions = window.appState.transactions.filter((t) => t.id !== txId);
+                    saveState(true);
+                    renderAll();
+                    showToast('Operazione eliminata');
+                    return;
+                }
+
+                const toggleBtn = e.target.closest('.category-toggle-btn');
+                if (toggleBtn) {
+                    const key = toggleBtn.dataset.catKey;
+                    window.appState.expandedCategoryKey = window.appState.expandedCategoryKey === key ? null : key;
+                    renderCategoriesSection();
+                }
+            });
+
+            // Confronto periodi
+            document.getElementById('toggle-comparison-btn')?.addEventListener('click', () => {
+                window.appState.comparisonOpen = !window.appState.comparisonOpen;
+                saveState(false);
+                renderComparisonPanel();
+            });
+
+            document.querySelectorAll('.compare-mode-btn').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    window.appState.comparisonMode = btn.dataset.compareMode;
+                    saveState(false);
+                    renderComparisonPanel();
+                });
+            });
+
+            ['compare-month-from', 'compare-month-to', 'compare-year-from', 'compare-year-to', 'compare-date-from', 'compare-date-to']
+                .forEach((id) => {
+                    document.getElementById(id)?.addEventListener('change', renderComparisonPanel);
+                });
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            window.appState = loadInitialState();
+            bindEvents();
+            setActiveTab(window.appState.activeTab);
+            renderAll();
+            initCloudSync();
+        });
+    </script>
 </body>
 </html>
