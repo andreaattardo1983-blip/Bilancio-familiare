@@ -1,422 +1,397 @@
 <!DOCTYPE html>
 <html lang="it">
 <head>
-    <meta charset="UTF-8">
+    <!-- Viewport responsive per smartphone, tablet e desktop -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CasaSmart Finance — ANDREA & MARIELLA</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <meta charset="UTF-8">
+    <title>CasaSmart Finance</title>
+    <!-- Font Inter e Tailwind CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
     <style>
+        /* Stili base e design tokens coerenti con l'interfaccia */
+        * {
+            box-sizing: border-box;
+        }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #f6f4ef;
-            color: #1c1917;
-            overflow-x: hidden;
+            background-color: #f6f4f0;
+            color: #18181b;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
         }
-        .font-display {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
         }
+        /* Card dorata in stile Gold Card */
         .gold-card {
-            background: linear-gradient(135deg, #2b210d 0%, #5e4718 46%, #8f6b20 100%);
-            box-shadow: 0 18px 34px -14px rgba(43, 33, 13, 0.45);
+            background: linear-gradient(125deg, #4b3808 0%, #7d6116 42%, #9e7d22 72%, #5e450a 100%);
+            box-shadow: 0 18px 34px -14px rgba(68, 50, 8, 0.45);
         }
-        .gold-shimmer {
-            background: radial-gradient(circle at 85% 18%, rgba(254, 240, 138, 0.24), transparent 52%);
+        /* Animazione leggera per le modali */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .tab-panel {
-            display: none;
-        }
-        .tab-panel.active {
-            display: block;
+        .modal-animate {
+            animation: fadeIn 0.18s ease-out;
         }
     </style>
 </head>
-<body class="min-h-screen pb-28">
-    <!-- Toast di notifica -->
-    <div id="toast-box" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-opacity duration-200">
-        <div id="toast-text" class="px-4 py-2 rounded-2xl bg-stone-900 text-white text-xs sm:text-sm font-bold shadow-lg"></div>
-    </div>
+<body class="min-h-screen pb-24">
 
-    <!-- Contenuto principale -->
-    <div class="max-w-2xl mx-auto px-3.5 sm:px-5 pt-4 sm:pt-6 space-y-4">
-        <!-- Intestazione con stato cloud e selezione mese -->
-        <div class="flex flex-wrap items-center justify-between gap-2 px-1">
-            <div class="flex items-center gap-2 min-w-0">
-                <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0"></span>
-                <span class="font-display text-xs sm:text-sm font-extrabold tracking-tight text-stone-800 truncate">
-                    ANDREA & MARIELLA
-                </span>
-                <span id="cloud-status-label" class="text-[11px] font-bold text-stone-500 truncate">
-                    Locale • andrea-mariella
-                </span>
-            </div>
-            <div class="flex items-center gap-1.5">
-                <button
-                    id="prev-month-btn"
-                    type="button"
-                    aria-label="Mese precedente"
-                    class="w-7 h-7 rounded-xl bg-white border border-stone-200/90 text-stone-700 font-bold text-xs flex items-center justify-center hover:bg-stone-50 cursor-pointer"
-                >
-                    ‹
-                </button>
-                <span id="current-month-badge" class="px-2.5 py-1 rounded-xl bg-white border border-stone-200/90 text-xs font-extrabold text-stone-800">
-                    Dicembre 2026
-                </span>
-                <button
-                    id="next-month-btn"
-                    type="button"
-                    aria-label="Mese successivo"
-                    class="w-7 h-7 rounded-xl bg-white border border-stone-200/90 text-stone-700 font-bold text-xs flex items-center justify-center hover:bg-stone-50 cursor-pointer"
-                >
-                    ›
-                </button>
-            </div>
-        </div>
+    <!-- Contenitore principale centrato e fluido -->
+    <div class="max-w-3xl mx-auto px-3 sm:px-6 pt-4 sm:pt-6 space-y-4">
 
-        <!-- Barra Stanza Cloud in tempo reale tra dispositivi -->
-        <div class="rounded-2xl bg-white/95 border border-stone-200/80 px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-sm">
-            <div class="flex items-center gap-2 min-w-0">
-                <span class="font-extrabold text-stone-700 shrink-0">☁️ Stanza Cloud:</span>
+        <!-- Barra superiore compatta per Stanza Cloud e sincronizzazione dispositivi -->
+        <header class="bg-white/90 backdrop-blur border border-stone-200/80 rounded-2xl p-3 shadow-sm flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2">
+                <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+                <span id="cloud-status-text" class="text-xs font-semibold text-stone-700">Cloud • Connessione...</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <label for="cloud-room-input" class="text-[11px] font-medium text-stone-500">Stanza:</label>
                 <input
                     id="cloud-room-input"
                     type="text"
                     value="andrea-mariella"
-                    aria-label="Codice stanza cloud"
-                    class="w-36 sm:w-44 rounded-xl border border-stone-200 bg-stone-50 px-2.5 py-1 text-xs font-bold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-400"
+                    class="w-32 sm:w-40 text-xs font-semibold bg-stone-100 border border-stone-200 rounded-xl px-2.5 py-1.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    placeholder="es. andrea-mariella"
                 >
-            </div>
-            <div class="flex items-center gap-1.5">
                 <button
-                    id="cloud-connect-btn"
                     type="button"
-                    class="px-3 py-1 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-[11px] cursor-pointer"
+                    id="cloud-apply-room-btn"
+                    class="text-xs font-semibold bg-stone-900 text-white px-3 py-1.5 rounded-xl hover:bg-stone-800 active:scale-[0.99] transition"
                 >
-                    Collega / Sync
+                    Collega
+                </button>
+                <button
+                    type="button"
+                    id="cloud-copy-link-btn"
+                    class="text-xs font-semibold bg-amber-100 text-amber-900 border border-amber-200 px-3 py-1.5 rounded-xl hover:bg-amber-200/80 active:scale-[0.99] transition"
+                >
+                    Copia Link
+                </button>
+                <button
+                    type="button"
+                    id="cloud-open-cfg-btn"
+                    title="Impostazioni Cloud"
+                    class="text-xs font-semibold bg-stone-100 text-stone-700 border border-stone-200 px-2.5 py-1.5 rounded-xl hover:bg-stone-200/70 transition"
+                >
+                    ⚙️
                 </button>
             </div>
-        </div>
+        </header>
 
-        <!-- SCHEDA 1: CARD & +/− -->
-        <section id="tab-card" class="tab-panel active space-y-4">
-            <!-- Gold Card -->
-            <div class="gold-card rounded-3xl p-5 sm:p-6 text-white relative overflow-hidden">
-                <div class="gold-shimmer absolute inset-0 pointer-events-none"></div>
-                <div class="relative z-10 flex items-start justify-between gap-3">
+        <!-- ==================== PAGINA 1: CARD & +/− ==================== -->
+        <main id="page-card" class="space-y-4">
+
+            <!-- Gold Card Disponibilità & Saldo Iniziale -->
+            <section class="gold-card rounded-3xl p-5 sm:p-7 text-white relative overflow-hidden">
+                <div class="flex items-start justify-between gap-3">
                     <div>
-                        <p class="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-200/85">
+                        <p class="text-[11px] sm:text-xs font-semibold tracking-[0.14em] text-amber-200/90 uppercase">
                             Disponibilità Attuale
                         </p>
-                        <p id="card-available-balance" class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">
-                            707,45 €
-                        </p>
+                        <h1 id="available-balance-display" class="text-4xl sm:text-5xl font-extrabold tracking-tight tabular-nums mt-1.5">
+                            800,00 €
+                        </h1>
                     </div>
-                    <span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/20 text-[11px] font-bold text-amber-100">
-                        GOLD CARD
+                    <span class="px-3 py-1 rounded-full text-[11px] font-bold tracking-wider uppercase bg-white/15 border border-white/25 text-amber-100">
+                        Gold Card
                     </span>
                 </div>
 
-                <div class="relative z-10 mt-6 pt-4 border-t border-white/15 flex flex-wrap items-end justify-between gap-3 text-xs">
+                <div class="mt-8 pt-4 border-t border-white/15 flex items-end justify-between gap-4">
                     <div>
-                        <p class="text-[10px] uppercase tracking-wider text-amber-200/75">Intestatari</p>
-                        <p class="font-display font-extrabold tracking-wide text-sm text-white mt-0.5">
-                            ANDREA & MARIELLA
+                        <p class="text-[10px] font-semibold tracking-widest text-amber-200/75 uppercase">
+                            Intestatari
+                        </p>
+                        <p class="text-sm sm:text-base font-bold tracking-wide text-white mt-0.5">
+                            ANDREA &amp; MARIELLA
                         </p>
                     </div>
                     <div class="text-right">
-                        <p class="text-[10px] uppercase tracking-wider text-amber-200/75">Saldo Iniziale</p>
+                        <p class="text-[10px] font-semibold tracking-widest text-amber-200/75 uppercase">
+                            Saldo Iniziale
+                        </p>
                         <button
-                            id="edit-initial-balance-btn"
                             type="button"
-                            class="font-display font-extrabold text-sm text-amber-200 underline decoration-amber-300/60 underline-offset-4 hover:text-white cursor-pointer mt-0.5"
+                            id="edit-initial-balance-btn"
+                            class="text-sm sm:text-base font-bold underline decoration-amber-300/80 underline-offset-4 text-amber-100 hover:text-white tabular-nums mt-0.5 transition"
                         >
-                            <span id="card-initial-balance">800,00 €</span>
+                            <span id="initial-balance-display">800,00 €</span>
                         </button>
                     </div>
                 </div>
-            </div>
+            </section>
 
             <!-- Riquadri Entrate (+) e Uscite (−) -->
-            <div class="grid grid-cols-2 gap-3">
-                <div class="rounded-3xl bg-emerald-50/90 border border-emerald-200/80 p-4 flex flex-col justify-between">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Entrate</p>
-                            <p id="box-income-month" class="font-display text-xl sm:text-2xl font-extrabold text-emerald-700 mt-1">
-                                0,00 €
-                            </p>
-                        </div>
-                        <button
-                            id="quick-add-income-btn"
-                            type="button"
-                            aria-label="Aggiungi entrata"
-                            class="w-9 h-9 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-lg flex items-center justify-center shadow-sm cursor-pointer shrink-0"
-                        >
-                            +
-                        </button>
-                    </div>
-                    <p id="box-income-count" class="text-[11px] font-semibold text-emerald-700/80 mt-2">
-                        0 entrate nel mese
-                    </p>
-                </div>
-
-                <div class="rounded-3xl bg-rose-50/90 border border-rose-200/80 p-4 flex flex-col justify-between">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <p class="text-[11px] font-extrabold uppercase tracking-wider text-rose-800">Uscite</p>
-                            <p id="box-expense-month" class="font-display text-xl sm:text-2xl font-extrabold text-rose-600 mt-1">
-                                92,55 €
-                            </p>
-                        </div>
-                        <button
-                            id="quick-add-expense-btn"
-                            type="button"
-                            aria-label="Aggiungi uscita"
-                            class="w-9 h-9 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-lg flex items-center justify-center shadow-sm cursor-pointer shrink-0"
-                        >
-                            −
-                        </button>
-                    </div>
-                    <p id="box-expense-count" class="text-[11px] font-semibold text-rose-700/80 mt-2">
-                        2 uscite nel mese
-                    </p>
-                </div>
-            </div>
-
-            <!-- Comandi Rapidi -->
-            <div class="rounded-3xl bg-white border border-stone-200/80 p-4 sm:p-5 space-y-3 shadow-sm">
-                <div class="flex items-center justify-between gap-2">
+            <section class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                <!-- Entrate -->
+                <div class="bg-emerald-50/90 border border-emerald-200/90 rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
                     <div>
-                        <div class="flex items-center gap-2">
-                            <h2 class="font-display text-sm sm:text-base font-extrabold text-stone-900">
-                                COMANDI RAPIDI
-                            </h2>
-                            <span id="quick-commands-count" class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-[11px] font-extrabold">
-                                7
-                            </span>
-                        </div>
-                        <p class="text-xs text-stone-500 mt-0.5">
-                            Tocca per inserire una voce, sposta con ↑ ↓ o elimina categorie
+                        <p class="text-xs font-bold tracking-wider text-emerald-800 uppercase">Entrate</p>
+                        <p id="month-income-display" class="text-2xl sm:text-3xl font-extrabold text-emerald-700 tabular-nums mt-1">
+                            0,00 €
+                        </p>
+                        <p id="month-income-count" class="text-xs text-emerald-700/80 mt-1">
+                            0 entrate nel mese
                         </p>
                     </div>
                     <button
-                        id="open-new-category-btn"
                         type="button"
-                        class="px-3 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 font-extrabold text-xs cursor-pointer shrink-0"
+                        id="quick-add-income-btn"
+                        aria-label="Nuova entrata"
+                        class="w-11 h-11 rounded-full bg-emerald-600 text-white text-xl font-bold shadow-sm hover:bg-emerald-700 active:scale-95 transition flex items-center justify-center shrink-0"
+                    >
+                        +
+                    </button>
+                </div>
+
+                <!-- Uscite -->
+                <div class="bg-rose-50/90 border border-rose-200/90 rounded-3xl p-4 sm:p-5 flex items-center justify-between gap-3">
+                    <div>
+                        <p class="text-xs font-bold tracking-wider text-rose-800 uppercase">Uscite</p>
+                        <p id="month-expense-display" class="text-2xl sm:text-3xl font-extrabold text-rose-600 tabular-nums mt-1">
+                            0,00 €
+                        </p>
+                        <p id="month-expense-count" class="text-xs text-rose-700/80 mt-1">
+                            0 uscite nel mese
+                        </p>
+                    </div>
+                    <button
+                        type="button"
+                        id="quick-add-expense-btn"
+                        aria-label="Nuova uscita"
+                        class="w-11 h-11 rounded-full bg-rose-600 text-white text-xl font-bold shadow-sm hover:bg-rose-700 active:scale-95 transition flex items-center justify-center shrink-0"
+                    >
+                        −
+                    </button>
+                </div>
+            </section>
+
+            <!-- Sezione Comandi Rapidi: riordinabili, aggiungibili, eliminabili, senza cifra sotto il nome -->
+            <section class="bg-white border border-stone-200/80 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="text-base sm:text-lg font-extrabold tracking-tight text-stone-900 uppercase">
+                            Comandi Rapidi
+                        </h2>
+                        <span id="quick-cat-count" class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 tabular-nums">
+                            0
+                        </span>
+                    </div>
+                    <button
+                        type="button"
+                        id="open-new-category-btn"
+                        class="px-3.5 py-2 rounded-2xl text-xs font-bold bg-amber-100 text-amber-950 border border-amber-200 hover:bg-amber-200/80 active:scale-[0.99] transition"
                     >
                         + Categoria
                     </button>
                 </div>
 
-                <div id="quick-commands-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
-            </div>
-        </section>
+                <p class="text-xs text-stone-500">
+                    Tocca una categoria per inserire una voce, sposta con ↑ ↓ o elimina categorie
+                </p>
 
-        <!-- SCHEDA 2: CATEGORIE & CONFRONTO -->
-        <section id="tab-categories" class="tab-panel space-y-4">
-            <div class="rounded-3xl bg-white border border-stone-200/80 p-4 sm:p-5 space-y-4 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div>
-                        <h2 class="font-display text-base sm:text-lg font-extrabold text-stone-900">
-                            CATEGORIE & VOCI REGISTRATE
-                        </h2>
-                        <p class="text-xs text-stone-500 mt-0.5">
-                            Tocca una categoria per aprire o chiudere le operazioni, modificarle o eliminarle
-                        </p>
-                    </div>
+                <!-- Griglia Comandi Rapidi -->
+                <div id="quick-commands-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <!-- Popolato dinamicamente via JS -->
+                </div>
+            </section>
+        </main>
 
-                    <!-- Switch USC / ENT -->
-                    <div class="inline-flex rounded-xl bg-stone-100 p-1 border border-stone-200/80">
-                        <button
-                            id="cat-filter-expense"
-                            type="button"
-                            class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-rose-600 text-white"
-                        >
-                            USC
-                        </button>
-                        <button
-                            id="cat-filter-income"
-                            type="button"
-                            class="px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-stone-600 hover:text-stone-900"
-                        >
-                            ENT
-                        </button>
-                    </div>
+        <!-- ==================== PAGINA 2: CATEGORIE & CONFRONTO ==================== -->
+        <section id="page-categories" class="hidden space-y-4">
+            <div class="bg-white border border-stone-200/80 rounded-3xl p-4 sm:p-6 shadow-sm space-y-5">
+                <div>
+                    <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 uppercase">
+                        Categorie &amp; Voci Registrate
+                    </h2>
+                    <p class="text-xs sm:text-sm text-stone-500 mt-0.5">
+                        Tocca una categoria per aprire o chiudere le operazioni, modificarle o eliminarle
+                    </p>
                 </div>
 
-                <!-- Diagramma a Torta -->
-                <div class="rounded-2xl bg-stone-50/90 border border-stone-200/80 p-3.5">
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <p class="text-[11px] font-extrabold uppercase tracking-wider text-stone-500">
-                            Diagramma a Torta Categorie
-                        </p>
-                        <span id="categories-diagram-total-badge" class="text-xs font-display font-extrabold text-rose-600">
-                            Totale: 92,55 €
-                        </span>
-                    </div>
-                    <div class="h-52 sm:h-56 relative">
-                        <canvas id="categories-pie-canvas"></canvas>
-                    </div>
-                </div>
-
-                <!-- Elenco unico senza ripetizioni: riga con barra orizzontale + totale a destra + apertura operazioni al clic -->
-                <div id="categories-accordion-list" class="space-y-2.5"></div>
-            </div>
-
-            <!-- Tasto Confronto posto sotto Categorie & Voci Registrate -->
-            <div class="rounded-3xl bg-white border border-stone-200/80 p-4 sm:p-5 space-y-4 shadow-sm">
-                <div class="flex items-center justify-between gap-3">
-                    <div>
-                        <h3 class="font-display text-sm sm:text-base font-extrabold text-stone-900">
-                            CONFRONTO PERIODI
-                        </h3>
-                        <p class="text-xs text-stone-500 mt-0.5">
-                            Confronta mese, anno o periodi più lunghi da / a
-                        </p>
-                    </div>
+                <!-- Selettore USC / ENT -->
+                <div class="inline-flex bg-stone-100 p-1 rounded-2xl border border-stone-200/80">
                     <button
-                        id="toggle-comparison-btn"
                         type="button"
-                        class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs cursor-pointer shrink-0"
+                        id="filter-type-expense"
+                        class="px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-rose-600 text-white shadow-sm transition"
                     >
-                        Confronto
+                        USC
+                    </button>
+                    <button
+                        type="button"
+                        id="filter-type-income"
+                        class="px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-stone-600 hover:text-stone-900 transition"
+                    >
+                        ENT
                     </button>
                 </div>
 
-                <div id="comparison-panel" class="hidden pt-3 border-t border-stone-200/80 space-y-3">
-                    <div class="grid grid-cols-3 gap-2">
-                        <button
-                            type="button"
-                            data-compare-mode="month"
-                            class="compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-900 text-white border-stone-900 cursor-pointer"
-                        >
-                            Mese
-                        </button>
-                        <button
-                            type="button"
-                            data-compare-mode="year"
-                            class="compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 cursor-pointer"
-                        >
-                            Anno
-                        </button>
-                        <button
-                            type="button"
-                            data-compare-mode="range"
-                            class="compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 cursor-pointer"
-                        >
-                            Periodo lungo
-                        </button>
+                <!-- Diagramma a Torta + Ripartizione -->
+                <div class="bg-stone-50/90 border border-stone-200/80 rounded-2xl p-4 sm:p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3">
+                        <span class="text-[11px] font-bold tracking-wider text-stone-500 uppercase">
+                            Diagramma a Torta Categorie
+                        </span>
+                        <span id="pie-total-label" class="text-sm font-extrabold text-rose-600 tabular-nums">
+                            Totale: 0,00 €
+                        </span>
                     </div>
-
-                    <!-- Controlli DA / A -->
-                    <div id="compare-controls-month" class="grid grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DA MESE</label>
-                            <input id="compare-month-from" type="month" value="2026-11" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">A MESE</label>
-                            <input id="compare-month-to" type="month" value="2026-12" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
-                        </div>
+                    <div id="pie-chart-container" class="flex flex-col sm:flex-row items-center gap-4">
+                        <!-- Diagramma a torta e legenda popolate via JS -->
                     </div>
+                </div>
 
-                    <div id="compare-controls-year" class="hidden grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DA ANNO</label>
-                            <input id="compare-year-from" type="number" min="2020" max="2040" value="2025" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">A ANNO</label>
-                            <input id="compare-year-to" type="number" min="2020" max="2040" value="2026" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
-                        </div>
+                <!-- Elenco unico categorie con linea orizzontale, totale a destra e apertura voci al clic -->
+                <div id="categories-accordion-list" class="space-y-2.5">
+                    <!-- Popolato dinamicamente via JS -->
+                </div>
+            </div>
+
+            <!-- Pannello Confronto Periodi a scomparsa posizionato sotto -->
+            <div class="bg-white border border-stone-200/80 rounded-3xl p-4 sm:p-6 shadow-sm space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                        <h3 class="text-base sm:text-lg font-extrabold text-stone-900 uppercase">
+                            Confronto Periodi
+                        </h3>
+                        <p class="text-xs text-stone-500">
+                            Confronta entrate, uscite e saldo netto tra mesi, anni o periodi
+                        </p>
                     </div>
+                    <button
+                        type="button"
+                        id="toggle-compare-panel-btn"
+                        aria-expanded="false"
+                        class="px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-stone-900 text-white hover:bg-stone-800 transition flex items-center gap-1.5"
+                    >
+                        <span id="toggle-compare-label">Apri Confronto</span>
+                        <span id="toggle-compare-arrow">▼</span>
+                    </button>
+                </div>
 
-                    <div id="compare-controls-range" class="hidden grid-cols-2 gap-2.5">
-                        <div>
-                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DAL GIORNO</label>
-                            <input id="compare-date-from" type="date" value="2026-07-01" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
-                        </div>
-                        <div>
-                            <label class="block text-[11px] font-extrabold text-stone-500 mb-1">AL GIORNO</label>
-                            <input id="compare-date-to" type="date" value="2026-12-31" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-xs font-bold">
+                <div id="compare-collapsible-body" class="hidden space-y-4 pt-2 border-t border-stone-200/70">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-stone-600">Modalità confronto:</span>
+                        <div class="inline-flex bg-stone-100 p-1 rounded-xl border border-stone-200">
+                            <button type="button" data-compare-mode="range" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white">Dal–Al vs Dal–Al</button>
+                            <button type="button" data-compare-mode="month" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600">Mese</button>
+                            <button type="button" data-compare-mode="year" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600">Anno</button>
                         </div>
                     </div>
 
-                    <div id="compare-result-box" class="rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 text-xs space-y-2"></div>
+                    <div id="compare-controls" class="space-y-3">
+                        <!-- Controlli dinamici per Dal–Al vs Dal–Al / Mese / Anno -->
+                    </div>
+
+                    <div id="compare-result-box" class="space-y-3 pt-1">
+                        <!-- Risultati confronto -->
+                    </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- Barra di navigazione fissa in basso -->
-    <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-stone-200/90 px-3 py-2.5 shadow-lg">
-        <div class="max-w-2xl mx-auto grid grid-cols-2 gap-2.5">
+    <!-- Barra di navigazione inferiore fissa (Card & +/− | Categorie & Confronto) -->
+    <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-stone-200 px-3 py-2.5 z-30">
+        <div class="max-w-3xl mx-auto grid grid-cols-2 gap-2">
             <button
-                id="bottom-tab-card"
                 type="button"
-                class="py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-900 text-white shadow-sm cursor-pointer transition"
+                id="nav-tab-card"
+                class="py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white shadow-sm transition"
             >
-                Card & +/−
+                Card &amp; +/−
             </button>
             <button
-                id="bottom-tab-categories"
                 type="button"
-                class="py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-stone-200/70 cursor-pointer transition"
+                id="nav-tab-categories"
+                class="py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-stone-600 hover:bg-stone-100 transition"
             >
-                Categorie & Confronto
+                Categorie &amp; Confronto
             </button>
         </div>
     </nav>
 
-    <!-- Modale Nuova / Modifica Operazione -->
-    <div id="movement-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-        <div class="w-full max-w-md rounded-3xl bg-white p-5 space-y-4 shadow-2xl">
+    <!-- ==================== MODALE REGISTRA / MODIFICA MOVIMENTO ==================== -->
+    <div id="movement-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-stone-100 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 id="movement-modal-title" class="font-display text-base font-extrabold text-stone-900">
+                <h3 id="movement-modal-title" class="text-lg font-extrabold text-stone-900">
                     Nuova Operazione
                 </h3>
-                <button id="close-movement-modal" type="button" class="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer">✕</button>
+                <button type="button" id="close-movement-modal-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold hover:bg-stone-200">
+                    ✕
+                </button>
             </div>
 
-            <form id="movement-form" class="space-y-3">
+            <form id="movement-form" class="space-y-3.5">
                 <input type="hidden" id="movement-edit-id">
-                <div class="grid grid-cols-2 gap-2">
-                    <button type="button" id="modal-type-expense" class="py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer">
+
+                <!-- Scelta Uscita / Entrata -->
+                <div class="grid grid-cols-2 gap-2 bg-stone-100 p-1 rounded-2xl">
+                    <button type="button" id="modal-type-expense" class="py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white transition">
                         Uscita (−)
                     </button>
-                    <button type="button" id="modal-type-income" class="py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer">
+                    <button type="button" id="modal-type-income" class="py-2 rounded-xl text-xs font-extrabold text-stone-600 transition">
                         Entrata (+)
                     </button>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">CATEGORIA</label>
-                    <input id="movement-category" type="text" required placeholder="Es. Spesa, Bolletta, Stipendio..." class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
-                </div>
-
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">IMPORTO (€)</label>
-                        <input id="movement-amount" type="number" step="0.01" min="0.01" required placeholder="0,00" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">DATA</label>
-                        <input id="movement-date" type="date" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
-                    </div>
+                    <label for="movement-category" class="block text-xs font-bold text-stone-600 mb-1">Categoria</label>
+                    <select id="movement-category" class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                        <!-- Opzioni popolate dinamicamente -->
+                    </select>
                 </div>
 
                 <div>
-                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">NOTA / DESCRIZIONE</label>
-                    <input id="movement-note" type="text" placeholder="Opzionale" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm">
+                    <label for="movement-amount" class="block text-xs font-bold text-stone-600 mb-1">Importo (€)</label>
+                    <input
+                        id="movement-amount"
+                        type="number"
+                        step="0.01"
+                        min="0.01"
+                        required
+                        placeholder="0,00"
+                        class="w-full rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 text-lg font-extrabold text-stone-900 tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    >
                 </div>
 
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" id="cancel-movement-btn" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs cursor-pointer">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="movement-date" class="block text-xs font-bold text-stone-600 mb-1">Data</label>
+                        <input
+                            id="movement-date"
+                            type="date"
+                            required
+                            class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        >
+                    </div>
+                    <div>
+                        <label for="movement-note" class="block text-xs font-bold text-stone-600 mb-1">Nota (opzionale)</label>
+                        <input
+                            id="movement-note"
+                            type="text"
+                            placeholder="Es. Esselunga, Enel..."
+                            class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                        >
+                    </div>
+                </div>
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" id="cancel-movement-btn" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200">
                         Annulla
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs cursor-pointer">
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold bg-stone-900 text-white hover:bg-stone-800 shadow-sm">
                         Salva
                     </button>
                 </div>
@@ -424,36 +399,58 @@
         </div>
     </div>
 
-    <!-- Modale Nuova Categoria Rapida -->
-    <div id="new-category-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-        <div class="w-full max-w-sm rounded-3xl bg-white p-5 space-y-4 shadow-2xl">
+    <!-- ==================== MODALE NUOVA CATEGORIA RAPIDA ==================== -->
+    <div id="new-category-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-stone-100 space-y-4">
             <div class="flex items-center justify-between">
-                <h3 class="font-display text-base font-extrabold text-stone-900">Nuova Categoria Rapida</h3>
-                <button id="close-new-category-modal" type="button" class="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer">✕</button>
+                <h3 class="text-lg font-extrabold text-stone-900">Nuova Categoria Rapida</h3>
+                <button type="button" id="close-new-category-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold hover:bg-stone-200">
+                    ✕
+                </button>
             </div>
-            <form id="new-category-form" class="space-y-3">
+
+            <form id="new-category-form" class="space-y-3.5">
                 <div>
-                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">NOME CATEGORIA</label>
-                    <input id="new-cat-name" type="text" required placeholder="Es. Farmacia, Carburante..." class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+                    <label for="new-cat-name" class="block text-xs font-bold text-stone-600 mb-1">Nome Categoria</label>
+                    <input
+                        id="new-cat-name"
+                        type="text"
+                        required
+                        placeholder="Es. Palestra, Spesa, Farmacia, Auto..."
+                        class="w-full rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    >
+                    <p class="text-[11px] text-stone-500 mt-1">
+                        Icona suggerita in base al testo: <span id="suggested-icon-preview" class="font-bold text-stone-800">✨</span>
+                    </p>
                 </div>
-                <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">TIPO</label>
-                        <select id="new-cat-type" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
-                            <option value="expense">Uscita (−)</option>
-                            <option value="income">Entrata (+)</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-[11px] font-extrabold text-stone-500 mb-1">IMPORTO BASE (€)</label>
-                        <input id="new-cat-amount" type="number" step="0.01" min="0" value="0" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-semibold">
+
+                <div>
+                    <label for="new-cat-icon" class="block text-xs font-bold text-stone-600 mb-1">Icona (automatica o personalizzabile)</label>
+                    <input
+                        id="new-cat-icon"
+                        type="text"
+                        maxlength="6"
+                        class="w-24 rounded-2xl border border-stone-200 bg-stone-50 px-3 py-2 text-center text-lg focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    >
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-stone-600 mb-1">Tipo predefinito</label>
+                    <div class="grid grid-cols-2 gap-2 bg-stone-100 p-1 rounded-2xl">
+                        <button type="button" id="new-cat-type-expense" class="py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white">
+                            Uscita (−)
+                        </button>
+                        <button type="button" id="new-cat-type-income" class="py-2 rounded-xl text-xs font-extrabold text-stone-600">
+                            Entrata (+)
+                        </button>
                     </div>
                 </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" id="cancel-new-category-btn" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs cursor-pointer">
+
+                <div class="pt-2 flex items-center justify-end gap-2">
+                    <button type="button" id="cancel-new-category-btn" class="px-4 py-2.5 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700">
                         Annulla
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-stone-950 font-extrabold text-xs cursor-pointer">
+                    <button type="submit" class="px-5 py-2.5 rounded-2xl text-xs font-extrabold bg-amber-400 text-stone-950 hover:bg-amber-500">
                         Aggiungi
                     </button>
                 </div>
@@ -461,550 +458,647 @@
         </div>
     </div>
 
-    <!-- Modale Saldo Iniziale -->
-    <div id="initial-balance-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/45 p-4">
-        <div class="w-full max-w-sm rounded-3xl bg-white p-5 space-y-4 shadow-2xl">
-            <div class="flex items-center justify-between">
-                <h3 class="font-display text-base font-extrabold text-stone-900">Saldo Iniziale Card</h3>
-                <button id="close-balance-modal" type="button" class="text-stone-400 hover:text-stone-700 font-bold text-lg cursor-pointer">✕</button>
-            </div>
-            <form id="balance-form" class="space-y-3">
+    <!-- ==================== MODALE SALDO INIZIALE ==================== -->
+    <div id="initial-balance-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white w-full max-w-sm rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <h3 class="text-lg font-extrabold text-stone-900">Modifica Saldo Iniziale</h3>
+            <form id="initial-balance-form" class="space-y-3.5">
                 <div>
-                    <label class="block text-[11px] font-extrabold text-stone-500 mb-1">IMPORTO SALDO INIZIALE (€)</label>
-                    <input id="initial-balance-input" type="number" step="0.01" required class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3 py-2 text-sm font-bold">
+                    <label for="initial-balance-input" class="block text-xs font-bold text-stone-600 mb-1">Saldo Iniziale (€)</label>
+                    <input
+                        id="initial-balance-input"
+                        type="number"
+                        step="0.01"
+                        required
+                        class="w-full rounded-2xl border border-stone-200 px-3.5 py-2.5 text-lg font-extrabold tabular-nums focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    >
                 </div>
-                <div class="flex justify-end gap-2 pt-2">
-                    <button type="button" id="cancel-balance-btn" class="px-4 py-2 rounded-xl bg-stone-100 text-stone-700 font-bold text-xs cursor-pointer">
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" id="cancel-initial-balance-btn" class="px-4 py-2 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700">
                         Annulla
                     </button>
-                    <button type="submit" class="px-4 py-2 rounded-xl bg-stone-900 hover:bg-stone-800 text-white font-extrabold text-xs cursor-pointer">
-                        Aggiorna Saldo
+                    <button type="submit" class="px-5 py-2 rounded-2xl text-xs font-extrabold bg-stone-900 text-white">
+                        Salva Saldo
                     </button>
                 </div>
             </form>
         </div>
     </div>
 
-    <script>
-        const STORAGE_KEY = 'casasmart_finance_clean_v2';
-        const DEFAULT_ROOM_CODE = 'andrea-mariella';
+    <!-- ==================== MODALE IMPOSTAZIONI CLOUD ==================== -->
+    <div id="cloud-config-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-stone-900">Sincronizzazione Cloud</h3>
+                <button type="button" id="close-cloud-cfg-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold">
+                    ✕
+                </button>
+            </div>
+            <p class="text-xs text-stone-600 leading-relaxed">
+                L'app usa il tuo progetto Firebase (<span class="font-semibold">bilancio-familiare-39bd4</span>) per sincronizzare la stanza in tempo reale tra dispositivi. Puoi anche opzionalmente incollare un URL Realtime Database personalizzato.
+            </p>
+            <form id="cloud-config-form" class="space-y-3">
+                <div>
+                    <label for="cloud-custom-config-input" class="block text-xs font-bold text-stone-600 mb-1">
+                        URL Database Realtime opzionale (lascia vuoto per Firebase predefinito)
+                    </label>
+                    <input
+                        id="cloud-custom-config-input"
+                        type="url"
+                        placeholder="https://tuo-db.firebasedatabase.app"
+                        class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    >
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" id="cancel-cloud-cfg-btn" class="px-4 py-2 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700">
+                        Chiudi
+                    </button>
+                    <button type="submit" class="px-5 py-2 rounded-2xl text-xs font-extrabold bg-stone-900 text-white">
+                        Salva e Sincronizza
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
 
-        const DEFAULT_QUICK_COMMANDS = [
-            { id: 'qc-spesa', label: 'Spesa', icon: '🛒', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-bolletta', label: 'Bolletta', icon: '💡', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-casa', label: 'Casa', icon: '🏠', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-ristorante', label: 'Ristorante', icon: '🍕', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-aperitivo', label: 'Aperitivo', icon: '🥂', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-logopedista', label: 'Logopedista', icon: '🗣️', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-clinica-sale', label: 'Clinica del Sale', icon: '🧂', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-palestra-tom', label: 'Palestra Tommaso', icon: '🏋️', type: 'expense', amount: 0, note: '' },
-            { id: 'qc-entrata-mensile', label: 'Entrata Mensile', icon: '💰', type: 'income', amount: 0, note: '' },
+    <!-- Banner / Toast non bloccante (nessun alert) -->
+    <div id="toast-banner" class="fixed top-4 right-4 max-w-xs bg-stone-900 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50">
+        Messaggio
+    </div>
+
+    <script>
+        // Chiavi di memorizzazione locale per stanza e fallback
+        const ROOM_STORAGE_KEY = 'casasmart_active_room_v1';
+        const LOCAL_STATE_PREFIX = 'casasmart_state_room_';
+        const CLOUD_CONFIG_STORAGE_KEY = 'casasmart_custom_cloud_url_v1';
+        const BIN_MAP_STORAGE_KEY = 'casasmart_room_bins_v1';
+
+        // Categorie rapide predefinite in linea con le categorie dell'utente (senza cifre sotto il nome)
+        const DEFAULT_CATEGORIES = [
+            { id: 'cat-spesa', name: 'Spesa', icon: '🛒', type: 'expense' },
+            { id: 'cat-bolletta', name: 'Bolletta', icon: '💡', type: 'expense' },
+            { id: 'cat-casa', name: 'Casa', icon: '🏠', type: 'expense' },
+            { id: 'cat-ristorante', name: 'Ristorante', icon: '🍕', type: 'expense' },
+            { id: 'cat-aperitivo', name: 'Aperitivo', icon: '🥂', type: 'expense' },
+            { id: 'cat-logopedista', name: 'Logopedista', icon: '🏷️', type: 'expense' },
+            { id: 'cat-clinica', name: 'Clinica del Sale', icon: '🧂', type: 'expense' },
+            { id: 'cat-palestra', name: 'Palestra Tommaso', icon: '🏋️', type: 'expense' },
+            { id: 'cat-entrata', name: 'Entrata Mensile', icon: '💰', type: 'income' }
         ];
 
-        function inferCategoryIcon(name, type = 'expense') {
-            const text = String(name || '').toLowerCase().trim();
-            const rules = [
-                { keys: ['spesa', 'supermercato', 'alimentari', 'carrello', 'cibo', 'frutta', 'verdura', 'pane'], icon: '🛒' },
-                { keys: ['palestra', 'fitness', 'allenamento', 'sport', 'piscina', 'yoga', 'corsa'], icon: '🏋️' },
-                { keys: ['bolletta', 'luce', 'gas', 'acqua', 'corrente', 'enel', 'utenza', 'wifi', 'internet', 'telefono'], icon: '💡' },
-                { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'arredo', 'mobili', 'pulizie'], icon: '🏠' },
-                { keys: ['auto', 'benzina', 'carburante', 'diesel', 'gasolio', 'parcheggio', 'treno', 'bus', 'metro', 'moto'], icon: '🚗' },
-                { keys: ['aperitivo', 'cocktail', 'drink', 'brindisi'], icon: '🥂' },
-                { keys: ['ristorante', 'pizza', 'cena', 'pranzo', 'bar', 'trattoria', 'sushi'], icon: '🍕' },
-                { keys: ['logopedista', 'logopedia', 'terapia', 'linguaggio'], icon: '🗣️' },
-                { keys: ['clinica del sale', 'sale', 'grotta', 'haloterapia'], icon: '🧂' },
-                { keys: ['svago', 'cinema', 'viaggio', 'vacanza', 'gioco'], icon: '🎮' },
-                { keys: ['farmacia', 'medico', 'medicina', 'salute', 'dentista', 'visita', 'ospedale', 'clinica'], icon: '🩺' },
-                { keys: ['abbigliamento', 'vestiti', 'scarpe', 'moda', 'shopping', 'negozio'], icon: '👕' },
-                { keys: ['cane', 'gatto', 'animale', 'animali', 'veterinario'], icon: '🐾' },
-                { keys: ['scuola', 'universita', 'università', 'libri', 'corso', 'studio'], icon: '📚' },
-                { keys: ['stipendio', 'paga', 'busta', 'lavoro', 'cliente', 'fattura', 'compenso'], icon: '💼' },
-                { keys: ['bonus', 'rimborso', 'regalo', 'extra', 'entrata', 'dividendo', 'mensile'], icon: '💰' },
-            ];
-            for (const rule of rules) {
-                if (rule.keys.some((k) => text.includes(k))) {
-                    return rule.icon;
-                }
-            }
-            return type === 'income' ? '💰' : '🏷️';
-        }
-
-        const INITIAL_SEED_STATE = {
-            activeTab: 'card',
-            categoryFilter: 'expense',
-            expandedCategoryKey: null,
-            comparisonOpen: false,
-            comparisonMode: 'month',
-            selectedMonth: '2026-12',
-            initialBalance: 800.00,
-            roomCode: DEFAULT_ROOM_CODE,
-            quickCommands: JSON.parse(JSON.stringify(DEFAULT_QUICK_COMMANDS)),
-            customQuickCommands: [],
-            transactions: [
-                {
-                    id: 'tx-seed-1',
-                    type: 'expense',
-                    category: 'Spesa',
-                    amount: 52.55,
-                    date: '2026-12-03',
-                    note: 'Supermercato',
-                },
-                {
-                    id: 'tx-seed-2',
-                    type: 'expense',
-                    category: 'Bolletta',
-                    amount: 40.00,
-                    date: '2026-12-02',
-                    note: 'Luce e gas',
-                },
-            ],
+        // Stato applicativo in memoria
+        let state = {
+            initialBalance: 800,
+            categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+            transactions: [],
+            updatedAt: Date.now()
         };
 
-        let categoriesPieChart = null;
+        // Stato UI e Cloud
+        let activeTab = 'card';
+        let activeCategoryFilterType = 'expense';
+        let expandedCategoryNames = new Set();
+        let isComparePanelOpen = false;
+        let compareMode = 'range';
+        let modalMovementType = 'expense';
+        let newCatModalType = 'expense';
+
         let cloudDb = null;
         let cloudAuth = null;
         let cloudUser = null;
         let cloudUnsubscribe = null;
-        let isApplyingCloudSnapshot = false;
+        let cloudPollTimer = null;
+        let cloudRealtimeUrl = '';
+        let cloudJsonBinId = '';
+        let cloudAutoPublicSync = true;
+        let lastRemoteStamp = 0;
+        let toastTimer = null;
 
-        function escapeHTML(str) {
-            return String(str ?? '')
-                .replace(/&/g, '&amp;')
-                .replace(/</g, '&lt;')
-                .replace(/>/g, '&gt;')
-                .replace(/"/g, '&quot;')
-                .replace(/'/g, '&#39;');
-        }
-
-        function formatEuro(val) {
-            const num = Number(val) || 0;
-            return num.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
-        }
-
-        function formatMonthLabel(ym) {
-            const parts = String(ym || '2026-12').split('-');
-            const year = Number(parts[0]) || 2026;
-            const monthIndex = (Number(parts[1]) || 12) - 1;
-            const date = new Date(year, Math.max(0, Math.min(11, monthIndex)), 1);
-            const label = date.toLocaleDateString('it-IT', { month: 'long', year: 'numeric' });
-            return label.charAt(0).toUpperCase() + label.slice(1);
-        }
-
-        function shiftMonth(ym, delta) {
-            const parts = String(ym || '2026-12').split('-');
-            const year = Number(parts[0]) || 2026;
-            const monthIndex = (Number(parts[1]) || 12) - 1;
-            const d = new Date(year, monthIndex + delta, 1);
-            const yStr = String(d.getFullYear());
-            const mStr = String(d.getMonth() + 1).padStart(2, '0');
-            return `${yStr}-${mStr}`;
-        }
-
+        // Mostra una notifica elegante senza usare alert()
         function showToast(message) {
-            const box = document.getElementById('toast-box');
-            const text = document.getElementById('toast-text');
-            if (!box || !text) return;
-            text.textContent = message;
-            box.classList.remove('opacity-0');
-            box.classList.add('opacity-100');
-            clearTimeout(window.__toastTimer);
-            window.__toastTimer = setTimeout(() => {
-                box.classList.remove('opacity-100');
-                box.classList.add('opacity-0');
-            }, 2200);
+            const el = document.getElementById('toast-banner');
+            if (!el) return;
+            el.textContent = message;
+            el.classList.remove('opacity-0', 'pointer-events-none');
+            el.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0', 'pointer-events-none');
+            }, 2400);
         }
 
+        // Formatta numeri in Euro stile italiano
+        function formatEuro(value) {
+            const num = Number(value) || 0;
+            return num.toLocaleString('it-IT', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            }) + ' €';
+        }
+
+        // Restituisce la data odierna in formato YYYY-MM-DD
+        function getTodayISO() {
+            const now = new Date();
+            const y = now.getFullYear();
+            const m = String(now.getMonth() + 1).padStart(2, '0');
+            const d = String(now.getDate()).padStart(2, '0');
+            return `${y}-${m}-${d}`;
+        }
+
+        // Restituisce il mese corrente in formato YYYY-MM
+        function getCurrentMonthKey() {
+            return getTodayISO().slice(0, 7);
+        }
+
+        // Suggerisce automaticamente un'icona pertinente in base al nome della categoria
+        function suggestIconForCategoryName(name) {
+            const text = String(name || '').toLowerCase().trim();
+            if (!text) return '✨';
+
+            const rules = [
+                { keys: ['spesa', 'supermercato', 'carrello', 'alimentari', 'market', 'conad', 'esselunga', 'lidl'], icon: '🛒' },
+                { keys: ['palestra', 'fitness', 'allenamento', 'sport', 'piscina', 'calcio', 'tennis', 'corsa'], icon: '🏋️' },
+                { keys: ['bolletta', 'luce', 'gas', 'acqua', 'corrente', 'enel', 'energia', 'telefono', 'fibra', 'internet'], icon: '💡' },
+                { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'arredo', 'mobili', 'riparazioni'], icon: '🏠' },
+                { keys: ['ristorante', 'pizza', 'pizzeria', 'cena', 'pranzo', 'sushi', 'trattoria'], icon: '🍕' },
+                { keys: ['aperitivo', 'bar', 'caffe', 'caffè', 'drink', 'birra', 'vino', 'pub'], icon: '🥂' },
+                { keys: ['auto', 'macchina', 'benzina', 'carburante', 'rifornimento', 'treno', 'bus', 'metro', 'viaggio', 'volo', 'hotel'], icon: '🚗' },
+                { keys: ['farmacia', 'medico', 'dottore', 'visita', 'salute', 'dentista', 'clinica', 'terapia', 'logopedista'], icon: '🩺' },
+                { keys: ['sale', 'haloterapia'], icon: '🧂' },
+                { keys: ['stipendio', 'paga', 'entrata', 'bonus', 'rimborso', 'guadagno', 'fattura', 'reddito'], icon: '💰' },
+                { keys: ['bimbo', 'bambino', 'figlio', 'scuola', 'asilo', 'giochi', 'pannolini'], icon: '🧸' },
+                { keys: ['svago', 'cinema', 'concerto', 'regalo', 'hobby', 'libri', 'abbigliamento', 'vestiti', 'scarpe'], icon: '🛍️' }
+            ];
+
+            for (const rule of rules) {
+                if (rule.keys.some(k => text.includes(k))) {
+                    return rule.icon;
+                }
+            }
+            return '🏷️';
+        }
+
+        // Gestione codice stanza cloud
         function getRoomCode() {
-            const raw = window.appState?.roomCode || DEFAULT_ROOM_CODE;
-            const cleaned = String(raw).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-');
-            return cleaned || DEFAULT_ROOM_CODE;
-        }
-
-        function updateCloudStatusUI(status, detailText) {
-            const dot = document.getElementById('cloud-status-dot');
-            const label = document.getElementById('cloud-status-label');
-            const roomInput = document.getElementById('cloud-room-input');
-            const room = getRoomCode();
-
-            if (roomInput && document.activeElement !== roomInput && roomInput.value !== room) {
-                roomInput.value = room;
-            }
-            if (!dot || !label) return;
-
-            if (status === 'live') {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
-                label.textContent = detailText || `Live • ${room}`;
-            } else if (status === 'syncing') {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-sky-500 shrink-0';
-                label.textContent = detailText || `Sync • ${room}`;
-            } else {
-                dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
-                label.textContent = detailText || `Locale • ${room}`;
-            }
-        }
-
-        function loadInitialState() {
-            let parsed = null;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
-                if (raw) parsed = JSON.parse(raw);
-            } catch (err) {
-                parsed = null;
-            }
-            const base = JSON.parse(JSON.stringify(INITIAL_SEED_STATE));
-            if (!parsed || typeof parsed !== 'object') return base;
+                const params = new URLSearchParams(window.location.search);
+                const fromUrl = (params.get('room') || '').trim();
+                if (fromUrl) {
+                    const clean = fromUrl.toLowerCase().replace(/[^a-z0-9_-]/g, '-') || 'andrea-mariella';
+                    localStorage.setItem(ROOM_STORAGE_KEY, clean);
+                    return clean;
+                }
+                const saved = (localStorage.getItem(ROOM_STORAGE_KEY) || '').trim();
+                if (saved) return saved;
+            } catch (_) {}
+            return 'andrea-mariella';
+        }
 
-            const hasValidTxs = Array.isArray(parsed.transactions) && parsed.transactions.length > 0;
-            let commandsList = [];
-            if (Array.isArray(parsed.quickCommands) && parsed.quickCommands.length > 0) {
-                commandsList = parsed.quickCommands;
+        function setRoomCode(code) {
+            const clean = String(code || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-') || 'andrea-mariella';
+            try {
+                localStorage.setItem(ROOM_STORAGE_KEY, clean);
+            } catch (_) {}
+            const input = document.getElementById('cloud-room-input');
+            if (input) input.value = clean;
+            return clean;
+        }
+
+        function getStoredBinIdForRoom(roomCode) {
+            try {
+                const map = JSON.parse(localStorage.getItem(BIN_MAP_STORAGE_KEY) || '{}');
+                return String(map[roomCode] || '').trim();
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function setStoredBinIdForRoom(roomCode, binId) {
+            try {
+                const map = JSON.parse(localStorage.getItem(BIN_MAP_STORAGE_KEY) || '{}');
+                if (binId) {
+                    map[roomCode] = binId;
+                } else {
+                    delete map[roomCode];
+                }
+                localStorage.setItem(BIN_MAP_STORAGE_KEY, JSON.stringify(map));
+            } catch (_) {}
+        }
+
+        // Aggiorna l'indicatore visivo dello stato cloud
+        function updateCloudStatusUI(mode, label) {
+            const dot = document.getElementById('cloud-status-dot');
+            const text = document.getElementById('cloud-status-text');
+            if (text && label) text.textContent = label;
+            if (!dot) return;
+
+            dot.classList.remove('bg-emerald-500', 'bg-amber-400', 'bg-rose-500', 'animate-pulse');
+            if (mode === 'live') {
+                dot.classList.add('bg-emerald-500');
+            } else if (mode === 'syncing') {
+                dot.classList.add('bg-amber-400', 'animate-pulse');
             } else {
-                const legacyCustom = Array.isArray(parsed.customQuickCommands) ? parsed.customQuickCommands : [];
-                commandsList = [...DEFAULT_QUICK_COMMANDS, ...legacyCustom];
+                dot.classList.add('bg-rose-500');
             }
-            commandsList = commandsList.map((cmd, idx) => ({
-                id: cmd.id || `qc-${idx}-${Date.now()}`,
-                label: String(cmd.label || 'Categoria').trim() || 'Categoria',
-                icon: cmd.icon || inferCategoryIcon(cmd.label, cmd.type),
-                type: cmd.type === 'income' ? 'income' : 'expense',
-                amount: 0,
-                note: '',
-            }));
+        }
 
+        // Salva in locale come cache istantanea della stanza
+        function saveLocalState() {
+            const roomCode = getRoomCode();
+            try {
+                localStorage.setItem(LOCAL_STATE_PREFIX + roomCode, JSON.stringify(state));
+            } catch (_) {}
+        }
+
+        // Carica cache locale della stanza se presente
+        function loadLocalState() {
+            const roomCode = getRoomCode();
+            try {
+                const raw = localStorage.getItem(LOCAL_STATE_PREFIX + roomCode);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                if (parsed && typeof parsed === 'object') {
+                    applyRemoteState(parsed, { skipPush: true, silent: true });
+                    return true;
+                }
+            } catch (_) {}
+            return false;
+        }
+
+        // Applica uno stato remoto normalizzato e aggiorna la UI
+        function applyRemoteState(remote, opts = {}) {
+            if (!remote || typeof remote !== 'object') return;
+            const nextInitial = Number(remote.initialBalance);
+            const nextCategories = Array.isArray(remote.categories) && remote.categories.length > 0
+                ? remote.categories.map((c, idx) => ({
+                    id: String(c.id || `cat-${idx}-${Date.now()}`),
+                    name: String(c.name || 'Categoria').trim() || 'Categoria',
+                    icon: String(c.icon || suggestIconForCategoryName(c.name)).trim() || '🏷️',
+                    type: c.type === 'income' ? 'income' : 'expense'
+                }))
+                : DEFAULT_CATEGORIES.map(c => ({ ...c }));
+
+            const nextTransactions = Array.isArray(remote.transactions)
+                ? remote.transactions.map((t, idx) => ({
+                    id: String(t.id || `tx-${idx}-${Date.now()}`),
+                    type: t.type === 'income' ? 'income' : 'expense',
+                    category: String(t.category || 'Spesa').trim() || 'Spesa',
+                    amount: Math.max(0, Number(t.amount) || 0),
+                    date: /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || '')) ? String(t.date) : getTodayISO(),
+                    note: String(t.note || '').trim()
+                }))
+                : [];
+
+            state = {
+                initialBalance: Number.isFinite(nextInitial) ? nextInitial : 800,
+                categories: nextCategories,
+                transactions: nextTransactions,
+                updatedAt: Number(remote.updatedAt) || Date.now()
+            };
+
+            saveLocalState();
+            renderAll();
+            updateCloudStatusUI('live', `Live • ${getRoomCode()}`);
+            if (!opts.silent) {
+                showToast('Dati aggiornati in tempo reale');
+            }
+        }
+
+        // Costruisce il payload da inviare al cloud
+        function buildCloudPayload() {
+            state.updatedAt = Date.now();
             return {
-                ...base,
-                activeTab: parsed.activeTab === 'categories' ? 'categories' : 'card',
-                categoryFilter: parsed.categoryFilter === 'income' ? 'income' : 'expense',
-                expandedCategoryKey: typeof parsed.expandedCategoryKey === 'string' ? parsed.expandedCategoryKey : null,
-                comparisonOpen: Boolean(parsed.comparisonOpen),
-                comparisonMode: ['month', 'year', 'range'].includes(parsed.comparisonMode) ? parsed.comparisonMode : 'month',
-                selectedMonth: typeof parsed.selectedMonth === 'string' && parsed.selectedMonth ? parsed.selectedMonth : base.selectedMonth,
-                initialBalance: typeof parsed.initialBalance === 'number' && !Number.isNaN(parsed.initialBalance)
-                    ? parsed.initialBalance
-                    : base.initialBalance,
-                roomCode: typeof parsed.roomCode === 'string' && parsed.roomCode.trim()
-                    ? parsed.roomCode.trim().toLowerCase()
-                    : DEFAULT_ROOM_CODE,
-                quickCommands: commandsList,
-                customQuickCommands: [],
-                transactions: hasValidTxs ? parsed.transactions : base.transactions,
+                initialBalance: Number(state.initialBalance) || 0,
+                categories: state.categories,
+                transactions: state.transactions,
+                updatedAt: state.updatedAt
             };
         }
 
-        function applyRemoteState(remoteData) {
-            if (!remoteData || typeof remoteData !== 'object') return;
-            isApplyingCloudSnapshot = true;
-            try {
-                const current = window.appState || JSON.parse(JSON.stringify(INITIAL_SEED_STATE));
-                const nextCommands = Array.isArray(remoteData.quickCommands)
-                    ? remoteData.quickCommands
-                    : (Array.isArray(remoteData.customQuickCommands) && remoteData.customQuickCommands.length
-                        ? [...(current.quickCommands || DEFAULT_QUICK_COMMANDS), ...remoteData.customQuickCommands]
-                        : current.quickCommands);
-                const nextState = {
-                    ...current,
-                    roomCode: typeof remoteData.roomCode === 'string' && remoteData.roomCode.trim()
-                        ? remoteData.roomCode.trim().toLowerCase()
-                        : (current.roomCode || DEFAULT_ROOM_CODE),
-                    selectedMonth: typeof remoteData.selectedMonth === 'string' && remoteData.selectedMonth
-                        ? remoteData.selectedMonth
-                        : current.selectedMonth,
-                    initialBalance: typeof remoteData.initialBalance === 'number' && !Number.isNaN(remoteData.initialBalance)
-                        ? remoteData.initialBalance
-                        : current.initialBalance,
-                    quickCommands: nextCommands,
-                    customQuickCommands: [],
-                    transactions: Array.isArray(remoteData.transactions)
-                        ? remoteData.transactions
-                        : current.transactions,
-                };
-                window.appState = nextState;
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(nextState));
-                renderAll();
-                updateCloudStatusUI('live', `Live • ${getRoomCode()}`);
-            } finally {
-                isApplyingCloudSnapshot = false;
-            }
-        }
-
+        // Invia lo stato corrente al cloud e salva in locale
         async function pushStateToCloud() {
-            if (!cloudDb || !cloudUser || !window.appState || isApplyingCloudSnapshot) return;
-            try {
-                updateCloudStatusUI('syncing', `Sync • ${getRoomCode()}`);
-                const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-                const roomCode = getRoomCode();
-                const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'casasmart_rooms', roomCode);
-                await setDoc(docRef, {
-                    roomCode,
-                    selectedMonth: window.appState.selectedMonth || '2026-12',
-                    initialBalance: Number(window.appState.initialBalance) || 0,
-                    quickCommands: Array.isArray(window.appState.quickCommands)
-                        ? window.appState.quickCommands.map((c) => ({ ...c, amount: 0, note: '' }))
-                        : [],
-                    customQuickCommands: [],
-                    transactions: Array.isArray(window.appState.transactions) ? window.appState.transactions : [],
-                    updatedAt: Date.now(),
-                    updatedBy: cloudUser.uid,
-                }, { merge: true });
-                updateCloudStatusUI('live', `Live • ${roomCode}`);
-            } catch (err) {
-                updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+            saveLocalState();
+            const roomCode = getRoomCode();
+            const payload = buildCloudPayload();
+            lastRemoteStamp = payload.updatedAt;
+
+            if (cloudRealtimeUrl) {
+                try {
+                    updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
+                    const res = await fetch(`${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload),
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    lastRemoteStamp = payload.updatedAt;
+                    updateCloudStatusUI('live', `Live • ${roomCode}`);
+                } catch (_) {
+                    updateCloudStatusUI('needs_setup', `Errore Cloud • ${roomCode}`);
+                }
+                return;
+            }
+
+            if (cloudDb && cloudUser) {
+                try {
+                    updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
+                    await window.__fsSetDoc(
+                        window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
+                        payload,
+                        { merge: false }
+                    );
+                    lastRemoteStamp = payload.updatedAt;
+                    updateCloudStatusUI('live', `Live • ${roomCode}`);
+                    return;
+                } catch (_) {
+                    // Fallback sul canale secondario se Firestore non è ancora abilitato sul progetto
+                }
+            }
+
+            if (cloudAutoPublicSync) {
+                updateCloudStatusUI('live', `Locale + Sync • ${roomCode}`);
             }
         }
 
+        // Legge una volta lo stato remoto (usato per fallback o Realtime URL)
+        async function pullRealtimeRoomOnce() {
+            const roomCode = getRoomCode();
+            if (cloudRealtimeUrl) {
+                try {
+                    const res = await fetch(`${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json?t=${Date.now()}`, {
+                        cache: 'no-store',
+                    });
+                    if (!res.ok) throw new Error('HTTP ' + res.status);
+                    const data = await res.json();
+                    if (!data || typeof data !== 'object') {
+                        await pushStateToCloud();
+                        return;
+                    }
+                    const stamp = Number(data.updatedAt) || 0;
+                    if (stamp > lastRemoteStamp) {
+                        lastRemoteStamp = stamp;
+                        applyRemoteState(data, { silent: true });
+                    } else {
+                        updateCloudStatusUI('live', `Live • ${roomCode}`);
+                    }
+                } catch (_) {
+                    updateCloudStatusUI('needs_setup', `Errore Cloud • ${roomCode}`);
+                }
+                return;
+            }
+
+            if (cloudDb && cloudUser) {
+                try {
+                    const snap = await window.__fsGetDoc(
+                        window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode)
+                    );
+                    if (snap.exists()) {
+                        const data = snap.data();
+                        const stamp = Number(data?.updatedAt) || 0;
+                        if (stamp > lastRemoteStamp) {
+                            lastRemoteStamp = stamp;
+                            applyRemoteState(data, { silent: true });
+                        } else {
+                            updateCloudStatusUI('live', `Live • ${roomCode}`);
+                        }
+                    } else {
+                        await pushStateToCloud();
+                    }
+                    return;
+                } catch (_) {
+                    // Fallback sul canale secondario
+                }
+            }
+
+            if (cloudAutoPublicSync) {
+                updateCloudStatusUI('live', `Live • ${roomCode}`);
+            }
+        }
+
+        // Sottoscrizione in tempo reale sulla stanza Cloud
         async function subscribeCloudRoom() {
-            if (!cloudDb || !cloudUser) return;
+            if (cloudPollTimer) {
+                clearInterval(cloudPollTimer);
+                cloudPollTimer = null;
+            }
             if (typeof cloudUnsubscribe === 'function') {
                 cloudUnsubscribe();
                 cloudUnsubscribe = null;
             }
-            try {
-                const { doc, onSnapshot, getDoc } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-                const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-                const roomCode = getRoomCode();
-                const docRef = doc(cloudDb, 'artifacts', appId, 'public', 'data', 'casasmart_rooms', roomCode);
 
+            const roomCode = getRoomCode();
+
+            if (!cloudRealtimeUrl && cloudDb && cloudUser && window.__fsOnSnapshot && window.__fsDoc) {
+                updateCloudStatusUI('syncing', `Live Firestore • ${roomCode}`);
+                let firestoreLiveOk = false;
+                try {
+                    cloudUnsubscribe = window.__fsOnSnapshot(
+                        window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
+                        async (docSnap) => {
+                            firestoreLiveOk = true;
+                            if (!docSnap.exists()) {
+                                await pushStateToCloud();
+                                updateCloudStatusUI('live', `Live • ${roomCode}`);
+                                return;
+                            }
+                            const data = docSnap.data();
+                            const stamp = Number(data?.updatedAt) || 0;
+                            if (stamp > lastRemoteStamp) {
+                                lastRemoteStamp = stamp;
+                                applyRemoteState(data, { silent: true });
+                            } else {
+                                updateCloudStatusUI('live', `Live • ${roomCode}`);
+                            }
+                        },
+                        async () => {
+                            if (!firestoreLiveOk && cloudAutoPublicSync) {
+                                await pullRealtimeRoomOnce();
+                                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2500);
+                            }
+                        }
+                    );
+                    return;
+                } catch (_) {
+                    // Continua con il polling
+                }
+            }
+
+            if (cloudRealtimeUrl || cloudAutoPublicSync) {
+                lastRemoteStamp = 0;
                 updateCloudStatusUI('syncing', `Connessione • ${roomCode}`);
-                const snap = await getDoc(docRef);
-                if (snap.exists()) {
-                    const data = snap.data();
-                    const localTxs = Array.isArray(window.appState?.transactions) ? window.appState.transactions : [];
-                    if (Array.isArray(data.transactions) && (data.transactions.length > 0 || localTxs.length === 0)) {
-                        applyRemoteState(data);
-                    } else if (localTxs.length > 0) {
-                        await pushStateToCloud();
-                    }
-                } else {
-                    await pushStateToCloud();
-                }
-
-                updateCloudStatusUI('live', `Live • ${roomCode}`);
-
-                cloudUnsubscribe = onSnapshot(
-                    docRef,
-                    (snapshot) => {
-                        if (!snapshot.exists()) return;
-                        const data = snapshot.data();
-                        if (!data) return;
-                        applyRemoteState(data);
-                    },
-                    () => {
-                        updateCloudStatusUI('local', `Locale • ${roomCode}`);
-                    }
-                );
-            } catch (err) {
-                updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+                await pullRealtimeRoomOnce();
+                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2500);
             }
         }
 
+        // Inizializza la sincronizzazione cloud all'avvio o al cambio stanza
         async function initCloudSync() {
-            updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+            const roomCode = getRoomCode();
+            const roomInput = document.getElementById('cloud-room-input');
+            if (roomInput) roomInput.value = roomCode;
+
+            let customRaw = '';
             try {
-                if (typeof __firebase_config === 'undefined' || !__firebase_config) return;
-                const firebaseConfig = typeof __firebase_config === 'string'
-                    ? JSON.parse(__firebase_config)
-                    : __firebase_config;
-                if (!firebaseConfig || !firebaseConfig.apiKey) return;
-
-                const { initializeApp, getApps, getApp } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js');
-                const { getAuth, signInAnonymously, signInWithCustomToken } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js');
-                const { getFirestore } = await import('https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js');
-
-                const app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-                cloudAuth = getAuth(app);
-                cloudDb = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(cloudAuth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(cloudAuth);
+                const urlParams = new URLSearchParams(window.location.search);
+                const urlCloud = (urlParams.get('cloudUrl') || '').trim();
+                const urlBin = (urlParams.get('bin') || '').trim();
+                if (urlCloud) {
+                    localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, urlCloud);
                 }
-                cloudUser = cloudAuth.currentUser;
-                if (cloudUser) {
-                    await subscribeCloudRoom();
+                if (urlBin) {
+                    setStoredBinIdForRoom(roomCode, urlBin);
                 }
-            } catch (err) {
-                updateCloudStatusUI('local', `Locale • ${getRoomCode()}`);
+                customRaw = String(localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '').trim();
+            } catch (_) {}
+
+            if (/^https?:\/\//i.test(customRaw)) {
+                cloudRealtimeUrl = customRaw.replace(/\/+$/, '');
+                cloudAutoPublicSync = false;
+                await subscribeCloudRoom();
+                return;
             }
+
+            cloudRealtimeUrl = '';
+            cloudJsonBinId = getStoredBinIdForRoom(roomCode);
+            cloudAutoPublicSync = true;
+
+            if (window.__firebaseReadyPromise) {
+                try {
+                    const fb = await window.__firebaseReadyPromise;
+                    if (fb && fb.db && fb.user) {
+                        cloudDb = fb.db;
+                        cloudAuth = fb.auth;
+                        cloudUser = fb.user;
+                    }
+                } catch (_) {}
+            }
+
+            await subscribeCloudRoom();
         }
 
-        function saveState(syncCloud = true) {
-            try {
-                localStorage.setItem(STORAGE_KEY, JSON.stringify(window.appState));
-            } catch (err) {
-                // Ignora errori quota storage
-            }
-            if (syncCloud) {
-                pushStateToCloud();
-            }
-        }
-
-        function computeSummary(state) {
-            const txs = Array.isArray(state.transactions) ? state.transactions : [];
-            const selectedMonth = state.selectedMonth || '2026-12';
-
-            let totalIncomeAll = 0;
-            let totalExpenseAll = 0;
+        // Calcola disponibilità attuale, entrate e uscite del mese corrente
+        function computeSummary() {
+            const currentMonth = getCurrentMonthKey();
+            let totalIncome = 0;
+            let totalExpense = 0;
             let monthIncome = 0;
             let monthExpense = 0;
             let monthIncomeCount = 0;
             let monthExpenseCount = 0;
 
-            for (const tx of txs) {
+            for (const tx of state.transactions) {
                 const amt = Number(tx.amount) || 0;
-                const isMonth = String(tx.date || '').startsWith(selectedMonth);
                 if (tx.type === 'income') {
-                    totalIncomeAll += amt;
-                    if (isMonth) {
+                    totalIncome += amt;
+                    if ((tx.date || '').startsWith(currentMonth)) {
                         monthIncome += amt;
                         monthIncomeCount += 1;
                     }
                 } else {
-                    totalExpenseAll += amt;
-                    if (isMonth) {
+                    totalExpense += amt;
+                    if ((tx.date || '').startsWith(currentMonth)) {
                         monthExpense += amt;
                         monthExpenseCount += 1;
                     }
                 }
             }
 
-            const availableBalance = (Number(state.initialBalance) || 0) + totalIncomeAll - totalExpenseAll;
+            const availableBalance = (Number(state.initialBalance) || 0) + totalIncome - totalExpense;
             return {
                 availableBalance,
                 monthIncome,
                 monthExpense,
                 monthIncomeCount,
-                monthExpenseCount,
+                monthExpenseCount
             };
         }
 
-        function setActiveTab(tabName) {
-            const nextTab = tabName === 'categories' ? 'categories' : 'card';
-            window.appState.activeTab = nextTab;
-            saveState(false);
-
-            const cardPanel = document.getElementById('tab-card');
-            const catPanel = document.getElementById('tab-categories');
-            const btnCard = document.getElementById('bottom-tab-card');
-            const btnCat = document.getElementById('bottom-tab-categories');
-
-            if (cardPanel) cardPanel.classList.toggle('active', nextTab === 'card');
-            if (catPanel) catPanel.classList.toggle('active', nextTab === 'categories');
-
-            if (btnCard && btnCat) {
-                if (nextTab === 'card') {
-                    btnCard.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-900 text-white shadow-sm cursor-pointer transition';
-                    btnCat.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-stone-200/70 cursor-pointer transition';
-                } else {
-                    btnCat.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-900 text-white shadow-sm cursor-pointer transition';
-                    btnCard.className = 'py-2.5 px-3 rounded-2xl font-display font-extrabold text-xs sm:text-sm bg-stone-100 text-stone-700 hover:bg-stone-200/70 cursor-pointer transition';
-                }
-            }
-
-            if (nextTab === 'categories') {
-                renderCategoriesSection();
-                renderComparisonPanel();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+        // Aggiorna Gold Card e riquadri Entrate / Uscite
+        function renderCardAndSummary() {
+            const s = computeSummary();
+            document.getElementById('available-balance-display').textContent = formatEuro(s.availableBalance);
+            document.getElementById('initial-balance-display').textContent = formatEuro(state.initialBalance);
+            document.getElementById('month-income-display').textContent = formatEuro(s.monthIncome);
+            document.getElementById('month-expense-display').textContent = formatEuro(s.monthExpense);
+            document.getElementById('month-income-count').textContent =
+                `${s.monthIncomeCount} ${s.monthIncomeCount === 1 ? 'entrata' : 'entrate'} nel mese`;
+            document.getElementById('month-expense-count').textContent =
+                `${s.monthExpenseCount} ${s.monthExpenseCount === 1 ? 'uscita' : 'uscite'} nel mese`;
         }
 
-        function renderCardAndBoxes() {
-            const state = window.appState;
-            const summary = computeSummary(state);
-
-            const monthBadge = document.getElementById('current-month-badge');
-            if (monthBadge) monthBadge.textContent = formatMonthLabel(state.selectedMonth);
-
-            const availEl = document.getElementById('card-available-balance');
-            if (availEl) availEl.textContent = formatEuro(summary.availableBalance);
-
-            const initEl = document.getElementById('card-initial-balance');
-            if (initEl) initEl.textContent = formatEuro(state.initialBalance);
-
-            const incMonthEl = document.getElementById('box-income-month');
-            if (incMonthEl) incMonthEl.textContent = formatEuro(summary.monthIncome);
-
-            const expMonthEl = document.getElementById('box-expense-month');
-            if (expMonthEl) expMonthEl.textContent = formatEuro(summary.monthExpense);
-
-            const incCountEl = document.getElementById('box-income-count');
-            if (incCountEl) incCountEl.textContent = `${summary.monthIncomeCount} ${summary.monthIncomeCount === 1 ? 'entrata' : 'entrate'} nel mese`;
-
-            const expCountEl = document.getElementById('box-expense-count');
-            if (expCountEl) expCountEl.textContent = `${summary.monthExpenseCount} ${summary.monthExpenseCount === 1 ? 'uscita' : 'uscite'} nel mese`;
-        }
-
+        // Renderizza i Comandi Rapidi (senza cifra sotto il nome, con ↑ ↓ ed Elimina)
         function renderQuickCommands() {
             const grid = document.getElementById('quick-commands-grid');
-            const badge = document.getElementById('quick-commands-count');
+            const badge = document.getElementById('quick-cat-count');
             if (!grid) return;
 
-            const allCommands = Array.isArray(window.appState.quickCommands) ? window.appState.quickCommands : [];
-            if (badge) badge.textContent = String(allCommands.length);
+            if (badge) badge.textContent = String(state.categories.length);
 
-            if (!allCommands.length) {
+            if (state.categories.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-2 sm:col-span-3 rounded-2xl border border-dashed border-stone-200 p-4 text-center text-xs text-stone-500">
-                        Nessun comando rapido presente. Premi <strong>+ Categoria</strong> per aggiungerne uno.
+                    <div class="col-span-full text-center py-8 text-sm text-stone-500 bg-stone-50 rounded-2xl border border-dashed border-stone-200">
+                        Nessuna categoria rapida presente. Clicca su <strong>+ Categoria</strong> per aggiungerne una.
                     </div>
                 `;
                 return;
             }
 
-            grid.innerHTML = allCommands.map((cmd, idx) => {
-                const isIncome = cmd.type === 'income';
-                const badgeClass = isIncome
-                    ? 'bg-emerald-100 text-emerald-800'
-                    : 'bg-rose-100 text-rose-800';
-                const sign = isIncome ? '+' : '−';
-                const icon = cmd.icon || inferCategoryIcon(cmd.label, cmd.type);
+            grid.innerHTML = state.categories.map((cat, idx) => {
+                const isIncome = cat.type === 'income';
+                const signBadgeClass = isIncome
+                    ? 'bg-emerald-100 text-emerald-700'
+                    : 'bg-rose-100 text-rose-600';
+                const signSymbol = isIncome ? '+' : '−';
+                const isFirst = idx === 0;
+                const isLast = idx === state.categories.length - 1;
 
                 return `
-                    <div class="rounded-2xl border border-stone-200/80 bg-stone-50 hover:bg-amber-50/60 hover:border-amber-300 p-2.5 transition flex flex-col justify-between gap-2">
+                    <div class="bg-stone-50/70 hover:bg-white border border-stone-200/90 rounded-2xl p-3.5 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition flex flex-col justify-between gap-3">
                         <button
                             type="button"
-                            data-qc-id="${escapeHTML(cmd.id)}"
-                            class="quick-command-trigger w-full text-left flex items-center justify-between gap-2 cursor-pointer"
+                            data-quick-cat-id="${cat.id}"
+                            class="quick-cat-trigger w-full flex items-center justify-between gap-2 text-left group py-0.5"
                         >
-                            <div class="flex items-center gap-2 min-w-0">
-                                <span class="text-base leading-none shrink-0">${escapeHTML(icon)}</span>
-                                <p class="font-display font-extrabold text-xs sm:text-sm text-stone-900 truncate">
-                                    ${escapeHTML(cmd.label)}
-                                </p>
-                            </div>
-                            <span class="w-6 h-6 rounded-xl ${badgeClass} font-extrabold text-xs flex items-center justify-center shrink-0">
-                                ${sign}
+                            <span class="flex items-center gap-2.5 min-w-0">
+                                <span class="text-lg shrink-0">${cat.icon}</span>
+                                <span class="font-bold text-sm text-stone-900 truncate group-hover:text-amber-900 transition">
+                                    ${escapeHtml(cat.name)}
+                                </span>
+                            </span>
+                            <span class="w-6 h-6 rounded-full text-xs font-extrabold flex items-center justify-center shrink-0 ${signBadgeClass}">
+                                ${signSymbol}
                             </span>
                         </button>
-                        <div class="flex items-center justify-between pt-1.5 border-t border-stone-200/70 gap-1">
+
+                        <div class="flex items-center justify-between gap-1.5 pt-1 border-t border-stone-200/60">
                             <div class="flex items-center gap-1">
                                 <button
                                     type="button"
-                                    data-move-qc-id="${escapeHTML(cmd.id)}"
-                                    data-move-dir="-1"
-                                    ${idx === 0 ? 'disabled' : ''}
+                                    data-move-dir="up"
+                                    data-cat-idx="${idx}"
+                                    ${isFirst ? 'disabled' : ''}
+                                    class="move-cat-btn w-7 h-7 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-100 disabled:opacity-35 disabled:pointer-events-none"
                                     title="Sposta su"
-                                    class="move-qc-btn px-1.5 py-0.5 rounded-lg bg-white border border-stone-200 text-[11px] font-extrabold text-stone-700 hover:bg-stone-100 disabled:opacity-35 cursor-pointer disabled:cursor-default"
                                 >
                                     ↑
                                 </button>
                                 <button
                                     type="button"
-                                    data-move-qc-id="${escapeHTML(cmd.id)}"
-                                    data-move-dir="1"
-                                    ${idx === allCommands.length - 1 ? 'disabled' : ''}
+                                    data-move-dir="down"
+                                    data-cat-idx="${idx}"
+                                    ${isLast ? 'disabled' : ''}
+                                    class="move-cat-btn w-7 h-7 rounded-lg border border-stone-200 bg-white text-xs font-bold text-stone-700 hover:bg-stone-100 disabled:opacity-35 disabled:pointer-events-none"
                                     title="Sposta giù"
-                                    class="move-qc-btn px-1.5 py-0.5 rounded-lg bg-white border border-stone-200 text-[11px] font-extrabold text-stone-700 hover:bg-stone-100 disabled:opacity-35 cursor-pointer disabled:cursor-default"
                                 >
                                     ↓
                                 </button>
                             </div>
+
                             <button
                                 type="button"
-                                data-delete-qc-id="${escapeHTML(cmd.id)}"
-                                title="Elimina categoria"
-                                class="delete-qc-btn px-2 py-0.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[10px] font-extrabold text-rose-700 cursor-pointer"
+                                data-delete-cat-id="${cat.id}"
+                                class="delete-cat-btn px-2.5 py-1 rounded-lg bg-rose-50 text-rose-600 border border-rose-200/80 text-[11px] font-bold hover:bg-rose-100 transition"
                             >
                                 Elimina
                             </button>
@@ -1012,573 +1106,268 @@
                     </div>
                 `;
             }).join('');
+
+            // Associa click apertura comando rapido (con importo sempre azzerato)
+            grid.querySelectorAll('.quick-cat-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const catId = btn.getAttribute('data-quick-cat-id');
+                    const found = state.categories.find(c => c.id === catId);
+                    if (found) {
+                        openMovementModal({
+                            type: found.type || 'expense',
+                            category: found.name,
+                            resetAmount: true
+                        });
+                    }
+                });
+            });
+
+            // Associa riordino ↑ / ↓
+            grid.querySelectorAll('.move-cat-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-cat-idx'));
+                    const dir = btn.getAttribute('data-move-dir');
+                    const targetIdx = dir === 'up' ? idx - 1 : idx + 1;
+                    if (targetIdx < 0 || targetIdx >= state.categories.length) return;
+
+                    const copy = state.categories.slice();
+                    const temp = copy[idx];
+                    copy[idx] = copy[targetIdx];
+                    copy[targetIdx] = temp;
+                    state.categories = copy;
+
+                    renderQuickCommands();
+                    populateCategorySelect();
+                    await pushStateToCloud();
+                });
+            });
+
+            // Associa eliminazione categoria rapida
+            grid.querySelectorAll('.delete-cat-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const catId = btn.getAttribute('data-delete-cat-id');
+                    state.categories = state.categories.filter(c => c.id !== catId);
+                    renderQuickCommands();
+                    populateCategorySelect();
+                    await pushStateToCloud();
+                    showToast('Categoria eliminata');
+                });
+            });
         }
 
-        function renderCategoriesSection() {
-            const filterType = window.appState.categoryFilter === 'income' ? 'income' : 'expense';
-            const btnExp = document.getElementById('cat-filter-expense');
-            const btnInc = document.getElementById('cat-filter-income');
-            if (btnExp && btnInc) {
-                if (filterType === 'expense') {
-                    btnExp.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-rose-600 text-white';
-                    btnInc.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-stone-600 hover:text-stone-900';
-                } else {
-                    btnInc.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer bg-emerald-600 text-white';
-                    btnExp.className = 'px-3 py-1 rounded-lg text-xs font-extrabold transition cursor-pointer text-stone-600 hover:text-stone-900';
-                }
-            }
-            const txs = Array.isArray(window.appState.transactions) ? window.appState.transactions : [];
-            const entries = groupTransactionsByCategory(txs, filterType);
-            renderCategoryPieChart(entries, filterType);
-            renderCategoriesAccordion(entries, filterType);
+        // Escape HTML per evitare XSS
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
-        function groupTransactionsByCategory(txs, filterType) {
+        // Raggruppa le operazioni per categoria in base al tipo selezionato (USC o ENT)
+        function groupTransactionsByCategory(type) {
             const map = new Map();
-            for (const tx of txs) {
-                if (!tx || tx.type !== filterType) continue;
+            for (const tx of state.transactions) {
+                if (tx.type !== type) continue;
                 const catName = String(tx.category || 'Altro').trim() || 'Altro';
-                const amt = Number(tx.amount) || 0;
                 if (!map.has(catName)) {
+                    const matchedCat = state.categories.find(c => c.name.toLowerCase() === catName.toLowerCase());
                     map.set(catName, {
-                        key: `${filterType}::${catName}`,
-                        category: catName,
-                        icon: inferCategoryIcon(catName, filterType),
+                        name: catName,
+                        icon: matchedCat ? matchedCat.icon : suggestIconForCategoryName(catName),
                         total: 0,
-                        items: [],
+                        items: []
                     });
                 }
                 const entry = map.get(catName);
-                entry.total += amt;
+                entry.total += Number(tx.amount) || 0;
                 entry.items.push(tx);
             }
+
             return Array.from(map.values()).sort((a, b) => b.total - a.total);
         }
 
-        function renderCategoryPieChart(entries, filterType) {
-            const canvas = document.getElementById('categories-pie-canvas');
-            const totalBadge = document.getElementById('categories-diagram-total-badge');
-            const totalSum = entries.reduce((acc, item) => acc + item.total, 0);
+        // Renderizza il diagramma a torta SVG nella seconda pagina
+        function renderCategoryPieChart(groups, total) {
+            const container = document.getElementById('pie-chart-container');
+            const totalLabel = document.getElementById('pie-total-label');
+            const isIncome = activeCategoryFilterType === 'income';
 
-            if (totalBadge) {
-                totalBadge.className = filterType === 'income'
-                    ? 'text-xs font-display font-extrabold text-emerald-700'
-                    : 'text-xs font-display font-extrabold text-rose-600';
-                totalBadge.textContent = `Totale: ${formatEuro(totalSum)}`;
+            if (totalLabel) {
+                totalLabel.textContent = `Totale: ${formatEuro(total)}`;
+                totalLabel.className = `text-sm font-extrabold tabular-nums ${isIncome ? 'text-emerald-700' : 'text-rose-600'}`;
             }
 
-            if (!canvas || typeof Chart === 'undefined') return;
-
-            if (categoriesPieChart) {
-                categoriesPieChart.destroy();
-                categoriesPieChart = null;
-            }
-
-            if (!entries.length || totalSum <= 0) {
-                return;
-            }
-
-            const palette = filterType === 'income'
-                ? ['#059669', '#10b981', '#0d9488', '#65a30d', '#ca8a04', '#0284c7']
-                : ['#e11d48', '#d97706', '#9333ea', '#2563eb', '#db2777', '#ea580c'];
-
-            const ctx = canvas.getContext('2d');
-            categoriesPieChart = new Chart(ctx, {
-                type: 'pie',
-                data: {
-                    labels: entries.map((e) => `${e.icon} ${e.category}`),
-                    datasets: [{
-                        data: entries.map((e) => Number(e.total.toFixed(2))),
-                        backgroundColor: entries.map((_, i) => palette[i % palette.length]),
-                        borderColor: '#ffffff',
-                        borderWidth: 2,
-                    }],
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'bottom',
-                            labels: {
-                                boxWidth: 12,
-                                padding: 10,
-                                font: { size: 11, weight: 'bold' },
-                            },
-                        },
-                        tooltip: {
-                            callbacks: {
-                                label: (context) => {
-                                    const val = Number(context.raw) || 0;
-                                    const pct = totalSum > 0 ? ((val / totalSum) * 100).toFixed(1) : '0.0';
-                                    return ` ${formatEuro(val)} (${pct}%)`;
-                                },
-                            },
-                        },
-                    },
-                },
-            });
-        }
-
-        function renderCategoriesAccordion(entries, filterType) {
-            const container = document.getElementById('categories-accordion-list');
             if (!container) return;
 
-            if (!entries.length) {
+            if (!groups.length || total <= 0) {
                 container.innerHTML = `
-                    <div class="rounded-2xl border border-dashed border-stone-200 p-5 text-center text-xs text-stone-500">
-                        Nessuna ${filterType === 'income' ? 'entrata' : 'uscita'} registrata al momento.
+                    <div class="w-full py-6 text-center text-xs text-stone-500">
+                        Nessuna ${isIncome ? 'entrata' : 'uscita'} registrata da mostrare nel diagramma.
                     </div>
                 `;
                 return;
             }
 
-            const maxTotal = Math.max(...entries.map((e) => e.total), 1);
-            const isIncome = filterType === 'income';
-            const barColorClass = isIncome ? 'bg-emerald-500' : 'bg-rose-500';
-            const amountColorClass = isIncome ? 'text-emerald-700' : 'text-rose-600';
-            const expandedKey = window.appState.expandedCategoryKey;
+            const palette = isIncome
+                ? ['#059669', '#10b981', '#34d399', '#0d9488', '#65a30d', '#16a34a']
+                : ['#e11d48', '#f43f5e', '#fb7185', '#d97706', '#ea580c', '#be123c'];
 
-            container.innerHTML = entries.map((entry) => {
-                const isOpen = expandedKey === entry.key;
-                const widthPct = Math.max(8, Math.min(100, (entry.total / maxTotal) * 100));
+            const radius = 54;
+            const circumference = 2 * Math.PI * radius;
+            let offsetAcc = 0;
 
-                const itemsHtml = entry.items.map((tx) => `
-                    <div class="flex items-center justify-between gap-2 rounded-xl bg-white border border-stone-200/80 px-3 py-2 text-xs">
-                        <div class="min-w-0">
-                            <p class="font-bold text-stone-800 truncate">${escapeHTML(tx.note || tx.category)}</p>
-                            <p class="text-[11px] text-stone-500">${escapeHTML(tx.date || '')}</p>
-                        </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="font-display font-extrabold ${amountColorClass}">${formatEuro(tx.amount)}</span>
-                            <button
-                                type="button"
-                                data-edit-tx-id="${escapeHTML(tx.id)}"
-                                class="edit-tx-btn px-2 py-1 rounded-lg bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-[11px] cursor-pointer"
-                            >
-                                Modifica
-                            </button>
-                            <button
-                                type="button"
-                                data-delete-tx-id="${escapeHTML(tx.id)}"
-                                class="delete-tx-btn px-2 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] cursor-pointer"
-                            >
-                                Elimina
-                            </button>
-                        </div>
-                    </div>
-                `).join('');
+            const circlesSvg = groups.map((g, idx) => {
+                const pct = g.total / total;
+                const dash = pct * circumference;
+                const color = palette[idx % palette.length];
+                const circle = `
+                    <circle
+                        cx="68" cy="68" r="${radius}"
+                        fill="transparent"
+                        stroke="${color}"
+                        stroke-width="22"
+                        stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}"
+                        stroke-dashoffset="${(-offsetAcc).toFixed(2)}"
+                        transform="rotate(-90 68 68)"
+                    />
+                `;
+                offsetAcc += dash;
+                return circle;
+            }).join('');
 
+            const legendHtml = groups.map((g, idx) => {
+                const color = palette[idx % palette.length];
+                const pctText = ((g.total / total) * 100).toFixed(1).replace('.', ',');
                 return `
-                    <div class="rounded-2xl border border-stone-200/90 bg-stone-50/80 overflow-hidden">
-                        <button
-                            type="button"
-                            data-cat-key="${escapeHTML(entry.key)}"
-                            class="category-toggle-btn w-full px-3.5 py-3 flex items-center gap-3 text-left hover:bg-stone-100/70 transition cursor-pointer"
-                        >
-                            <span class="text-base shrink-0">${escapeHTML(entry.icon)}</span>
-                            <div class="w-24 sm:w-32 shrink-0">
-                                <p class="font-display font-extrabold text-xs sm:text-sm text-stone-900 truncate">
-                                    ${escapeHTML(entry.category)}
-                                </p>
-                                <p class="text-[10px] font-semibold text-stone-500">
-                                    ${entry.items.length} ${entry.items.length === 1 ? 'voce' : 'voci'} • ${isOpen ? 'Chiudi' : 'Apri'}
-                                </p>
-                            </div>
-                            <div class="flex-1 h-2.5 rounded-full bg-stone-200/80 overflow-hidden">
-                                <div class="h-full rounded-full ${barColorClass} transition-all duration-300" style="width: ${widthPct.toFixed(1)}%"></div>
-                            </div>
-                            <span class="font-display font-extrabold text-xs sm:text-sm ${amountColorClass} shrink-0 text-right">
-                                ${formatEuro(entry.total)}
-                            </span>
-                        </button>
-                        ${isOpen ? `<div class="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-stone-200/70">${itemsHtml}</div>` : ''}
+                    <div class="flex items-center justify-between gap-3 text-xs">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <span class="w-3 h-3 rounded-full shrink-0" style="background:${color}"></span>
+                            <span class="font-semibold text-stone-800 truncate">${g.icon} ${escapeHtml(g.name)}</span>
+                        </span>
+                        <span class="font-bold text-stone-600 tabular-nums shrink-0">${pctText}%</span>
                     </div>
                 `;
             }).join('');
+
+            container.innerHTML = `
+                <svg width="136" height="136" viewBox="0 0 136 136" class="shrink-0">
+                    <circle cx="68" cy="68" r="${radius}" fill="transparent" stroke="#e7e5e4" stroke-width="22" />
+                    ${circlesSvg}
+                </svg>
+                <div class="flex-1 w-full space-y-2">
+                    ${legendHtml}
+                </div>
+            `;
         }
 
-        function sumPeriod(txs, predicate) {
-            let income = 0;
-            let expense = 0;
-            for (const tx of txs) {
-                if (!predicate(tx)) continue;
-                const amt = Number(tx.amount) || 0;
-                if (tx.type === 'income') income += amt;
-                else expense += amt;
-            }
-            return { income, expense, net: income - expense };
-        }
+        // Renderizza l'elenco unico espandibile con linea orizzontale e totale a destra
+        function renderCategoriesAccordion() {
+            const listEl = document.getElementById('categories-accordion-list');
+            if (!listEl) return;
 
-        function renderComparisonPanel() {
-            const state = window.appState;
-            const panel = document.getElementById('comparison-panel');
-            if (!panel) return;
-            panel.classList.toggle('hidden', !state.comparisonOpen);
-            if (!state.comparisonOpen) return;
+            const isIncome = activeCategoryFilterType === 'income';
+            const groups = groupTransactionsByCategory(activeCategoryFilterType);
+            const grandTotal = groups.reduce((acc, g) => acc + g.total, 0);
 
-            const mode = state.comparisonMode || 'month';
-            document.querySelectorAll('.compare-mode-btn').forEach((btn) => {
-                const active = btn.dataset.compareMode === mode;
-                btn.className = active
-                    ? 'compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-900 text-white border-stone-900 cursor-pointer'
-                    : 'compare-mode-btn py-2 px-2.5 rounded-xl text-xs font-extrabold border bg-stone-100 text-stone-700 border-stone-200 cursor-pointer';
-            });
+            renderCategoryPieChart(groups, grandTotal);
 
-            const mCtrl = document.getElementById('compare-controls-month');
-            const yCtrl = document.getElementById('compare-controls-year');
-            const rCtrl = document.getElementById('compare-controls-range');
-            if (mCtrl) mCtrl.className = mode === 'month' ? 'grid grid-cols-2 gap-2.5' : 'hidden grid-cols-2 gap-2.5';
-            if (yCtrl) yCtrl.className = mode === 'year' ? 'grid grid-cols-2 gap-2.5' : 'hidden grid-cols-2 gap-2.5';
-            if (rCtrl) rCtrl.className = mode === 'range' ? 'grid grid-cols-2 gap-2.5' : 'hidden grid-cols-2 gap-2.5';
-
-            const txs = Array.isArray(state.transactions) ? state.transactions : [];
-            const box = document.getElementById('compare-result-box');
-            if (!box) return;
-
-            if (mode === 'month') {
-                const mFrom = document.getElementById('compare-month-from')?.value || '2026-11';
-                const mTo = document.getElementById('compare-month-to')?.value || '2026-12';
-                const resFrom = sumPeriod(txs, (t) => String(t.date || '').startsWith(mFrom));
-                const resTo = sumPeriod(txs, (t) => String(t.date || '').startsWith(mTo));
-                const diffExp = resTo.expense - resFrom.expense;
-                box.innerHTML = `
-                    <div class="flex justify-between font-bold text-stone-700">
-                        <span>DA ${escapeHTML(formatMonthLabel(mFrom))}:</span>
-                        <span class="text-rose-600">Uscite ${formatEuro(resFrom.expense)}</span>
-                    </div>
-                    <div class="flex justify-between font-bold text-stone-700">
-                        <span>A ${escapeHTML(formatMonthLabel(mTo))}:</span>
-                        <span class="text-rose-600">Uscite ${formatEuro(resTo.expense)}</span>
-                    </div>
-                    <div class="pt-1.5 border-t border-stone-200 flex justify-between font-extrabold text-stone-900">
-                        <span>Differenza uscite:</span>
-                        <span>${diffExp >= 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+            if (!groups.length) {
+                listEl.innerHTML = `
+                    <div class="text-center py-8 text-sm text-stone-500 bg-stone-50 rounded-2xl border border-stone-200/70">
+                        Nessuna voce registrata per ${isIncome ? 'le entrate' : 'le uscite'}.
                     </div>
                 `;
-            } else if (mode === 'year') {
-                const yFrom = String(document.getElementById('compare-year-from')?.value || '2025');
-                const yTo = String(document.getElementById('compare-year-to')?.value || '2026');
-                const resFrom = sumPeriod(txs, (t) => String(t.date || '').startsWith(yFrom + '-'));
-                const resTo = sumPeriod(txs, (t) => String(t.date || '').startsWith(yTo + '-'));
-                const diffExp = resTo.expense - resFrom.expense;
-                box.innerHTML = `
-                    <div class="flex justify-between font-bold text-stone-700">
-                        <span>DA Anno ${escapeHTML(yFrom)}:</span>
-                        <span class="text-rose-600">Uscite ${formatEuro(resFrom.expense)}</span>
-                    </div>
-                    <div class="flex justify-between font-bold text-stone-700">
-                        <span>A Anno ${escapeHTML(yTo)}:</span>
-                        <span class="text-rose-600">Uscite ${formatEuro(resTo.expense)}</span>
-                    </div>
-                    <div class="pt-1.5 border-t border-stone-200 flex justify-between font-extrabold text-stone-900">
-                        <span>Differenza annuale uscite:</span>
-                        <span>${diffExp >= 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                return;
+            }
+
+            const barFillClass = isIncome ? 'bg-emerald-600' : 'bg-rose-600';
+            const barTrackClass = isIncome ? 'bg-emerald-100' : 'bg-rose-100';
+            const totalColorClass = isIncome ? 'text-emerald-700' : 'text-rose-600';
+
+            listEl.innerHTML = groups.map(group => {
+                const isOpen = expandedCategoryNames.has(group.name);
+                const widthPct = grandTotal > 0 ? Math.max(4, Math.min(100, (group.total / grandTotal) * 100)) : 0;
+
+                const itemsHtml = group.items
+                    .slice()
+                    .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+                    .map(tx => `
+                        <div class="flex items-center justify-between gap-2 py-2.5 px-3 bg-white rounded-xl border border-stone-200/70">
+                            <div class="min-w-0">
+                                <p class="text-xs sm:text-sm font-bold text-stone-900 tabular-nums">
+                                    ${formatEuro(tx.amount)}
+                                    <span class="text-xs font-medium text-stone-500 ml-1.5">${escapeHtml(tx.date || '')}</span>
+                                </p>
+                                ${tx.note ? `<p class="text-xs text-stone-600 truncate mt-0.5">${escapeHtml(tx.note)}</p>` : ''}
+                            </div>
+                            <div class="flex items-center gap-1.5 shrink-0">
+                                <button
+                                    type="button"
+                                    data-edit-tx-id="${tx.id}"
+                                    class="edit-tx-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-stone-100 text-stone-800 hover:bg-stone-200 transition"
+                                >
+                                    Modifica
+                                </button>
+                                <button
+                                    type="button"
+                                    data-del-tx-id="${tx.id}"
+                                    class="del-tx-btn px-2.5 py-1 rounded-lg text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition"
+                                >
+                                    Elimina
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+
+                return `
+                    <div class="bg-stone-50/75 border border-stone-200/90 rounded-2xl overflow-hidden transition">
+                        <button
+                            type="button"
+                            data-toggle-cat="${escapeHtml(group.name)}"
+                            class="accordion-cat-btn w-full p-3.5 sm:p-4 flex items-center justify-between gap-3 text-left hover:bg-stone-100/70 transition"
+                        >
+                            <div class="flex items-center gap-2 min-w-0 w-36 sm:w-44 shrink-0">
+                                <span class="text-xs text-stone-400 font-bold">${isOpen ? '▼' : '▶'}</span>
+                                <span class="text-base">${group.icon}</span>
+                                <span class="font-bold text-sm text-stone-900 truncate">${escapeHtml(group.name)}</span>
+                            </div>
+
+                            <div class="flex-1 h-2.5 rounded-full overflow-hidden ${barTrackClass}">
+                                <div class="h-full rounded-full ${barFillClass} transition-all duration-300" style="width:${widthPct.toFixed(1)}%"></div>
+                            </div>
+
+                            <span class="text-sm sm:text-base font-extrabold tabular-nums shrink-0 ${totalColorClass}">
+                                ${formatEuro(group.total)}
+                            </span>
+                        </button>
+
+                        ${isOpen ? `<div class="px-3.5 pb-3.5 pt-1 space-y-2 border-t border-stone-200/70 bg-stone-100/50">${itemsHtml}</div>` : ''}
                     </div>
                 `;
-            } else {
-                const dFrom = document.getElementById('compare-date-from')?.value || '2026-07-01';
-                const dTo = document.getElementById('compare-date-to')?.value || '2026-12-31';
-                const resRange = sumPeriod(txs, (t) => {
-                    const d = String(t.date || '');
-                    return d >= dFrom && d <= dTo;
-                });
-                box.innerHTML = `
-                    <div class="flex justify-between font-bold text-stone-700">
-                        <span>Periodo ${escapeHTML(dFrom)} → ${escapeHTML(dTo)}:</span>
-                        <span class="text-emerald-700">Entrate ${formatEuro(resRange.income)}</span>
-                    </div>
-                    <div class="flex justify-between font-bold text-stone-700">
-                        <span>Totale uscite nel periodo:</span>
-                        <span class="text-rose-600">${formatEuro(resRange.expense)}</span>
-                    </div>
-                    <div class="pt-1.5 border-t border-stone-200 flex justify-between font-extrabold text-stone-900">
-                        <span>Saldo netto periodo:</span>
-                        <span>${formatEuro(resRange.net)}</span>
-                    </div>
-                `;
-            }
-        }
+            }).join('');
 
-        function renderAll() {
-            renderCardAndBoxes();
-            renderQuickCommands();
-            renderCategoriesSection();
-            renderComparisonPanel();
-        }
-
-        function setModalType(type) {
-            const nextType = type === 'income' ? 'income' : 'expense';
-            window.__modalType = nextType;
-            const btnExp = document.getElementById('modal-type-expense');
-            const btnInc = document.getElementById('modal-type-income');
-            if (btnExp && btnInc) {
-                if (nextType === 'expense') {
-                    btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white cursor-pointer';
-                    btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
-                } else {
-                    btnInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white cursor-pointer';
-                    btnExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-stone-100 text-stone-700 cursor-pointer';
-                }
-            }
-        }
-
-        function closeMovementModal() {
-            const modal = document.getElementById('movement-modal');
-            if (!modal) return;
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.getElementById('movement-form')?.reset();
-            const editField = document.getElementById('movement-edit-id');
-            if (editField) editField.value = '';
-        }
-
-        function openMovementModal(options = {}) {
-            const modal = document.getElementById('movement-modal');
-            if (!modal) return;
-
-            const editId = options.editId || '';
-            const type = options.type === 'income' ? 'income' : 'expense';
-            const category = options.category || '';
-            const amount = editId && options.amount ? String(options.amount) : '';
-            const date = options.date || `${window.appState.selectedMonth || '2026-12'}-04`;
-            const note = editId ? (options.note || '') : '';
-
-            document.getElementById('movement-edit-id').value = editId;
-            document.getElementById('movement-modal-title').textContent = editId ? 'Modifica Operazione' : 'Nuova Operazione';
-            document.getElementById('movement-category').value = category;
-            document.getElementById('movement-amount').value = amount;
-            document.getElementById('movement-date').value = date;
-            document.getElementById('movement-note').value = note;
-
-            setModalType(type);
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            if (!editId) {
-                setTimeout(() => document.getElementById('movement-amount')?.focus(), 50);
-            }
-        }
-
-        function bindEvents() {
-            document.getElementById('bottom-tab-card')?.addEventListener('click', () => setActiveTab('card'));
-            document.getElementById('bottom-tab-categories')?.addEventListener('click', () => setActiveTab('categories'));
-
-            document.getElementById('prev-month-btn')?.addEventListener('click', () => {
-                window.appState.selectedMonth = shiftMonth(window.appState.selectedMonth, -1);
-                saveState(true);
-                renderAll();
-            });
-
-            document.getElementById('next-month-btn')?.addEventListener('click', () => {
-                window.appState.selectedMonth = shiftMonth(window.appState.selectedMonth, 1);
-                saveState(true);
-                renderAll();
-            });
-
-            document.getElementById('cloud-connect-btn')?.addEventListener('click', async () => {
-                const input = document.getElementById('cloud-room-input');
-                const cleaned = String(input?.value || DEFAULT_ROOM_CODE)
-                    .trim()
-                    .toLowerCase()
-                    .replace(/[^a-z0-9_-]/g, '-') || DEFAULT_ROOM_CODE;
-                window.appState.roomCode = cleaned;
-                if (input) input.value = cleaned;
-                saveState(false);
-                if (cloudDb && cloudUser) {
-                    await subscribeCloudRoom();
-                    showToast(`Stanza "${cleaned}" sincronizzata`);
-                } else {
-                    updateCloudStatusUI('local', `Locale • ${cleaned}`);
-                    showToast(`Stanza impostata su "${cleaned}"`);
-                }
-            });
-
-            document.getElementById('quick-add-income-btn')?.addEventListener('click', () => {
-                openMovementModal({ type: 'income' });
-            });
-
-            document.getElementById('quick-add-expense-btn')?.addEventListener('click', () => {
-                openMovementModal({ type: 'expense' });
-            });
-
-            document.getElementById('quick-commands-grid')?.addEventListener('click', (e) => {
-                const delBtn = e.target.closest('.delete-qc-btn');
-                if (delBtn) {
-                    const qcId = delBtn.dataset.deleteQcId;
-                    window.appState.quickCommands = (window.appState.quickCommands || []).filter((c) => c.id !== qcId);
-                    saveState(true);
-                    renderQuickCommands();
-                    showToast('Categoria rimossa');
-                    return;
-                }
-
-                const moveBtn = e.target.closest('.move-qc-btn');
-                if (moveBtn) {
-                    const qcId = moveBtn.dataset.moveQcId;
-                    const dir = Number(moveBtn.dataset.moveDir) || 0;
-                    const list = Array.isArray(window.appState.quickCommands) ? window.appState.quickCommands : [];
-                    const idx = list.findIndex((c) => c.id === qcId);
-                    const targetIdx = idx + dir;
-                    if (idx !== -1 && targetIdx >= 0 && targetIdx < list.length) {
-                        const [moved] = list.splice(idx, 1);
-                        list.splice(targetIdx, 0, moved);
-                        saveState(true);
-                        renderQuickCommands();
+            // Apertura/chiusura categoria al clic
+            listEl.querySelectorAll('.accordion-cat-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const catName = btn.getAttribute('data-toggle-cat');
+                    if (expandedCategoryNames.has(catName)) {
+                        expandedCategoryNames.delete(catName);
+                    } else {
+                        expandedCategoryNames.add(catName);
                     }
-                    return;
-                }
-
-                const trigger = e.target.closest('.quick-command-trigger');
-                if (!trigger) return;
-                const qcId = trigger.dataset.qcId;
-                const cmd = (window.appState.quickCommands || []).find((c) => c.id === qcId);
-                if (!cmd) return;
-                openMovementModal({
-                    type: cmd.type,
-                    category: cmd.label,
-                    amount: '',
-                    note: '',
+                    renderCategoriesAccordion();
                 });
             });
 
-            // Nuovo comando rapido categoria
-            const newCatModal = document.getElementById('new-category-modal');
-            document.getElementById('open-new-category-btn')?.addEventListener('click', () => {
-                newCatModal?.classList.remove('hidden');
-                newCatModal?.classList.add('flex');
-            });
-            document.getElementById('close-new-category-modal')?.addEventListener('click', () => {
-                newCatModal?.classList.add('hidden');
-                newCatModal?.classList.remove('flex');
-            });
-            document.getElementById('cancel-new-category-btn')?.addEventListener('click', () => {
-                newCatModal?.classList.add('hidden');
-                newCatModal?.classList.remove('flex');
-            });
-            document.getElementById('new-category-form')?.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const name = String(document.getElementById('new-cat-name')?.value || '').trim();
-                const type = document.getElementById('new-cat-type')?.value === 'income' ? 'income' : 'expense';
-                const amount = Number(document.getElementById('new-cat-amount')?.value) || 0;
-                if (!name) return;
-                const icon = inferCategoryIcon(name, type);
-                if (!Array.isArray(window.appState.quickCommands)) {
-                    window.appState.quickCommands = [];
-                }
-                window.appState.quickCommands.push({
-                    id: 'qc-' + Date.now(),
-                    label: name,
-                    icon,
-                    type,
-                    amount: 0,
-                    note: '',
-                });
-                saveState(true);
-                renderQuickCommands();
-                e.target.reset();
-                newCatModal?.classList.add('hidden');
-                newCatModal?.classList.remove('flex');
-                showToast(`${icon} Categoria "${name}" aggiunta`);
-            });
-
-            // Saldo iniziale
-            const balModal = document.getElementById('initial-balance-modal');
-            document.getElementById('edit-initial-balance-btn')?.addEventListener('click', () => {
-                document.getElementById('initial-balance-input').value = String(window.appState.initialBalance ?? 800);
-                balModal?.classList.remove('hidden');
-                balModal?.classList.add('flex');
-            });
-            document.getElementById('close-balance-modal')?.addEventListener('click', () => {
-                balModal?.classList.add('hidden');
-                balModal?.classList.remove('flex');
-            });
-            document.getElementById('cancel-balance-btn')?.addEventListener('click', () => {
-                balModal?.classList.add('hidden');
-                balModal?.classList.remove('flex');
-            });
-            document.getElementById('balance-form')?.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const val = Number(document.getElementById('initial-balance-input')?.value);
-                if (Number.isNaN(val)) return;
-                window.appState.initialBalance = val;
-                saveState(true);
-                renderCardAndBoxes();
-                balModal?.classList.add('hidden');
-                balModal?.classList.remove('flex');
-                showToast('Saldo iniziale aggiornato');
-            });
-
-            // Modale operazione
-            document.getElementById('modal-type-expense')?.addEventListener('click', () => setModalType('expense'));
-            document.getElementById('modal-type-income')?.addEventListener('click', () => setModalType('income'));
-            document.getElementById('close-movement-modal')?.addEventListener('click', closeMovementModal);
-            document.getElementById('cancel-movement-btn')?.addEventListener('click', closeMovementModal);
-
-            document.getElementById('movement-form')?.addEventListener('submit', (e) => {
-                e.preventDefault();
-                const editId = document.getElementById('movement-edit-id')?.value || '';
-                const type = window.__modalType === 'income' ? 'income' : 'expense';
-                const category = String(document.getElementById('movement-category')?.value || '').trim();
-                const amount = Number(document.getElementById('movement-amount')?.value);
-                const date = String(document.getElementById('movement-date')?.value || '').trim();
-                const note = String(document.getElementById('movement-note')?.value || '').trim();
-
-                if (!category || Number.isNaN(amount) || amount <= 0 || !date) return;
-
-                if (editId) {
-                    const idx = window.appState.transactions.findIndex((t) => t.id === editId);
-                    if (idx !== -1) {
-                        window.appState.transactions[idx] = {
-                            ...window.appState.transactions[idx],
-                            type,
-                            category,
-                            amount,
-                            date,
-                            note,
-                        };
-                    }
-                    showToast('Operazione modificata');
-                } else {
-                    window.appState.transactions.unshift({
-                        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                        type,
-                        category,
-                        amount,
-                        date,
-                        note,
-                    });
-                    if (/^\d{4}-\d{2}/.test(date)) {
-                        window.appState.selectedMonth = date.slice(0, 7);
-                    }
-                    showToast('Operazione salvata');
-                }
-
-                saveState(true);
-                renderAll();
-                closeMovementModal();
-            });
-
-            // Filtro USC / ENT nella seconda pagina
-            document.getElementById('cat-filter-expense')?.addEventListener('click', () => {
-                window.appState.categoryFilter = 'expense';
-                window.appState.expandedCategoryKey = null;
-                saveState(false);
-                renderCategoriesSection();
-            });
-
-            document.getElementById('cat-filter-income')?.addEventListener('click', () => {
-                window.appState.categoryFilter = 'income';
-                window.appState.expandedCategoryKey = null;
-                saveState(false);
-                renderCategoriesSection();
-            });
-
-            // Apertura/chiusura categoria + modifica/elimina operazione
-            document.getElementById('categories-accordion-list')?.addEventListener('click', (e) => {
-                const editBtn = e.target.closest('.edit-tx-btn');
-                if (editBtn) {
-                    const txId = editBtn.dataset.editTxId;
-                    const tx = window.appState.transactions.find((t) => t.id === txId);
+            // Modifica operazione
+            listEl.querySelectorAll('.edit-tx-btn').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const txId = btn.getAttribute('data-edit-tx-id');
+                    const tx = state.transactions.find(item => item.id === txId);
                     if (tx) {
                         openMovementModal({
                             editId: tx.id,
@@ -1586,58 +1375,842 @@
                             category: tx.category,
                             amount: tx.amount,
                             date: tx.date,
-                            note: tx.note,
+                            note: tx.note
                         });
                     }
-                    return;
-                }
-
-                const delBtn = e.target.closest('.delete-tx-btn');
-                if (delBtn) {
-                    const txId = delBtn.dataset.deleteTxId;
-                    window.appState.transactions = window.appState.transactions.filter((t) => t.id !== txId);
-                    saveState(true);
-                    renderAll();
-                    showToast('Operazione eliminata');
-                    return;
-                }
-
-                const toggleBtn = e.target.closest('.category-toggle-btn');
-                if (toggleBtn) {
-                    const key = toggleBtn.dataset.catKey;
-                    window.appState.expandedCategoryKey = window.appState.expandedCategoryKey === key ? null : key;
-                    renderCategoriesSection();
-                }
+                });
             });
 
-            // Confronto periodi
-            document.getElementById('toggle-comparison-btn')?.addEventListener('click', () => {
-                window.appState.comparisonOpen = !window.appState.comparisonOpen;
-                saveState(false);
+            // Elimina singola operazione
+            listEl.querySelectorAll('.del-tx-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const txId = btn.getAttribute('data-del-tx-id');
+                    state.transactions = state.transactions.filter(item => item.id !== txId);
+                    renderAll();
+                    await pushStateToCloud();
+                    showToast('Operazione eliminata');
+                });
+            });
+        }
+
+        // Renderizza il pannello Confronto (Mese / Anno / Periodo) solo se aperto
+        function renderComparisonPanel() {
+            const bodyEl = document.getElementById('compare-collapsible-body');
+            const labelEl = document.getElementById('toggle-compare-label');
+            const arrowEl = document.getElementById('toggle-compare-arrow');
+            const toggleBtn = document.getElementById('toggle-compare-panel-btn');
+            const controlsEl = document.getElementById('compare-controls');
+            const resultEl = document.getElementById('compare-result-box');
+
+            if (bodyEl) {
+                bodyEl.classList.toggle('hidden', !isComparePanelOpen);
+            }
+            if (labelEl) {
+                labelEl.textContent = isComparePanelOpen ? 'Nascondi Confronto' : 'Apri Confronto';
+            }
+            if (arrowEl) {
+                arrowEl.textContent = isComparePanelOpen ? '▲' : '▼';
+            }
+            if (toggleBtn) {
+                toggleBtn.setAttribute('aria-expanded', String(isComparePanelOpen));
+            }
+
+            if (!isComparePanelOpen || !controlsEl || !resultEl) return;
+
+            const currentMonth = getCurrentMonthKey();
+            const currentYear = String(new Date().getFullYear());
+            const today = getTodayISO();
+
+            // Calcola mese precedente di default per il confronto Mese 1 vs Mese 2
+            const [curY, curM] = currentMonth.split('-').map(Number);
+            const prevDate = new Date(curY, (curM || 1) - 2, 1);
+            const defaultPrevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+            const defaultPrevYear = String((Number(currentYear) || 2026) - 1);
+
+            if (compareMode === 'range') {
+                const aFromDefault = document.getElementById('cmp-a-from')?.value || `${currentMonth}-01`;
+                const aToDefault = document.getElementById('cmp-a-to')?.value || today;
+                const bFromDefault = document.getElementById('cmp-b-from')?.value || `${currentMonth}-01`;
+                const bToDefault = document.getElementById('cmp-b-to')?.value || today;
+
+                controlsEl.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
+                controlsEl.innerHTML = `
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2.5">
+                        <p class="text-xs font-extrabold text-stone-800 uppercase tracking-wide">Periodo 1</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label for="cmp-a-from" class="block text-[11px] font-bold text-stone-600 mb-1">Dal</label>
+                                <input id="cmp-a-from" type="date" value="${aFromDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                            </div>
+                            <div>
+                                <label for="cmp-a-to" class="block text-[11px] font-bold text-stone-600 mb-1">Al</label>
+                                <input id="cmp-a-to" type="date" value="${aToDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2.5">
+                        <p class="text-xs font-extrabold text-stone-800 uppercase tracking-wide">Periodo 2</p>
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label for="cmp-b-from" class="block text-[11px] font-bold text-stone-600 mb-1">Dal</label>
+                                <input id="cmp-b-from" type="date" value="${bFromDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                            </div>
+                            <div>
+                                <label for="cmp-b-to" class="block text-[11px] font-bold text-stone-600 mb-1">Al</label>
+                                <input id="cmp-b-to" type="date" value="${bToDefault}" class="w-full rounded-xl border border-stone-200 bg-white px-2.5 py-2 text-xs sm:text-sm font-semibold text-stone-900">
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                const aFrom = document.getElementById('cmp-a-from').value;
+                const aTo = document.getElementById('cmp-a-to').value;
+                const bFrom = document.getElementById('cmp-b-from').value;
+                const bTo = document.getElementById('cmp-b-to').value;
+
+                ['cmp-a-from', 'cmp-a-to', 'cmp-b-from', 'cmp-b-to'].forEach(id => {
+                    document.getElementById(id).addEventListener('change', renderComparisonPanel);
+                });
+
+                const calcPeriod = (fromD, toD) => {
+                    const match = t => (!fromD || (t.date || '') >= fromD) && (!toD || (t.date || '') <= toD);
+                    const inc = state.transactions.filter(t => t.type === 'income' && match(t)).reduce((s, t) => s + t.amount, 0);
+                    const exp = state.transactions.filter(t => t.type === 'expense' && match(t)).reduce((s, t) => s + t.amount, 0);
+                    return { inc, exp, net: inc - exp };
+                };
+
+                const p1 = calcPeriod(aFrom, aTo);
+                const p2 = calcPeriod(bFrom, bTo);
+                const diffExp = p2.exp - p1.exp;
+                const diffNet = p2.net - p1.net;
+
+                resultEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                            <p class="text-xs font-extrabold text-stone-800">Periodo 1 (${escapeHtml(aFrom || '...')} → ${escapeHtml(aTo || '...')})</p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-700 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(p1.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-600 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(p1.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
+                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${p1.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(p1.net)}</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                            <p class="text-xs font-extrabold text-stone-800">Periodo 2 (${escapeHtml(bFrom || '...')} → ${escapeHtml(bTo || '...')})</p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-700 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(p2.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-600 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(p2.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
+                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${p2.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(p2.net)}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-950">Differenza Uscite (P2 − P1)</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                        </div>
+                        <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-700">Differenza Netto (P2 − P1)</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
+                        </div>
+                    </div>
+                `;
+            } else if (compareMode === 'month') {
+                // Raccoglie i mesi presenti nelle operazioni più i mesi standard per selezione rapida
+                const monthSet = new Set([currentMonth, defaultPrevMonth]);
+                for (const t of state.transactions) {
+                    if (/^\d{4}-\d{2}/.test(String(t.date || ''))) {
+                        monthSet.add(String(t.date).slice(0, 7));
+                    }
+                }
+                const availableMonths = Array.from(monthSet).sort().reverse();
+
+                const monthAVal = document.getElementById('cmp-month-a')?.value || defaultPrevMonth;
+                const monthBVal = document.getElementById('cmp-month-b')?.value || currentMonth;
+
+                const buildMonthOptions = (selected) => {
+                    const opts = new Set([selected, ...availableMonths]);
+                    return Array.from(opts).sort().reverse().map(m =>
+                        `<option value="${m}" ${m === selected ? 'selected' : ''}>${m}</option>`
+                    ).join('');
+                };
+
+                controlsEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+                controlsEl.innerHTML = `
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-month-a" class="block text-xs font-extrabold text-stone-800 uppercase">Mese 1</label>
+                        <select id="cmp-month-a" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                            ${buildMonthOptions(monthAVal)}
+                        </select>
+                        <input id="cmp-month-a-custom" type="month" value="${monthAVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-month-b" class="block text-xs font-extrabold text-stone-800 uppercase">Mese 2</label>
+                        <select id="cmp-month-b" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                            ${buildMonthOptions(monthBVal)}
+                        </select>
+                        <input id="cmp-month-b-custom" type="month" value="${monthBVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                    </div>
+                `;
+
+                const selectA = document.getElementById('cmp-month-a');
+                const customA = document.getElementById('cmp-month-a-custom');
+                const selectB = document.getElementById('cmp-month-b');
+                const customB = document.getElementById('cmp-month-b-custom');
+
+                selectA.addEventListener('change', () => {
+                    customA.value = selectA.value;
+                    renderComparisonPanel();
+                });
+                customA.addEventListener('change', () => {
+                    if (customA.value) {
+                        const prevEl = document.getElementById('cmp-month-a');
+                        if (prevEl) prevEl.innerHTML = buildMonthOptions(customA.value);
+                        renderComparisonPanel();
+                    }
+                });
+                selectB.addEventListener('change', () => {
+                    customB.value = selectB.value;
+                    renderComparisonPanel();
+                });
+                customB.addEventListener('change', () => {
+                    if (customB.value) {
+                        const prevEl = document.getElementById('cmp-month-b');
+                        if (prevEl) prevEl.innerHTML = buildMonthOptions(customB.value);
+                        renderComparisonPanel();
+                    }
+                });
+
+                const mA = customA.value || selectA.value || defaultPrevMonth;
+                const mB = customB.value || selectB.value || currentMonth;
+
+                const calcMonth = (ym) => {
+                    const inc = state.transactions.filter(t => t.type === 'income' && (t.date || '').startsWith(ym)).reduce((s, t) => s + t.amount, 0);
+                    const exp = state.transactions.filter(t => t.type === 'expense' && (t.date || '').startsWith(ym)).reduce((s, t) => s + t.amount, 0);
+                    return { inc, exp, net: inc - exp };
+                };
+
+                const resA = calcMonth(mA);
+                const resB = calcMonth(mB);
+                const diffExp = resB.exp - resA.exp;
+                const diffNet = resB.net - resA.net;
+
+                resultEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                            <p class="text-xs font-extrabold text-stone-800">Mese 1 (${escapeHtml(mA)})</p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-700 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resA.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-600 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resA.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
+                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${resA.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resA.net)}</span>
+                            </div>
+                        </div>
+                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                            <p class="text-xs font-extrabold text-stone-800">Mese 2 (${escapeHtml(mB)})</p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-700 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resB.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-600 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resB.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
+                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${resB.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resB.net)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-950">Differenza Uscite (M2 − M1)</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                        </div>
+                        <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-700">Differenza Netto (M2 − M1)</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                // Modalità Anno: confronto tra Anno 1 e Anno 2 con elenco anni + input numerico libero
+                const yearSet = new Set([currentYear, defaultPrevYear]);
+                for (const t of state.transactions) {
+                    if (/^\d{4}-\d{2}-\d{2}/.test(String(t.date || ''))) {
+                        yearSet.add(String(t.date).slice(0, 4));
+                    }
+                }
+                const availableYears = Array.from(yearSet).sort().reverse();
+
+                const yearAVal = String(document.getElementById('cmp-year-a')?.value || defaultPrevYear);
+                const yearBVal = String(document.getElementById('cmp-year-b')?.value || currentYear);
+
+                const buildYearOptions = (selected) => {
+                    const opts = new Set([selected, ...availableYears]);
+                    return Array.from(opts).sort().reverse().map(y =>
+                        `<option value="${y}" ${y === selected ? 'selected' : ''}>${y}</option>`
+                    ).join('');
+                };
+
+                controlsEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+                controlsEl.innerHTML = `
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-year-a-select" class="block text-xs font-extrabold text-stone-800 uppercase">Anno 1</label>
+                        <select id="cmp-year-a-select" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                            ${buildYearOptions(yearAVal)}
+                        </select>
+                        <input id="cmp-year-a" type="number" min="2000" max="2099" value="${yearAVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                    </div>
+                    <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                        <label for="cmp-year-b-select" class="block text-xs font-extrabold text-stone-800 uppercase">Anno 2</label>
+                        <select id="cmp-year-b-select" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-2 text-sm font-semibold text-stone-900">
+                            ${buildYearOptions(yearBVal)}
+                        </select>
+                        <input id="cmp-year-b" type="number" min="2000" max="2099" value="${yearBVal}" class="w-full rounded-xl border border-stone-200 bg-white px-3 py-1.5 text-xs font-semibold text-stone-700">
+                    </div>
+                `;
+
+                const selA = document.getElementById('cmp-year-a-select');
+                const inpA = document.getElementById('cmp-year-a');
+                const selB = document.getElementById('cmp-year-b-select');
+                const inpB = document.getElementById('cmp-year-b');
+
+                selA.addEventListener('change', () => {
+                    inpA.value = selA.value;
+                    renderComparisonPanel();
+                });
+                inpA.addEventListener('change', () => {
+                    if (inpA.value) {
+                        const sEl = document.getElementById('cmp-year-a-select');
+                        if (sEl) sEl.innerHTML = buildYearOptions(String(inpA.value));
+                        renderComparisonPanel();
+                    }
+                });
+                selB.addEventListener('change', () => {
+                    inpB.value = selB.value;
+                    renderComparisonPanel();
+                });
+                inpB.addEventListener('change', () => {
+                    if (inpB.value) {
+                        const sEl = document.getElementById('cmp-year-b-select');
+                        if (sEl) sEl.innerHTML = buildYearOptions(String(inpB.value));
+                        renderComparisonPanel();
+                    }
+                });
+
+                const yA = String(inpA.value || selA.value || defaultPrevYear);
+                const yB = String(inpB.value || selB.value || currentYear);
+
+                const calcYear = (yr) => {
+                    const inc = state.transactions.filter(t => t.type === 'income' && (t.date || '').startsWith(yr)).reduce((s, t) => s + t.amount, 0);
+                    const exp = state.transactions.filter(t => t.type === 'expense' && (t.date || '').startsWith(yr)).reduce((s, t) => s + t.amount, 0);
+                    return { inc, exp, net: inc - exp };
+                };
+
+                const resA = calcYear(yA);
+                const resB = calcYear(yB);
+                const diffExp = resB.exp - resA.exp;
+                const diffNet = resB.net - resA.net;
+
+                resultEl.innerHTML = `
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                            <p class="text-xs font-extrabold text-stone-800">Anno 1 (${escapeHtml(yA)})</p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-700 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resA.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-600 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resA.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
+                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${resA.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resA.net)}</span>
+                            </div>
+                        </div>
+                        <div class="bg-stone-50 border border-stone-200/80 rounded-2xl p-3.5 space-y-2">
+                            <p class="text-xs font-extrabold text-stone-800">Anno 2 (${escapeHtml(yB)})</p>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-emerald-700 font-bold">Entrate:</span>
+                                <span class="font-extrabold text-emerald-700 tabular-nums">${formatEuro(resB.inc)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-rose-600 font-bold">Uscite:</span>
+                                <span class="font-extrabold text-rose-600 tabular-nums">${formatEuro(resB.exp)}</span>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-stone-200">
+                                <span class="text-stone-600 font-bold">Saldo Netto:</span>
+                                <span class="font-extrabold ${resB.net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums">${formatEuro(resB.net)}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-amber-950">Differenza Uscite (A2 − A1)</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
+                        </div>
+                        <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3 flex items-center justify-between">
+                            <span class="text-xs font-bold text-stone-700">Differenza Netto (A2 − A1)</span>
+                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-700' : 'text-rose-600'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
+                        </div>
+                    </div>
+                `;
+            }
+        }
+
+        function renderCompareCards(targetEl, income, expense) {
+            const net = income - expense;
+            targetEl.innerHTML = `
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3.5">
+                        <p class="text-[11px] font-bold text-emerald-800 uppercase">Entrate</p>
+                        <p class="text-lg font-extrabold text-emerald-700 tabular-nums mt-0.5">${formatEuro(income)}</p>
+                    </div>
+                    <div class="bg-rose-50 border border-rose-200/80 rounded-2xl p-3.5">
+                        <p class="text-[11px] font-bold text-rose-800 uppercase">Uscite</p>
+                        <p class="text-lg font-extrabold text-rose-600 tabular-nums mt-0.5">${formatEuro(expense)}</p>
+                    </div>
+                    <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3.5">
+                        <p class="text-[11px] font-bold text-stone-600 uppercase">Bilancio Periodo</p>
+                        <p class="text-lg font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums mt-0.5">${formatEuro(net)}</p>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Popola la select delle categorie nel modale movimento
+        function populateCategorySelect(selectedName) {
+            const select = document.getElementById('movement-category');
+            if (!select) return;
+
+            const namesSet = new Set(state.categories.map(c => c.name));
+            for (const tx of state.transactions) {
+                if (tx.category) namesSet.add(tx.category);
+            }
+            if (selectedName) namesSet.add(selectedName);
+
+            const options = Array.from(namesSet);
+            select.innerHTML = options.map(name => `
+                <option value="${escapeHtml(name)}" ${name === selectedName ? 'selected' : ''}>${escapeHtml(name)}</option>
+            `).join('');
+        }
+
+        // Imposta il tipo (uscita/entrata) all'interno del modale movimento
+        function setModalType(type) {
+            modalMovementType = type === 'income' ? 'income' : 'expense';
+            const expBtn = document.getElementById('modal-type-expense');
+            const incBtn = document.getElementById('modal-type-income');
+
+            if (modalMovementType === 'income') {
+                incBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition';
+                expBtn.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600 transition';
+            } else {
+                expBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white transition';
+                incBtn.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600 transition';
+            }
+        }
+
+        // Apre il modale movimento: quando si clicca su un comando rapido, l'importo è sempre vuoto/azzerato
+        function openMovementModal(opts = {}) {
+            const modal = document.getElementById('movement-modal');
+            const isEdit = Boolean(opts.editId);
+
+            document.getElementById('movement-modal-title').textContent = isEdit
+                ? 'Modifica Operazione'
+                : (opts.category ? `Nuova voce • ${opts.category}` : 'Nuova Operazione');
+
+            document.getElementById('movement-edit-id').value = opts.editId || '';
+            setModalType(opts.type || 'expense');
+            populateCategorySelect(opts.category || (state.categories[0]?.name || 'Spesa'));
+
+            // L'importo viene sempre svuotato per i nuovi inserimenti dai comandi rapidi
+            const amountInput = document.getElementById('movement-amount');
+            const noteInput = document.getElementById('movement-note');
+            const dateInput = document.getElementById('movement-date');
+
+            if (isEdit && typeof opts.amount === 'number') {
+                amountInput.value = String(opts.amount);
+            } else {
+                amountInput.value = '';
+            }
+
+            noteInput.value = isEdit ? (opts.note || '') : '';
+            dateInput.value = opts.date || getTodayISO();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => amountInput.focus(), 40);
+        }
+
+        // Chiude e azzera i campi del modale movimento
+        function closeMovementModal() {
+            const modal = document.getElementById('movement-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.getElementById('movement-amount').value = '';
+            document.getElementById('movement-note').value = '';
+            document.getElementById('movement-edit-id').value = '';
+        }
+
+        // Cambia scheda principale tra "Card & +/−" e "Categorie & Confronto"
+        function switchTab(tabName) {
+            activeTab = tabName === 'categories' ? 'categories' : 'card';
+            const cardPage = document.getElementById('page-card');
+            const catPage = document.getElementById('page-categories');
+            const tabCardBtn = document.getElementById('nav-tab-card');
+            const tabCatBtn = document.getElementById('nav-tab-categories');
+
+            if (activeTab === 'categories') {
+                cardPage.classList.add('hidden');
+                catPage.classList.remove('hidden');
+                tabCatBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white shadow-sm transition';
+                tabCardBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-stone-600 hover:bg-stone-100 transition';
+                renderCategoriesAccordion();
+                renderComparisonPanel();
+            } else {
+                catPage.classList.add('hidden');
+                cardPage.classList.remove('hidden');
+                tabCardBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white shadow-sm transition';
+                tabCatBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-stone-600 hover:bg-stone-100 transition';
+                renderCardAndSummary();
+                renderQuickCommands();
+            }
+        }
+
+        // Aggiorna filtro USC / ENT nella seconda pagina
+        function setCategoryFilterType(type) {
+            activeCategoryFilterType = type === 'income' ? 'income' : 'expense';
+            const expBtn = document.getElementById('filter-type-expense');
+            const incBtn = document.getElementById('filter-type-income');
+
+            if (activeCategoryFilterType === 'income') {
+                incBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-emerald-600 text-white shadow-sm transition';
+                expBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-stone-600 hover:text-stone-900 transition';
+            } else {
+                expBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-rose-600 text-white shadow-sm transition';
+                incBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-stone-600 hover:text-stone-900 transition';
+            }
+            renderCategoriesAccordion();
+        }
+
+        // Renderizza tutti i componenti UI
+        function renderAll() {
+            renderCardAndSummary();
+            renderQuickCommands();
+            if (activeTab === 'categories') {
+                renderCategoriesAccordion();
+                renderComparisonPanel();
+            }
+        }
+
+        // Collega tutti gli eventi dell'interfaccia
+        function bindEvents() {
+            document.getElementById('nav-tab-card').addEventListener('click', () => switchTab('card'));
+            document.getElementById('nav-tab-categories').addEventListener('click', () => switchTab('categories'));
+
+            document.getElementById('filter-type-expense').addEventListener('click', () => setCategoryFilterType('expense'));
+            document.getElementById('filter-type-income').addEventListener('click', () => setCategoryFilterType('income'));
+
+            document.getElementById('quick-add-income-btn').addEventListener('click', () => {
+                openMovementModal({ type: 'income', resetAmount: true });
+            });
+            document.getElementById('quick-add-expense-btn').addEventListener('click', () => {
+                openMovementModal({ type: 'expense', resetAmount: true });
+            });
+
+            document.getElementById('modal-type-expense').addEventListener('click', () => setModalType('expense'));
+            document.getElementById('modal-type-income').addEventListener('click', () => setModalType('income'));
+            document.getElementById('close-movement-modal-btn').addEventListener('click', closeMovementModal);
+            document.getElementById('cancel-movement-btn').addEventListener('click', closeMovementModal);
+
+            // Salvataggio movimento e azzeramento immediato del campo importo
+            document.getElementById('movement-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('movement-edit-id').value.trim();
+                const category = document.getElementById('movement-category').value.trim() || 'Spesa';
+                const amount = parseFloat(document.getElementById('movement-amount').value);
+                const date = document.getElementById('movement-date').value || getTodayISO();
+                const note = document.getElementById('movement-note').value.trim();
+
+                if (!Number.isFinite(amount) || amount <= 0) {
+                    showToast('Inserisci un importo valido maggiore di 0');
+                    return;
+                }
+
+                if (editId) {
+                    state.transactions = state.transactions.map(t =>
+                        t.id === editId
+                            ? { ...t, type: modalMovementType, category, amount, date, note }
+                            : t
+                    );
+                } else {
+                    state.transactions.push({
+                        id: 'tx-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                        type: modalMovementType,
+                        category,
+                        amount,
+                        date,
+                        note
+                    });
+                }
+
+                // Azzera esplicitamente i campi prima di chiudere così non restano vecchie cifre
+                document.getElementById('movement-amount').value = '';
+                document.getElementById('movement-note').value = '';
+                closeMovementModal();
+
+                renderAll();
+                await pushStateToCloud();
+                showToast(editId ? 'Operazione aggiornata' : 'Operazione registrata');
+            });
+
+            // Modale Nuova Categoria Rapida con icona automatica in base al nome scritto
+            const newCatModal = document.getElementById('new-category-modal');
+            const newCatNameInput = document.getElementById('new-cat-name');
+            const newCatIconInput = document.getElementById('new-cat-icon');
+            const suggestedPreview = document.getElementById('suggested-icon-preview');
+
+            function openNewCatModal() {
+                newCatModalType = 'expense';
+                document.getElementById('new-cat-type-expense').className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white';
+                document.getElementById('new-cat-type-income').className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
+                newCatNameInput.value = '';
+                newCatIconInput.value = '✨';
+                suggestedPreview.textContent = '✨';
+                newCatModal.classList.remove('hidden');
+                newCatModal.classList.add('flex');
+                setTimeout(() => newCatNameInput.focus(), 40);
+            }
+
+            function closeNewCatModal() {
+                newCatModal.classList.add('hidden');
+                newCatModal.classList.remove('flex');
+            }
+
+            document.getElementById('open-new-category-btn').addEventListener('click', openNewCatModal);
+            document.getElementById('close-new-category-btn').addEventListener('click', closeNewCatModal);
+            document.getElementById('cancel-new-category-btn').addEventListener('click', closeNewCatModal);
+
+            newCatNameInput.addEventListener('input', () => {
+                const icon = suggestIconForCategoryName(newCatNameInput.value);
+                newCatIconInput.value = icon;
+                suggestedPreview.textContent = icon;
+            });
+
+            document.getElementById('new-cat-type-expense').addEventListener('click', () => {
+                newCatModalType = 'expense';
+                document.getElementById('new-cat-type-expense').className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white';
+                document.getElementById('new-cat-type-income').className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
+            });
+
+            document.getElementById('new-cat-type-income').addEventListener('click', () => {
+                newCatModalType = 'income';
+                document.getElementById('new-cat-type-income').className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white';
+                document.getElementById('new-cat-type-expense').className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
+            });
+
+            document.getElementById('new-category-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const name = newCatNameInput.value.trim();
+                if (!name) return;
+                const icon = newCatIconInput.value.trim() || suggestIconForCategoryName(name);
+
+                state.categories.push({
+                    id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+                    name,
+                    icon,
+                    type: newCatModalType
+                });
+
+                closeNewCatModal();
+                renderQuickCommands();
+                populateCategorySelect();
+                await pushStateToCloud();
+                showToast(`Categoria "${name}" aggiunta`);
+            });
+
+            // Modale Saldo Iniziale
+            const initBalModal = document.getElementById('initial-balance-modal');
+            const initBalInput = document.getElementById('initial-balance-input');
+
+            document.getElementById('edit-initial-balance-btn').addEventListener('click', () => {
+                initBalInput.value = String(state.initialBalance);
+                initBalModal.classList.remove('hidden');
+                initBalModal.classList.add('flex');
+                setTimeout(() => initBalInput.focus(), 40);
+            });
+
+            document.getElementById('cancel-initial-balance-btn').addEventListener('click', () => {
+                initBalModal.classList.add('hidden');
+                initBalModal.classList.remove('flex');
+            });
+
+            document.getElementById('initial-balance-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const val = parseFloat(initBalInput.value);
+                if (!Number.isFinite(val)) return;
+                state.initialBalance = val;
+                initBalModal.classList.add('hidden');
+                initBalModal.classList.remove('flex');
+                renderCardAndSummary();
+                await pushStateToCloud();
+                showToast('Saldo iniziale salvato');
+            });
+
+            // Apertura / chiusura a scomparsa del pannello Confronto
+            document.getElementById('toggle-compare-panel-btn').addEventListener('click', () => {
+                isComparePanelOpen = !isComparePanelOpen;
                 renderComparisonPanel();
             });
 
-            document.querySelectorAll('.compare-mode-btn').forEach((btn) => {
+            // Modalità confronto periodi
+            document.querySelectorAll('.compare-mode-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    window.appState.comparisonMode = btn.dataset.compareMode;
-                    saveState(false);
+                    compareMode = btn.getAttribute('data-compare-mode') || 'range';
+                    document.querySelectorAll('.compare-mode-btn').forEach(b => {
+                        if (b === btn) {
+                            b.className = 'compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white';
+                        } else {
+                            b.className = 'compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600';
+                        }
+                    });
                     renderComparisonPanel();
                 });
             });
 
-            ['compare-month-from', 'compare-month-to', 'compare-year-from', 'compare-year-to', 'compare-date-from', 'compare-date-to']
-                .forEach((id) => {
-                    document.getElementById(id)?.addEventListener('change', renderComparisonPanel);
-                });
+            // Controlli Stanza Cloud e link condivisibile
+            document.getElementById('cloud-apply-room-btn').addEventListener('click', async () => {
+                const rawRoom = document.getElementById('cloud-room-input').value;
+                const cleanRoom = setRoomCode(rawRoom);
+                if (!loadLocalState()) {
+                    renderAll();
+                }
+                await initCloudSync();
+                await pushStateToCloud();
+                showToast(`Collegato alla stanza "${cleanRoom}"`);
+            });
+
+            document.getElementById('cloud-copy-link-btn').addEventListener('click', () => {
+                const roomCode = getRoomCode();
+                const url = new URL(window.location.href);
+                url.searchParams.set('room', roomCode);
+                if (cloudJsonBinId) {
+                    url.searchParams.set('bin', cloudJsonBinId);
+                }
+                const linkStr = url.toString();
+
+                const tempInput = document.createElement('input');
+                tempInput.value = linkStr;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast('Link stanza copiato negli appunti');
+                } catch (_) {
+                    showToast('Link pronto: ' + linkStr);
+                } finally {
+                    document.body.removeChild(tempInput);
+                }
+            });
+
+            const cloudCfgModal = document.getElementById('cloud-config-modal');
+            function openCloudCfg() {
+                try {
+                    document.getElementById('cloud-custom-config-input').value =
+                        localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '';
+                } catch (_) {}
+                cloudCfgModal.classList.remove('hidden');
+                cloudCfgModal.classList.add('flex');
+            }
+            function closeCloudCfg() {
+                cloudCfgModal.classList.add('hidden');
+                cloudCfgModal.classList.remove('flex');
+            }
+
+            document.getElementById('cloud-open-cfg-btn').addEventListener('click', openCloudCfg);
+            document.getElementById('close-cloud-cfg-btn').addEventListener('click', closeCloudCfg);
+            document.getElementById('cancel-cloud-cfg-btn').addEventListener('click', closeCloudCfg);
+
+            document.getElementById('cloud-config-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const val = document.getElementById('cloud-custom-config-input').value.trim();
+                try {
+                    localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, val);
+                } catch (_) {}
+                closeCloudCfg();
+                await initCloudSync();
+                await pushStateToCloud();
+                showToast('Impostazioni cloud salvate');
+            });
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            window.appState = loadInitialState();
+        // Avvio applicazione
+        window.addEventListener('DOMContentLoaded', async () => {
+            getRoomCode();
             bindEvents();
-            setActiveTab(window.appState.activeTab);
+            loadLocalState();
             renderAll();
-            initCloudSync();
+            await initCloudSync();
         });
+    </script>
+
+    <!-- Modulo Firebase ES Module con autenticazione anonima e ascolto in tempo reale Firestore -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC6ZFAolvBCoc-ZD8SpclibVwapl3TLJ70",
+            authDomain: "bilancio-familiare-39bd4.firebaseapp.com",
+            projectId: "bilancio-familiare-39bd4",
+            storageBucket: "bilancio-familiare-39bd4.firebasestorage.app",
+            messagingSenderId: "320243941396",
+            appId: "1:320243941396:web:a1e162baf572bb1bd6a701",
+            measurementId: "G-GV32S3W16V"
+        };
+
+        window.__fsDoc = doc;
+        window.__fsGetDoc = getDoc;
+        window.__fsSetDoc = setDoc;
+        window.__fsOnSnapshot = onSnapshot;
+
+        window.__firebaseReadyPromise = (async () => {
+            try {
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+                const cred = await signInAnonymously(auth);
+                return { app, auth, db, user: cred.user };
+            } catch (_) {
+                return null;
+            }
+        })();
     </script>
 </body>
 </html>
