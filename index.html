@@ -532,6 +532,16 @@
         const LOCAL_STATE_PREFIX = 'casasmart_state_room_';
         const CLOUD_CONFIG_STORAGE_KEY = 'casasmart_custom_cloud_url_v1';
         const BIN_MAP_STORAGE_KEY = 'casasmart_room_bins_v1';
+        const DEFAULT_FIREBASE_RTDB_URLS = [
+            'https://bilancio-familiare-39bd4-default-rtdb.europe-west1.firebasedatabase.app',
+            'https://bilancio-familiare-39bd4-default-rtdb.firebaseio.com'
+        ];
+        // Endpoint pubblici usati solo come ultima risorsa se Firestore non è disponibile
+        const CLOUD_ENDPOINTS = [
+            'https://api.restful-api.dev/objects',
+            'https://keyvalue.immanuel.chat/api/v1/keyvalue'
+        ];
+        const CLOUD_REQUEST_TIMEOUT_MS = 4500;
 
         // Categorie rapide predefinite in linea con le categorie dell'utente (senza cifre sotto il nome)
         const DEFAULT_CATEGORIES = [
@@ -568,12 +578,167 @@
         let cloudUser = null;
         let cloudUnsubscribe = null;
         let cloudPollTimer = null;
+        let cloudEventSource = null;
         let cloudRealtimeUrl = '';
+        let activeRtdbBaseUrl = '';
         let cloudJsonBinId = '';
         let cloudAutoPublicSync = true;
         let cloudSharedKey = '';
         let lastRemoteStamp = 0;
+        let isRemotePullInFlight = false;
         let toastTimer = null;
+
+        // Normalizza e valida lo stato applicativo
+        function normalizeState(raw) {
+            if (!raw || typeof raw !== 'object') {
+                return {
+                    initialBalance: 800,
+                    categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+                    transactions: [],
+                    updatedAt: Date.now()
+                };
+            }
+            const parsedBal = Number(raw.initialBalance);
+            const cats = Array.isArray(raw.categories) && raw.categories.length > 0
+                ? raw.categories.map((c, i) => ({
+                    id: String(c.id || ('cat-' + i + '-' + Math.random().toString(36).slice(2, 6))),
+                    name: String(c.name || 'Categoria').trim() || 'Categoria',
+                    icon: String(c.icon || suggestIconForCategoryName(c.name || '')).trim() || '🏷️',
+                    type: c.type === 'income' ? 'income' : 'expense'
+                }))
+                : DEFAULT_CATEGORIES.map(c => ({ ...c }));
+
+            const txs = Array.isArray(raw.transactions)
+                ? raw.transactions
+                    .map((t, i) => ({
+                        id: String(t.id || ('tx-' + i + '-' + Math.random().toString(36).slice(2, 6))),
+                        type: t.type === 'income' ? 'income' : 'expense',
+                        category: String(t.category || 'Altro').trim() || 'Altro',
+                        amount: Math.abs(Number(t.amount) || 0),
+                        date: String(t.date || getTodayISO()).slice(0, 10),
+                        note: String(t.note || '').trim()
+                    }))
+                    .filter(t => t.amount > 0)
+                : [];
+
+            return {
+                initialBalance: Number.isFinite(parsedBal) ? parsedBal : 800,
+                categories: cats,
+                transactions: txs,
+                updatedAt: Number(raw.updatedAt) || Date.now()
+            };
+        }
+
+        // Salva lo stato della stanza corrente in localStorage
+        function saveLocalState() {
+            const roomCode = getRoomCode();
+            try {
+                localStorage.setItem(LOCAL_STATE_PREFIX + roomCode, JSON.stringify(state));
+            } catch (_) {}
+        }
+
+        // Carica lo stato della stanza corrente da localStorage se presente
+        function loadLocalState() {
+            const roomCode = getRoomCode();
+            try {
+                const raw = localStorage.getItem(LOCAL_STATE_PREFIX + roomCode);
+                if (!raw) return false;
+                const parsed = JSON.parse(raw);
+                state = normalizeState(parsed);
+                if (!lastRemoteStamp) {
+                    lastRemoteStamp = Number(state.updatedAt) || 0;
+                }
+                return true;
+            } catch (_) {
+                return false;
+            }
+        }
+
+        // Costruisce il payload da inviare al cloud
+        function buildCloudPayload() {
+            const stamp = Math.max(Date.now(), (Number(state.updatedAt) || 0) + 1);
+            return {
+                initialBalance: Number(state.initialBalance) || 0,
+                categories: state.categories.map(c => ({ ...c })),
+                transactions: state.transactions.map(t => ({ ...t })),
+                updatedAt: stamp
+            };
+        }
+
+        // Applica uno stato ricevuto dal cloud se più recente di quello corrente
+        function applyRemoteState(remoteData, opts = {}) {
+            if (!remoteData || typeof remoteData !== 'object') return false;
+            const incomingStamp = Number(remoteData.updatedAt) || 0;
+            const currentStamp = Number(state.updatedAt) || 0;
+            if (incomingStamp > 0 && incomingStamp <= currentStamp) {
+                return false;
+            }
+            state = normalizeState({
+                ...remoteData,
+                updatedAt: incomingStamp || Date.now()
+            });
+            lastRemoteStamp = Math.max(lastRemoteStamp, state.updatedAt);
+            saveLocalState();
+            renderAll();
+            if (!opts.silent) {
+                showToast('Dati aggiornati dal cloud');
+            }
+            return true;
+        }
+
+        // Restituisce l'elenco ordinato degli URL Firebase Realtime Database da provare
+        function getCandidateRtdbUrls() {
+            if (cloudRealtimeUrl) {
+                return [cloudRealtimeUrl.replace(/\/+$/, '')];
+            }
+            const urls = [];
+            if (activeRtdbBaseUrl) urls.push(activeRtdbBaseUrl);
+            for (const u of DEFAULT_FIREBASE_RTDB_URLS) {
+                if (!urls.includes(u)) urls.push(u);
+            }
+            return urls;
+        }
+
+        // Chiude eventuale stream EventSource attivo
+        function closeRealtimeStream() {
+            if (cloudEventSource) {
+                try {
+                    cloudEventSource.close();
+                } catch (_) {}
+                cloudEventSource = null;
+            }
+        }
+
+        // Avvia l'ascolto in tempo reale via Server-Sent Events (SSE) su Firebase Realtime Database
+        function startRealtimeStream(baseUrl, roomCode) {
+            closeRealtimeStream();
+            if (!baseUrl || typeof EventSource === 'undefined') return;
+            try {
+                const streamUrl = `${baseUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json`;
+                const es = new EventSource(streamUrl);
+                es.addEventListener('put', (event) => {
+                    try {
+                        const parsed = JSON.parse(event.data || '{}');
+                        const payload = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : null;
+                        if (payload && typeof payload === 'object') {
+                            const stamp = Number(payload.updatedAt) || 0;
+                            if (stamp > lastRemoteStamp) {
+                                lastRemoteStamp = stamp;
+                                applyRemoteState(payload, { silent: true });
+                            }
+                            updateCloudStatusUI('live', `Live • ${roomCode}`);
+                        }
+                    } catch (_) {}
+                });
+                es.addEventListener('patch', () => {
+                    pullRealtimeRoomOnce();
+                });
+                es.onerror = () => {
+                    // Il polling periodico resta attivo come paracadute automatico
+                };
+                cloudEventSource = es;
+            } catch (_) {}
+        }
 
         // Genera una chiave pubblica deterministica per stanza così tutti i dispositivi leggono/scrivono lo stesso slot
         async function getRoomSharedKey(roomCode) {
@@ -726,77 +891,85 @@
             }
         }
 
-        // Salva in locale come cache istantanea della stanza
-        function saveLocalState() {
-            const roomCode = getRoomCode();
-            try {
-                localStorage.setItem(LOCAL_STATE_PREFIX + roomCode, JSON.stringify(state));
-            } catch (_) {}
-        }
+        // Recupera o crea un record condiviso su restful-api.dev / keyvalue per la stanza indicata
+        async function ensureRestfulObjectForRoom(roomCode, payload) {
+            const existingId = getStoredBinIdForRoom(roomCode);
+            const recordBody = {
+                name: `casasmart_${roomCode}`,
+                data: payload
+            };
 
-        // Carica cache locale della stanza se presente
-        function loadLocalState() {
-            const roomCode = getRoomCode();
+            const fetchWithTimeout = async (url, options = {}) => {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller
+                    ? setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS)
+                    : null;
+                try {
+                    return await fetch(url, {
+                        ...options,
+                        cache: 'no-store',
+                        signal: controller ? controller.signal : undefined
+                    });
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                }
+            };
+
+            let updatedAny = false;
+
+            if (existingId && !existingId.startsWith('kv:')) {
+                try {
+                    const putRes = await fetchWithTimeout(`${CLOUD_ENDPOINTS[0]}/${encodeURIComponent(existingId)}`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(recordBody)
+                    });
+                    if (putRes.ok) {
+                        updatedAny = true;
+                    }
+                } catch (_) {}
+            }
+
+            if (!updatedAny) {
+                try {
+                    const postRes = await fetchWithTimeout(CLOUD_ENDPOINTS[0], {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(recordBody)
+                    });
+                    if (postRes.ok) {
+                        const created = await postRes.json();
+                        if (created && created.id) {
+                            const newId = String(created.id);
+                            setStoredBinIdForRoom(roomCode, newId);
+                            cloudJsonBinId = newId;
+                            updatedAny = true;
+                        }
+                    }
+                } catch (_) {}
+            }
+
+            // Scrive anche sul canale KeyValue condiviso così tutti i dispositivi con la stessa stanza lo trovano
             try {
-                const raw = localStorage.getItem(LOCAL_STATE_PREFIX + roomCode);
-                if (!raw) return false;
-                const parsed = JSON.parse(raw);
-                if (parsed && typeof parsed === 'object') {
-                    applyRemoteState(parsed, { skipPush: true, silent: true });
-                    return true;
+                const slotKey = cloudSharedKey || await getRoomSharedKey(roomCode);
+                cloudSharedKey = slotKey;
+                const kvRes = await fetchWithTimeout(
+                    `${CLOUD_ENDPOINTS[1]}/update/${encodeURIComponent(slotKey)}/${encodeURIComponent(JSON.stringify(payload))}`,
+                    { method: 'POST' }
+                );
+                if (kvRes.ok) {
+                    if (!updatedAny) {
+                        return `kv:${slotKey}`;
+                    }
+                    updatedAny = true;
                 }
             } catch (_) {}
-            return false;
-        }
 
-        // Applica uno stato remoto normalizzato e aggiorna la UI
-        function applyRemoteState(remote, opts = {}) {
-            if (!remote || typeof remote !== 'object') return;
-            const nextInitial = Number(remote.initialBalance);
-            const nextCategories = Array.isArray(remote.categories) && remote.categories.length > 0
-                ? remote.categories.map((c, idx) => ({
-                    id: String(c.id || `cat-${idx}-${Date.now()}`),
-                    name: String(c.name || 'Categoria').trim() || 'Categoria',
-                    icon: String(c.icon || suggestIconForCategoryName(c.name)).trim() || '🏷️',
-                    type: c.type === 'income' ? 'income' : 'expense'
-                }))
-                : DEFAULT_CATEGORIES.map(c => ({ ...c }));
-
-            const nextTransactions = Array.isArray(remote.transactions)
-                ? remote.transactions.map((t, idx) => ({
-                    id: String(t.id || `tx-${idx}-${Date.now()}`),
-                    type: t.type === 'income' ? 'income' : 'expense',
-                    category: String(t.category || 'Spesa').trim() || 'Spesa',
-                    amount: Math.max(0, Number(t.amount) || 0),
-                    date: /^\d{4}-\d{2}-\d{2}$/.test(String(t.date || '')) ? String(t.date) : getTodayISO(),
-                    note: String(t.note || '').trim()
-                }))
-                : [];
-
-            state = {
-                initialBalance: Number.isFinite(nextInitial) ? nextInitial : 800,
-                categories: nextCategories,
-                transactions: nextTransactions,
-                updatedAt: Number(remote.updatedAt) || Date.now()
-            };
-
-            saveLocalState();
-            renderAll();
-            updateCloudStatusUI('live', `Live • ${getRoomCode()}`);
-            if (!opts.silent) {
-                showToast('Dati aggiornati in tempo reale');
+            if (updatedAny) {
+                return cloudJsonBinId || getStoredBinIdForRoom(roomCode) || 'cloud-ok';
             }
-        }
 
-        // Costruisce il payload da inviare al cloud
-        function buildCloudPayload() {
-            state.updatedAt = Date.now();
-            return {
-                initialBalance: Number(state.initialBalance) || 0,
-                categories: state.categories,
-                transactions: state.transactions,
-                updatedAt: state.updatedAt
-            };
+            return '';
         }
 
         // Invia lo stato corrente al cloud e salva in locale
@@ -804,143 +977,210 @@
             saveLocalState();
             const roomCode = getRoomCode();
             const payload = buildCloudPayload();
-            lastRemoteStamp = payload.updatedAt;
+            state.updatedAt = payload.updatedAt;
+            saveLocalState();
 
+            const fetchJsonWithTimeout = async (url, options = {}) => {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller
+                    ? setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS)
+                    : null;
+                try {
+                    return await fetch(url, {
+                        ...options,
+                        cache: 'no-store',
+                        signal: controller ? controller.signal : undefined
+                    });
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                }
+            };
+
+            updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
+
+            // 1. Se l'utente ha configurato un URL Realtime Database personalizzato, usa quello in priorità
             if (cloudRealtimeUrl) {
                 try {
-                    updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
-                    const res = await fetch(`${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload),
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    lastRemoteStamp = payload.updatedAt;
-                    updateCloudStatusUI('live', `Live • ${roomCode}`);
-                } catch (_) {
-                    updateCloudStatusUI('needs_setup', `Errore Cloud • ${roomCode}`);
-                }
-                return;
+                    const res = await fetchJsonWithTimeout(
+                        `${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json`,
+                        {
+                            method: 'PUT',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        }
+                    );
+                    if (res.ok) {
+                        activeRtdbBaseUrl = cloudRealtimeUrl;
+                        lastRemoteStamp = payload.updatedAt;
+                        updateCloudStatusUI('live', `Live • ${roomCode}`);
+                        return true;
+                    }
+                } catch (_) {}
+                updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
+                showToast('Errore salvataggio su Realtime DB');
+                return false;
             }
 
-            if (cloudDb && cloudUser) {
+            // 2. Canale cloud principale stabile: Firestore sul progetto bilancio-familiare-39bd4
+            let syncedOk = false;
+            if (cloudDb && window.__fsSetDoc && window.__fsDoc) {
                 try {
-                    updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
                     await window.__fsSetDoc(
                         window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
                         payload,
                         { merge: false }
                     );
                     lastRemoteStamp = payload.updatedAt;
-                    updateCloudStatusUI('live', `Live • ${roomCode}`);
+                    syncedOk = true;
                 } catch (_) {
-                    // Fallback sul canale cloud pubblico condiviso tra dispositivi
+                    syncedOk = false;
                 }
             }
 
-            if (cloudAutoPublicSync) {
-                const key = cloudSharedKey || await getRoomSharedKey(roomCode);
-                cloudSharedKey = key;
-                try {
-                    updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
-                    const res = await fetch(`https://keyvalue.immanuel.chat/api/KeyVal/${encodeURIComponent(key)}/${encodeURIComponent(JSON.stringify(payload))}`, {
-                        method: 'POST',
-                        cache: 'no-store'
-                    });
-                    if (res.ok) {
-                        lastRemoteStamp = payload.updatedAt;
-                        updateCloudStatusUI('live', `Live • ${roomCode}`);
-                        return;
-                    }
-                } catch (_) {}
-                updateCloudStatusUI('live', `Live • ${roomCode}`);
+            // 3. Fallback su endpoint pubblici solo se Firestore non ha risposto
+            if (!syncedOk && cloudAutoPublicSync) {
+                const restId = await ensureRestfulObjectForRoom(roomCode, payload);
+                if (restId) {
+                    cloudJsonBinId = restId;
+                    lastRemoteStamp = payload.updatedAt;
+                    syncedOk = true;
+                }
             }
+
+            if (syncedOk) {
+                updateCloudStatusUI('live', `Live • ${roomCode}`);
+                return true;
+            }
+
+            updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
+            return false;
         }
 
-        // Legge una volta lo stato remoto (usato per fallback o Realtime URL)
+        // Legge una volta lo stato remoto (Firestore in priorità, poi RTDB personalizzato o fallback)
         async function pullRealtimeRoomOnce() {
+            if (isRemotePullInFlight) return;
+            isRemotePullInFlight = true;
             const roomCode = getRoomCode();
-            if (cloudRealtimeUrl) {
-                try {
-                    const res = await fetch(`${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json?t=${Date.now()}`, {
-                        cache: 'no-store',
-                    });
-                    if (!res.ok) throw new Error('HTTP ' + res.status);
-                    const data = await res.json();
-                    if (!data || typeof data !== 'object') {
-                        await pushStateToCloud();
-                        return;
-                    }
-                    const stamp = Number(data.updatedAt) || 0;
-                    if (stamp > lastRemoteStamp) {
-                        lastRemoteStamp = stamp;
-                        applyRemoteState(data, { silent: true });
-                    } else {
-                        updateCloudStatusUI('live', `Live • ${roomCode}`);
-                    }
-                } catch (_) {
-                    updateCloudStatusUI('needs_setup', `Errore Cloud • ${roomCode}`);
-                }
-                return;
-            }
 
-            if (cloudAutoPublicSync) {
-                const key = cloudSharedKey || await getRoomSharedKey(roomCode);
-                cloudSharedKey = key;
+            const fetchRemoteWithTimeout = async (url) => {
+                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+                const timeoutId = controller
+                    ? setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS)
+                    : null;
                 try {
-                    const res = await fetch(`https://keyvalue.immanuel.chat/api/KeyVal/${encodeURIComponent(key)}?t=${Date.now()}`, {
-                        cache: 'no-store'
+                    return await fetch(url, {
+                        cache: 'no-store',
+                        signal: controller ? controller.signal : undefined
                     });
-                    if (res.ok) {
-                        const rawText = await res.text();
-                        let parsed = null;
-                        try {
-                            parsed = JSON.parse(rawText);
-                            if (typeof parsed === 'string') parsed = JSON.parse(parsed);
-                        } catch (_) {
-                            parsed = null;
+                } finally {
+                    if (timeoutId) clearTimeout(timeoutId);
+                }
+            };
+
+            try {
+                // 1. Se configurato un URL Realtime Database esplicito, usa quello
+                if (cloudRealtimeUrl) {
+                    try {
+                        const res = await fetchRemoteWithTimeout(
+                            `${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json?t=${Date.now()}`
+                        );
+                        if (res.ok) {
+                            activeRtdbBaseUrl = cloudRealtimeUrl;
+                            const data = await res.json();
+                            if (data && typeof data === 'object') {
+                                const stamp = Number(data.updatedAt) || 0;
+                                if (stamp > lastRemoteStamp) {
+                                    lastRemoteStamp = stamp;
+                                    applyRemoteState(data, { silent: true });
+                                }
+                            } else if (Array.isArray(state.transactions) && state.transactions.length > 0) {
+                                await pushStateToCloud();
+                            }
+                            updateCloudStatusUI('live', `Live • ${roomCode}`);
+                            return;
                         }
-                        if (parsed && typeof parsed === 'object' && Array.isArray(parsed.transactions)) {
-                            const stamp = Number(parsed.updatedAt) || 0;
+                    } catch (_) {}
+                    updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
+                    return;
+                }
+
+                // 2. Canale principale: Firestore del progetto bilancio-familiare-39bd4
+                if (cloudDb && window.__fsGetDoc && window.__fsDoc) {
+                    try {
+                        const snap = await window.__fsGetDoc(
+                            window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode)
+                        );
+                        if (snap.exists()) {
+                            const data = snap.data();
+                            const stamp = Number(data?.updatedAt) || 0;
                             if (stamp > lastRemoteStamp) {
                                 lastRemoteStamp = stamp;
-                                applyRemoteState(parsed, { silent: true });
-                                return;
+                                applyRemoteState(data, { silent: true });
                             }
-                        } else if (!rawText || rawText === 'null' || rawText === '') {
+                        } else if (Array.isArray(state.transactions) && state.transactions.length > 0) {
                             await pushStateToCloud();
                         }
                         updateCloudStatusUI('live', `Live • ${roomCode}`);
                         return;
+                    } catch (_) {
+                        // Se Firestore non è ancora attivo o ha restituito errore, passa al fallback
+                    }
+                }
+
+                let gotRemote = false;
+
+                // 3. Fallback su endpoint condivisi
+                const binId = cloudJsonBinId || getStoredBinIdForRoom(roomCode);
+                if (binId && !binId.startsWith('kv:')) {
+                    cloudJsonBinId = binId;
+                    try {
+                        const res = await fetchRemoteWithTimeout(`${CLOUD_ENDPOINTS[0]}/${encodeURIComponent(binId)}?t=${Date.now()}`);
+                        if (res.ok) {
+                            const obj = await res.json();
+                            const data = obj && obj.data && typeof obj.data === 'object' ? obj.data : null;
+                            if (data) {
+                                gotRemote = true;
+                                const stamp = Number(data.updatedAt) || 0;
+                                if (stamp > lastRemoteStamp) {
+                                    lastRemoteStamp = stamp;
+                                    applyRemoteState(data, { silent: true });
+                                }
+                            }
+                        } else if (res.status === 404) {
+                            setStoredBinIdForRoom(roomCode, '');
+                            cloudJsonBinId = '';
+                        }
+                    } catch (_) {}
+                }
+
+                try {
+                    const slotKey = cloudSharedKey || await getRoomSharedKey(roomCode);
+                    cloudSharedKey = slotKey;
+                    const kvRes = await fetchRemoteWithTimeout(`${CLOUD_ENDPOINTS[1]}/get/${encodeURIComponent(slotKey)}?t=${Date.now()}`);
+                    if (kvRes.ok) {
+                        const rawText = await kvRes.text();
+                        const parsedOuter = rawText ? JSON.parse(rawText) : null;
+                        const candidate = parsedOuter && typeof parsedOuter === 'object' && parsedOuter.data
+                            ? parsedOuter.data
+                            : (typeof parsedOuter === 'string' ? JSON.parse(parsedOuter) : parsedOuter);
+                        if (candidate && typeof candidate === 'object' && Array.isArray(candidate.transactions)) {
+                            gotRemote = true;
+                            const stamp = Number(candidate.updatedAt) || 0;
+                            if (stamp > lastRemoteStamp) {
+                                lastRemoteStamp = stamp;
+                                applyRemoteState(candidate, { silent: true });
+                            }
+                        }
                     }
                 } catch (_) {}
-            }
 
-            if (cloudDb && cloudUser) {
-                try {
-                    const snap = await window.__fsGetDoc(
-                        window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode)
-                    );
-                    if (snap.exists()) {
-                        const data = snap.data();
-                        const stamp = Number(data?.updatedAt) || 0;
-                        if (stamp > lastRemoteStamp) {
-                            lastRemoteStamp = stamp;
-                            applyRemoteState(data, { silent: true });
-                        } else {
-                            updateCloudStatusUI('live', `Live • ${roomCode}`);
-                        }
-                    } else {
-                        await pushStateToCloud();
-                    }
-                    return;
-                } catch (_) {
-                    // Ignora se Firestore ha regole chiuse e resta sul canale condiviso
+                if (gotRemote) {
+                    updateCloudStatusUI('live', `Live • ${roomCode}`);
+                } else {
+                    updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
                 }
-            }
-
-            if (cloudAutoPublicSync) {
-                updateCloudStatusUI('live', `Live • ${roomCode}`);
+            } finally {
+                isRemotePullInFlight = false;
             }
         }
 
@@ -954,26 +1194,22 @@
                 cloudUnsubscribe();
                 cloudUnsubscribe = null;
             }
+            closeRealtimeStream();
 
             const roomCode = getRoomCode();
             cloudSharedKey = await getRoomSharedKey(roomCode);
+            lastRemoteStamp = 0;
+
+            updateCloudStatusUI('syncing', `Sync Live • ${roomCode}`);
+            await pullRealtimeRoomOnce();
 
             if (cloudRealtimeUrl) {
-                lastRemoteStamp = 0;
-                updateCloudStatusUI('syncing', `Connessione • ${roomCode}`);
-                await pullRealtimeRoomOnce();
-                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2000);
-                return;
+                startRealtimeStream(cloudRealtimeUrl, roomCode);
             }
 
-            if (cloudAutoPublicSync) {
-                lastRemoteStamp = 0;
-                updateCloudStatusUI('syncing', `Sync Live • ${roomCode}`);
-                await pullRealtimeRoomOnce();
-                cloudPollTimer = setInterval(pullRealtimeRoomOnce, 2000);
-            }
+            cloudPollTimer = setInterval(pullRealtimeRoomOnce, 3000);
 
-            if (cloudDb && cloudUser && window.__fsOnSnapshot && window.__fsDoc) {
+            if (cloudDb && window.__fsOnSnapshot && window.__fsDoc) {
                 try {
                     cloudUnsubscribe = window.__fsOnSnapshot(
                         window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
@@ -985,6 +1221,7 @@
                                 lastRemoteStamp = stamp;
                                 applyRemoteState(data, { silent: true });
                             }
+                            updateCloudStatusUI('live', `Live • ${roomCode}`);
                         },
                         () => {}
                     );
@@ -1014,22 +1251,24 @@
 
             if (/^https?:\/\//i.test(customRaw)) {
                 cloudRealtimeUrl = customRaw.replace(/\/+$/, '');
+                activeRtdbBaseUrl = cloudRealtimeUrl;
                 cloudAutoPublicSync = false;
                 await subscribeCloudRoom();
                 return;
             }
 
             cloudRealtimeUrl = '';
+            activeRtdbBaseUrl = '';
             cloudJsonBinId = getStoredBinIdForRoom(roomCode);
             cloudAutoPublicSync = true;
 
             if (window.__firebaseReadyPromise) {
                 try {
                     const fb = await window.__firebaseReadyPromise;
-                    if (fb && fb.db && fb.user) {
+                    if (fb && fb.db) {
                         cloudDb = fb.db;
-                        cloudAuth = fb.auth;
-                        cloudUser = fb.user;
+                        cloudAuth = fb.auth || null;
+                        cloudUser = fb.user || null;
                     }
                 } catch (_) {}
             }
@@ -2177,10 +2416,11 @@
 
             document.getElementById('cloud-copy-link-btn').addEventListener('click', () => {
                 const roomCode = getRoomCode();
+                const activeBin = cloudJsonBinId || getStoredBinIdForRoom(roomCode);
                 const url = new URL(window.location.href);
                 url.searchParams.set('room', roomCode);
-                if (cloudJsonBinId) {
-                    url.searchParams.set('bin', cloudJsonBinId);
+                if (activeBin) {
+                    url.searchParams.set('bin', activeBin);
                 }
                 const linkStr = url.toString();
 
@@ -2265,8 +2505,14 @@
                 const app = initializeApp(firebaseConfig);
                 const auth = getAuth(app);
                 const db = getFirestore(app);
-                const cred = await signInAnonymously(auth);
-                return { app, auth, db, user: cred.user };
+                let user = null;
+                try {
+                    const cred = await signInAnonymously(auth);
+                    user = cred.user;
+                } catch (_) {
+                    // Se l'accesso anonimo non è abilitato, Firestore può comunque funzionare con regole aperte
+                }
+                return { app, auth, db, user };
             } catch (_) {
                 return null;
             }
