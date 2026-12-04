@@ -17,8 +17,8 @@
         }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: #f6f4f0;
-            color: #18181b;
+            background: radial-gradient(circle at 15% 10%, #172554 0%, #090d16 48%, #030712 100%);
+            color: #f8fafc;
             margin: 0;
             padding: 0;
             -webkit-tap-highlight-color: transparent;
@@ -26,45 +26,76 @@
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
-        /* Card dorata in stile Gold Card 3D con riflessi metallici e bordo scolpito */
+        /* Card dorata futuristica 3D con riflessi olografici e bordo luminoso */
         .gold-card {
-            background: linear-gradient(135deg, #3b2b05 0%, #7d6116 34%, #b5912a 58%, #6d520d 84%, #443106 100%);
-            border-top: 1px solid rgba(255, 243, 196, 0.45);
-            border-left: 1px solid rgba(255, 243, 196, 0.25);
-            border-right: 1px solid rgba(40, 28, 3, 0.5);
-            border-bottom: 5px solid #2e2003;
+            background: linear-gradient(135deg, #1e1b0a 0%, #5c4308 32%, #d4af37 56%, #4a3506 82%, #131108 100%);
+            border-top: 1px solid rgba(253, 224, 71, 0.65);
+            border-left: 1px solid rgba(253, 224, 71, 0.35);
+            border-right: 1px solid rgba(253, 224, 71, 0.2);
+            border-bottom: 4px solid #78350f;
             box-shadow:
-                0 20px 35px -12px rgba(48, 34, 4, 0.55),
-                inset 0 1px 1px rgba(255, 250, 220, 0.45),
-                inset 0 -2px 6px rgba(25, 17, 2, 0.45);
+                0 18px 36px -10px rgba(234, 179, 8, 0.32),
+                0 0 24px -4px rgba(250, 204, 21, 0.22),
+                inset 0 1px 1px rgba(254, 249, 195, 0.55),
+                inset 0 -2px 8px rgba(10, 8, 2, 0.65);
             transform: perspective(900px) rotateX(1.5deg);
             transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .gold-card:hover {
             transform: perspective(900px) rotateX(0deg) translateY(-1px);
         }
-        /* Effetto pannello 3D rialzato */
+        /* Effetto pannello futuristico cyber-glass 3D */
         .panel-3d {
-            border-top: 1px solid rgba(255, 255, 255, 0.9);
-            border-bottom: 4px solid #d6d3d1;
+            background: rgba(15, 23, 42, 0.78);
+            backdrop-filter: blur(14px);
+            border-color: rgba(56, 189, 248, 0.24);
+            border-top: 1px solid rgba(125, 211, 252, 0.42);
+            border-bottom: 3px solid rgba(2, 132, 199, 0.45);
             box-shadow:
-                0 10px 22px -8px rgba(24, 24, 27, 0.12),
-                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+                0 14px 28px -10px rgba(0, 0, 0, 0.65),
+                0 0 20px -6px rgba(56, 189, 248, 0.18),
+                inset 0 1px 0 rgba(255, 255, 255, 0.12);
         }
-        /* Effetto tasto 3D tattile con affondo al clic */
+        /* Effetto tasto 3D tattile con bagliore neon al clic */
         .btn-3d {
             transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
             box-shadow:
-                0 4px 0 var(--btn-depth, #d6d3d1),
-                0 7px 14px -4px rgba(24, 24, 27, 0.16),
-                inset 0 1px 0 rgba(255, 255, 255, 0.85);
+                0 3px 0 var(--btn-depth, #0284c7),
+                0 6px 14px -4px rgba(0, 0, 0, 0.55),
+                inset 0 1px 0 rgba(255, 255, 255, 0.35);
         }
         .btn-3d:active {
+            transform: translateY(2px);
+            box-shadow:
+                0 1px 0 var(--btn-depth, #0284c7),
+                0 2px 5px -2px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+        }
+        /* Tasto fisico 3D futuristico ultra-compatto per i Comandi Rapidi */
+        .keycap-3d {
+            position: relative;
+            border-radius: 13px;
+            border-top: 1.5px solid rgba(255, 255, 255, 0.45);
+            border-left: 1px solid rgba(255, 255, 255, 0.25);
+            border-right: 1px solid rgba(0, 0, 0, 0.45);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+            box-shadow:
+                0 4px 0 var(--btn-depth, #0284c7),
+                0 8px 14px -4px rgba(0, 0, 0, 0.65),
+                0 0 14px -3px var(--btn-glow, rgba(56, 189, 248, 0.35)),
+                inset 0 1px 2px rgba(255, 255, 255, 0.35),
+                inset 0 -3px 6px rgba(0, 0, 0, 0.38);
+            transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.12s ease;
+        }
+        .keycap-3d:hover {
+            filter: brightness(1.08);
+        }
+        .keycap-3d:active {
             transform: translateY(3px);
             box-shadow:
-                0 1px 0 var(--btn-depth, #d6d3d1),
-                0 2px 5px -2px rgba(24, 24, 27, 0.18),
-                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+                0 1px 0 var(--btn-depth, #0284c7),
+                0 2px 5px -2px rgba(0, 0, 0, 0.7),
+                inset 0 2px 4px rgba(0, 0, 0, 0.45);
         }
         /* Animazione leggera per le modali */
         @keyframes fadeIn {
@@ -82,34 +113,34 @@
     <div class="max-w-3xl mx-auto px-2.5 sm:px-6 pt-2 sm:pt-6 space-y-2.5 sm:space-y-4">
 
         <!-- Barra superiore compatta per Stanza Cloud e sincronizzazione dispositivi -->
-        <header class="bg-white/95 backdrop-blur border border-stone-200/90 panel-3d rounded-xl sm:rounded-2xl p-2 sm:p-3 flex items-center justify-between gap-1.5 sm:gap-2.5">
+        <header class="panel-3d border rounded-xl sm:rounded-2xl p-2 sm:p-3 flex items-center justify-between gap-1.5 sm:gap-2.5">
             <div class="flex items-center gap-1.5 min-w-0 shrink">
-                <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0"></span>
-                <span id="cloud-status-text" class="text-[11px] sm:text-xs font-semibold text-stone-700 truncate">Cloud • Sync...</span>
+                <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
+                <span id="cloud-status-text" class="text-[11px] sm:text-xs font-semibold text-sky-100 truncate">Cloud • Sync...</span>
             </div>
 
             <div class="flex items-center gap-1 sm:gap-2 shrink-0">
-                <label for="cloud-room-input" class="hidden sm:inline text-[11px] font-medium text-stone-500">Stanza:</label>
+                <label for="cloud-room-input" class="hidden sm:inline text-[11px] font-medium text-sky-300/80">Stanza:</label>
                 <input
                     id="cloud-room-input"
                     type="text"
                     value="andrea-mariella"
-                    class="w-24 sm:w-40 text-[11px] sm:text-xs font-semibold bg-stone-100 border border-stone-200 rounded-lg sm:rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 text-stone-800 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                    class="w-24 sm:w-40 text-[11px] sm:text-xs font-semibold bg-slate-900/90 border border-sky-500/35 rounded-lg sm:rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 text-sky-100 focus:outline-none focus:ring-2 focus:ring-cyan-400"
                     placeholder="stanza"
                 >
                 <button
                     type="button"
                     id="cloud-apply-room-btn"
-                    style="--btn-depth: #09090b;"
-                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-stone-800 text-white px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl hover:bg-stone-700"
+                    style="--btn-depth: #0369a1;"
+                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-gradient-to-b from-cyan-500 to-sky-600 text-slate-950 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl"
                 >
                     Collega
                 </button>
                 <button
                     type="button"
                     id="cloud-copy-link-btn"
-                    style="--btn-depth: #d97706;"
-                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-gradient-to-b from-amber-100 to-amber-200 text-amber-950 border border-amber-300 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl"
+                    style="--btn-depth: #b45309;"
+                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 border border-amber-200/60 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl"
                 >
                     Link
                 </button>
@@ -117,8 +148,8 @@
                     type="button"
                     id="cloud-open-cfg-btn"
                     title="Impostazioni Cloud"
-                    style="--btn-depth: #d6d3d1;"
-                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-gradient-to-b from-white to-stone-100 text-stone-700 border border-stone-200 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl"
+                    style="--btn-depth: #1e293b;"
+                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-slate-800 text-sky-200 border border-sky-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl"
                 >
                     ⚙️
                 </button>
@@ -126,7 +157,7 @@
         </header>
 
         <!-- ==================== PAGINA 1: CARD & +/− ==================== -->
-        <main id="page-card" class="space-y-2.5 sm:space-y-4">
+        <main id="page-card" class="space-y-2 sm:space-y-4">
 
             <!-- Gold Card Disponibilità & Saldo Iniziale -->
             <section class="gold-card rounded-2xl sm:rounded-3xl p-3 sm:p-7 text-white relative overflow-hidden">
@@ -171,13 +202,13 @@
             <!-- Riquadri Entrate (+) e Uscite (−) -->
             <section class="grid grid-cols-2 gap-2 sm:gap-3.5">
                 <!-- Entrate -->
-                <div style="border-bottom: 3px solid #6ee7b7; box-shadow: 0 8px 16px -8px rgba(5, 150, 105, 0.22), inset 0 1px 0 rgba(255,255,255,0.9);" class="bg-gradient-to-b from-emerald-50 to-emerald-100/75 border border-emerald-200 rounded-xl sm:rounded-3xl p-2.5 sm:p-5 flex items-center justify-between gap-1.5">
+                <div style="border-bottom: 3px solid #10b981; box-shadow: 0 10px 20px -8px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(110, 231, 183, 0.35);" class="bg-gradient-to-b from-emerald-950/90 to-slate-900/95 border border-emerald-500/40 rounded-xl sm:rounded-3xl p-2 sm:p-5 flex items-center justify-between gap-1.5">
                     <div class="min-w-0">
-                        <p class="text-[10px] sm:text-xs font-bold tracking-wider text-emerald-800 uppercase">Entrate</p>
-                        <p id="month-income-display" class="text-base sm:text-3xl font-extrabold text-emerald-700 tabular-nums mt-0.5 truncate">
+                        <p class="text-[10px] sm:text-xs font-bold tracking-wider text-emerald-300 uppercase">Entrate</p>
+                        <p id="month-income-display" class="text-base sm:text-3xl font-extrabold text-emerald-400 tabular-nums mt-0.5 truncate drop-shadow-[0_0_8px_rgba(52,211,153,0.35)]">
                             0,00 €
                         </p>
-                        <p id="month-income-count" class="text-[10px] sm:text-xs text-emerald-700/80 truncate">
+                        <p id="month-income-count" class="text-[10px] sm:text-xs text-emerald-200/75 truncate">
                             0 entrate nel mese
                         </p>
                     </div>
@@ -186,20 +217,20 @@
                         id="quick-add-income-btn"
                         aria-label="Nuova entrata"
                         style="--btn-depth: #065f46;"
-                        class="btn-3d w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-emerald-500 to-emerald-600 text-white text-base sm:text-xl font-bold flex items-center justify-center shrink-0"
+                        class="btn-3d w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 text-base sm:text-xl font-black flex items-center justify-center shrink-0"
                     >
                         +
                     </button>
                 </div>
 
                 <!-- Uscite -->
-                <div style="border-bottom: 3px solid #fda4af; box-shadow: 0 8px 16px -8px rgba(225, 29, 72, 0.22), inset 0 1px 0 rgba(255,255,255,0.9);" class="bg-gradient-to-b from-rose-50 to-rose-100/75 border border-rose-200 rounded-xl sm:rounded-3xl p-2.5 sm:p-5 flex items-center justify-between gap-1.5">
+                <div style="border-bottom: 3px solid #f43f5e; box-shadow: 0 10px 20px -8px rgba(244, 63, 94, 0.3), inset 0 1px 0 rgba(253, 164, 175, 0.35);" class="bg-gradient-to-b from-rose-950/90 to-slate-900/95 border border-rose-500/40 rounded-xl sm:rounded-3xl p-2 sm:p-5 flex items-center justify-between gap-1.5">
                     <div class="min-w-0">
-                        <p class="text-[10px] sm:text-xs font-bold tracking-wider text-rose-800 uppercase">Uscite</p>
-                        <p id="month-expense-display" class="text-base sm:text-3xl font-extrabold text-rose-600 tabular-nums mt-0.5 truncate">
+                        <p class="text-[10px] sm:text-xs font-bold tracking-wider text-rose-300 uppercase">Uscite</p>
+                        <p id="month-expense-display" class="text-base sm:text-3xl font-extrabold text-rose-400 tabular-nums mt-0.5 truncate drop-shadow-[0_0_8px_rgba(251,113,133,0.35)]">
                             0,00 €
                         </p>
-                        <p id="month-expense-count" class="text-[10px] sm:text-xs text-rose-700/80 truncate">
+                        <p id="month-expense-count" class="text-[10px] sm:text-xs text-rose-200/75 truncate">
                             0 uscite nel mese
                         </p>
                     </div>
@@ -208,7 +239,7 @@
                         id="quick-add-expense-btn"
                         aria-label="Nuova uscita"
                         style="--btn-depth: #9f1239;"
-                        class="btn-3d w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-rose-500 to-rose-600 text-white text-base sm:text-xl font-bold flex items-center justify-center shrink-0"
+                        class="btn-3d w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-rose-400 to-rose-600 text-white text-base sm:text-xl font-black flex items-center justify-center shrink-0"
                     >
                         −
                     </button>
@@ -216,28 +247,28 @@
             </section>
 
             <!-- Sezione Comandi Rapidi: riordinabili, aggiungibili, eliminabili, senza cifra sotto il nome -->
-            <section class="bg-white border border-stone-200/90 panel-3d rounded-2xl sm:rounded-3xl p-2.5 sm:p-6 space-y-2 sm:space-y-3">
+            <section class="panel-3d border rounded-2xl sm:rounded-3xl p-2 sm:p-5 space-y-2 sm:space-y-3">
                 <div class="flex items-center justify-between gap-2">
                     <div class="flex items-center gap-1.5">
-                        <h2 class="text-xs sm:text-lg font-extrabold tracking-tight text-stone-900 uppercase">
+                        <h2 class="text-xs sm:text-lg font-extrabold tracking-wider text-cyan-200 uppercase">
                             Comandi Rapidi
                         </h2>
-                        <span id="quick-cat-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 tabular-nums">
+                        <span id="quick-cat-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 tabular-nums">
                             0
                         </span>
                     </div>
                     <button
                         type="button"
                         id="open-new-category-btn"
-                        style="--btn-depth: #d97706;"
-                        class="btn-3d px-2.5 py-1 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-bold bg-gradient-to-b from-amber-100 to-amber-200 text-amber-950 border border-amber-300"
+                        style="--btn-depth: #0284c7;"
+                        class="btn-3d px-2.5 py-1 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-500 text-slate-950 border border-cyan-200/60"
                     >
                         + Categoria
                     </button>
                 </div>
 
-                <!-- Griglia Comandi Rapidi: tasti piccoli, quadrati e colorati su cellulare -->
-                <div id="quick-commands-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5 sm:gap-2.5">
+                <!-- Griglia Comandi Rapidi: quadrati ancora più piccoli (4 colonne su mobile) e futuristici -->
+                <div id="quick-commands-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5 sm:gap-2.5 pb-1">
                     <!-- Popolato dinamicamente via JS -->
                 </div>
             </section>
@@ -245,7 +276,7 @@
 
         <!-- ==================== PAGINA 2: CATEGORIE & CONFRONTO ==================== -->
         <section id="page-categories" class="hidden space-y-4">
-            <div class="bg-white border border-stone-200/90 panel-3d rounded-3xl p-4 sm:p-6 space-y-5">
+            <div class="bg-white text-stone-900 border border-stone-200/90 rounded-3xl p-4 sm:p-6 space-y-5 shadow-2xl">
                 <div>
                     <h2 class="text-lg sm:text-xl font-extrabold tracking-tight text-stone-900 uppercase">
                         Categorie &amp; Voci Registrate
@@ -295,7 +326,7 @@
             </div>
 
             <!-- Pannello Confronto Periodi a scomparsa posizionato sotto -->
-            <div class="bg-white border border-stone-200/90 panel-3d rounded-3xl p-4 sm:p-6 space-y-4">
+            <div class="bg-white text-stone-900 border border-stone-200/90 rounded-3xl p-4 sm:p-6 space-y-4 shadow-2xl">
                 <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h3 class="text-base sm:text-lg font-extrabold text-stone-900 uppercase">
@@ -339,19 +370,19 @@
     </div>
 
     <!-- Barra di navigazione inferiore fissa (Card & +/− | Categorie & Confronto) -->
-    <nav class="fixed bottom-0 inset-x-0 bg-white/95 backdrop-blur border-t border-stone-200 px-2.5 py-1.5 sm:py-2.5 z-30">
+    <nav class="fixed bottom-0 inset-x-0 bg-slate-950/90 backdrop-blur-md border-t border-cyan-500/25 px-2.5 py-1.5 sm:py-2.5 z-30">
         <div class="max-w-3xl mx-auto grid grid-cols-2 gap-1.5 sm:gap-2">
             <button
                 type="button"
                 id="nav-tab-card"
-                class="py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white shadow-sm transition"
+                class="py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.4)] transition"
             >
                 Card &amp; +/−
             </button>
             <button
                 type="button"
                 id="nav-tab-categories"
-                class="py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-stone-600 hover:bg-stone-100 transition"
+                class="py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 transition"
             >
                 Categorie &amp; Confronto
             </button>
@@ -359,8 +390,8 @@
     </nav>
 
     <!-- ==================== MODALE REGISTRA / MODIFICA MOVIMENTO ==================== -->
-    <div id="movement-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
-        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-stone-100 space-y-4">
+    <div id="movement-modal" class="fixed inset-0 bg-black/70 backdrop-blur-[3px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white text-stone-900 w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-stone-100 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 id="movement-modal-title" class="text-lg font-extrabold text-stone-900">
                     Nuova Operazione
@@ -437,8 +468,8 @@
     </div>
 
     <!-- ==================== MODALE NUOVA CATEGORIA RAPIDA ==================== -->
-    <div id="new-category-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
-        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-stone-100 space-y-4">
+    <div id="new-category-modal" class="fixed inset-0 bg-black/70 backdrop-blur-[3px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white text-stone-900 w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl border border-stone-100 space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-stone-900">Nuova Categoria Rapida</h3>
                 <button type="button" id="close-new-category-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold hover:bg-stone-200">
@@ -496,8 +527,8 @@
     </div>
 
     <!-- ==================== MODALE SALDO INIZIALE ==================== -->
-    <div id="initial-balance-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
-        <div class="modal-animate bg-white w-full max-w-sm rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+    <div id="initial-balance-modal" class="fixed inset-0 bg-black/70 backdrop-blur-[3px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white text-stone-900 w-full max-w-sm rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
             <h3 class="text-lg font-extrabold text-stone-900">Modifica Saldo Iniziale</h3>
             <form id="initial-balance-form" class="space-y-3.5">
                 <div>
@@ -523,8 +554,8 @@
     </div>
 
     <!-- ==================== MODALE IMPOSTAZIONI CLOUD ==================== -->
-    <div id="cloud-config-modal" class="fixed inset-0 bg-black/50 backdrop-blur-[2px] hidden items-center justify-center p-4 z-50">
-        <div class="modal-animate bg-white w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
+    <div id="cloud-config-modal" class="fixed inset-0 bg-black/70 backdrop-blur-[3px] hidden items-center justify-center p-4 z-50">
+        <div class="modal-animate bg-white text-stone-900 w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-stone-900">Sincronizzazione Cloud</h3>
                 <button type="button" id="close-cloud-cfg-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold">
@@ -584,6 +615,7 @@
         const DEFAULT_CATEGORIES = [
             { id: 'cat-spesa', name: 'Spesa', icon: '🛒', type: 'expense' },
             { id: 'cat-bolletta', name: 'Bolletta', icon: '💡', type: 'expense' },
+            { id: 'cat-bombole', name: 'Bombole', icon: '🔥', type: 'expense' },
             { id: 'cat-casa', name: 'Casa', icon: '🏠', type: 'expense' },
             { id: 'cat-ristorante', name: 'Ristorante', icon: '🍕', type: 'expense' },
             { id: 'cat-aperitivo', name: 'Aperitivo', icon: '🥂', type: 'expense' },
@@ -593,15 +625,14 @@
             { id: 'cat-entrata', name: 'Entrata Mensile', icon: '💰', type: 'income' }
         ];
 
-        // Stato applicativo in memoria
+        // Stato globale dell'applicazione
         let state = {
             initialBalance: 800,
             categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
             transactions: [],
-            updatedAt: Date.now()
+            updatedAt: 0
         };
 
-        // Stato UI e Cloud
         let activeTab = 'card';
         let activeCategoryFilterType = 'expense';
         let expandedCategoryNames = new Set();
@@ -610,219 +641,21 @@
         let modalMovementType = 'expense';
         let newCatModalType = 'expense';
 
-        let cloudDb = null;
-        let cloudAuth = null;
-        let cloudUser = null;
-        let cloudUnsubscribe = null;
-        let cloudPollTimer = null;
-        let cloudEventSource = null;
-        let cloudRealtimeUrl = '';
-        let activeRtdbBaseUrl = '';
+        let firestoreUnsubscribe = null;
+        let cloudPollIntervalId = null;
         let cloudJsonBinId = '';
-        let cloudAutoPublicSync = true;
-        let cloudSharedKey = '';
         let lastRemoteStamp = 0;
-        let isRemotePullInFlight = false;
-        let toastTimer = null;
 
-        // Normalizza e valida lo stato applicativo
-        function normalizeState(raw) {
-            if (!raw || typeof raw !== 'object') {
-                return {
-                    initialBalance: 800,
-                    categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
-                    transactions: [],
-                    updatedAt: Date.now()
-                };
-            }
-            const parsedBal = Number(raw.initialBalance);
-            const cats = Array.isArray(raw.categories) && raw.categories.length > 0
-                ? raw.categories.map((c, i) => ({
-                    id: String(c.id || ('cat-' + i + '-' + Math.random().toString(36).slice(2, 6))),
-                    name: String(c.name || 'Categoria').trim() || 'Categoria',
-                    icon: String(c.icon || suggestIconForCategoryName(c.name || '')).trim() || '🏷️',
-                    type: c.type === 'income' ? 'income' : 'expense'
-                }))
-                : DEFAULT_CATEGORIES.map(c => ({ ...c }));
-
-            const txs = Array.isArray(raw.transactions)
-                ? raw.transactions
-                    .map((t, i) => ({
-                        id: String(t.id || ('tx-' + i + '-' + Math.random().toString(36).slice(2, 6))),
-                        type: t.type === 'income' ? 'income' : 'expense',
-                        category: String(t.category || 'Altro').trim() || 'Altro',
-                        amount: Math.abs(Number(t.amount) || 0),
-                        date: String(t.date || getTodayISO()).slice(0, 10),
-                        note: String(t.note || '').trim()
-                    }))
-                    .filter(t => t.amount > 0)
-                : [];
-
-            return {
-                initialBalance: Number.isFinite(parsedBal) ? parsedBal : 800,
-                categories: cats,
-                transactions: txs,
-                updatedAt: Number(raw.updatedAt) || Date.now()
-            };
-        }
-
-        // Salva lo stato della stanza corrente in localStorage
-        function saveLocalState() {
-            const roomCode = getRoomCode();
-            try {
-                localStorage.setItem(LOCAL_STATE_PREFIX + roomCode, JSON.stringify(state));
-            } catch (_) {}
-        }
-
-        // Carica lo stato della stanza corrente da localStorage se presente
-        function loadLocalState() {
-            const roomCode = getRoomCode();
-            try {
-                const raw = localStorage.getItem(LOCAL_STATE_PREFIX + roomCode);
-                if (!raw) return false;
-                const parsed = JSON.parse(raw);
-                state = normalizeState(parsed);
-                if (!lastRemoteStamp) {
-                    lastRemoteStamp = Number(state.updatedAt) || 0;
-                }
-                return true;
-            } catch (_) {
-                return false;
-            }
-        }
-
-        // Costruisce il payload da inviare al cloud
-        function buildCloudPayload() {
-            const stamp = Math.max(Date.now(), (Number(state.updatedAt) || 0) + 1);
-            return {
-                initialBalance: Number(state.initialBalance) || 0,
-                categories: state.categories.map(c => ({ ...c })),
-                transactions: state.transactions.map(t => ({ ...t })),
-                updatedAt: stamp
-            };
-        }
-
-        // Applica uno stato ricevuto dal cloud se più recente di quello corrente
-        function applyRemoteState(remoteData, opts = {}) {
-            if (!remoteData || typeof remoteData !== 'object') return false;
-            const incomingStamp = Number(remoteData.updatedAt) || 0;
-            const currentStamp = Number(state.updatedAt) || 0;
-            if (incomingStamp > 0 && incomingStamp <= currentStamp) {
-                return false;
-            }
-            state = normalizeState({
-                ...remoteData,
-                updatedAt: incomingStamp || Date.now()
-            });
-            lastRemoteStamp = Math.max(lastRemoteStamp, state.updatedAt);
-            saveLocalState();
-            renderAll();
-            if (!opts.silent) {
-                showToast('Dati aggiornati dal cloud');
-            }
-            return true;
-        }
-
-        // Restituisce l'elenco ordinato degli URL Firebase Realtime Database da provare
-        function getCandidateRtdbUrls() {
-            if (cloudRealtimeUrl) {
-                return [cloudRealtimeUrl.replace(/\/+$/, '')];
-            }
-            const urls = [];
-            if (activeRtdbBaseUrl) urls.push(activeRtdbBaseUrl);
-            for (const u of DEFAULT_FIREBASE_RTDB_URLS) {
-                if (!urls.includes(u)) urls.push(u);
-            }
-            return urls;
-        }
-
-        // Chiude eventuale stream EventSource attivo
-        function closeRealtimeStream() {
-            if (cloudEventSource) {
-                try {
-                    cloudEventSource.close();
-                } catch (_) {}
-                cloudEventSource = null;
-            }
-        }
-
-        // Avvia l'ascolto in tempo reale via Server-Sent Events (SSE) su Firebase Realtime Database
-        function startRealtimeStream(baseUrl, roomCode) {
-            closeRealtimeStream();
-            if (!baseUrl || typeof EventSource === 'undefined') return;
-            try {
-                const streamUrl = `${baseUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json`;
-                const es = new EventSource(streamUrl);
-                es.addEventListener('put', (event) => {
-                    try {
-                        const parsed = JSON.parse(event.data || '{}');
-                        const payload = parsed && parsed.data && typeof parsed.data === 'object' ? parsed.data : null;
-                        if (payload && typeof payload === 'object') {
-                            const stamp = Number(payload.updatedAt) || 0;
-                            if (stamp > lastRemoteStamp) {
-                                lastRemoteStamp = stamp;
-                                applyRemoteState(payload, { silent: true });
-                            }
-                            updateCloudStatusUI('live', `Live • ${roomCode}`);
-                        }
-                    } catch (_) {}
-                });
-                es.addEventListener('patch', () => {
-                    pullRealtimeRoomOnce();
-                });
-                es.onerror = () => {
-                    // Il polling periodico resta attivo come paracadute automatico
-                };
-                cloudEventSource = es;
-            } catch (_) {}
-        }
-
-        // Genera una chiave pubblica deterministica per stanza così tutti i dispositivi leggono/scrivono lo stesso slot
-        async function getRoomSharedKey(roomCode) {
-            const cleanRoom = String(roomCode || 'andrea-mariella').trim().toLowerCase() || 'andrea-mariella';
-            const raw = `casasmart_live_v2_${cleanRoom}`;
-            try {
-                if (window.crypto && window.crypto.subtle) {
-                    const data = new TextEncoder().encode(raw);
-                    const digest = await window.crypto.subtle.digest('SHA-256', data);
-                    const hex = Array.from(new Uint8Array(digest))
-                        .map(b => b.toString(16).padStart(2, '0'))
-                        .join('');
-                    return `csf_${hex.slice(0, 28)}`;
-                }
-            } catch (_) {}
-            let hash = 2166136261;
-            for (let i = 0; i < raw.length; i++) {
-                hash ^= raw.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-            return `csf_${(hash >>> 0).toString(16).padStart(8, '0')}_${cleanRoom.replace(/[^a-z0-9]/g, '')}`;
-        }
-
-        // Mostra una notifica elegante senza usare alert()
-        function showToast(message) {
-            const el = document.getElementById('toast-banner');
-            if (!el) return;
-            el.textContent = message;
-            el.classList.remove('opacity-0', 'pointer-events-none');
-            el.classList.add('opacity-100');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.remove('opacity-100');
-                el.classList.add('opacity-0', 'pointer-events-none');
-            }, 2400);
-        }
-
-        // Formatta numeri in Euro stile italiano
-        function formatEuro(value) {
-            const num = Number(value) || 0;
+        // Formattazione valuta italiana
+        function formatEuro(amount) {
+            const num = Number(amount) || 0;
             return num.toLocaleString('it-IT', {
                 minimumFractionDigits: 2,
                 maximumFractionDigits: 2
             }) + ' €';
         }
 
-        // Restituisce la data odierna in formato YYYY-MM-DD
+        // Data odierna YYYY-MM-DD
         function getTodayISO() {
             const now = new Date();
             const y = now.getFullYear();
@@ -831,489 +664,359 @@
             return `${y}-${m}-${d}`;
         }
 
-        // Restituisce il mese corrente in formato YYYY-MM
+        // Mese corrente YYYY-MM
         function getCurrentMonthKey() {
             return getTodayISO().slice(0, 7);
         }
 
-        // Suggerisce automaticamente un'icona pertinente in base al nome della categoria
-        function suggestIconForCategoryName(name) {
-            const text = String(name || '').toLowerCase().trim();
-            if (!text) return '✨';
-
-            const rules = [
-                { keys: ['spesa', 'supermercato', 'carrello', 'alimentari', 'market', 'conad', 'esselunga', 'lidl'], icon: '🛒' },
-                { keys: ['palestra', 'fitness', 'allenamento', 'sport', 'piscina', 'calcio', 'tennis', 'corsa'], icon: '🏋️' },
-                { keys: ['bolletta', 'luce', 'gas', 'acqua', 'corrente', 'enel', 'energia', 'telefono', 'fibra', 'internet'], icon: '💡' },
-                { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'arredo', 'mobili', 'riparazioni'], icon: '🏠' },
-                { keys: ['ristorante', 'pizza', 'pizzeria', 'cena', 'pranzo', 'sushi', 'trattoria'], icon: '🍕' },
-                { keys: ['aperitivo', 'bar', 'caffe', 'caffè', 'drink', 'birra', 'vino', 'pub'], icon: '🥂' },
-                { keys: ['auto', 'macchina', 'benzina', 'carburante', 'rifornimento', 'treno', 'bus', 'metro', 'viaggio', 'volo', 'hotel'], icon: '🚗' },
-                { keys: ['farmacia', 'medico', 'dottore', 'visita', 'salute', 'dentista', 'clinica', 'terapia', 'logopedista'], icon: '🩺' },
-                { keys: ['sale', 'haloterapia'], icon: '🧂' },
-                { keys: ['stipendio', 'paga', 'entrata', 'bonus', 'rimborso', 'guadagno', 'fattura', 'reddito'], icon: '💰' },
-                { keys: ['bimbo', 'bambino', 'figlio', 'scuola', 'asilo', 'giochi', 'pannolini'], icon: '🧸' },
-                { keys: ['svago', 'cinema', 'concerto', 'regalo', 'hobby', 'libri', 'abbigliamento', 'vestiti', 'scarpe'], icon: '🛍️' }
-            ];
-
-            for (const rule of rules) {
-                if (rule.keys.some(k => text.includes(k))) {
-                    return rule.icon;
-                }
-            }
-            return '🏷️';
+        // Mostra toast non bloccante
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast-banner');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            el.classList.add('opacity-100');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove('opacity-100');
+                el.classList.add('opacity-0');
+            }, 2400);
         }
 
-        // Gestione codice stanza cloud
+        // Gestione codice stanza attivo (da URL o localStorage)
+        function sanitizeRoomCode(raw) {
+            const clean = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
+            return clean || 'andrea-mariella';
+        }
+
         function getRoomCode() {
             try {
-                const params = new URLSearchParams(window.location.search);
-                const fromUrl = (params.get('room') || '').trim();
-                if (fromUrl) {
-                    const clean = fromUrl.toLowerCase().replace(/[^a-z0-9_-]/g, '-') || 'andrea-mariella';
+                const urlParams = new URLSearchParams(window.location.search);
+                const urlRoom = urlParams.get('room');
+                const urlBin = urlParams.get('bin');
+                if (urlRoom) {
+                    const clean = sanitizeRoomCode(urlRoom);
                     localStorage.setItem(ROOM_STORAGE_KEY, clean);
+                    if (urlBin) setStoredBinIdForRoom(clean, urlBin);
+                    const inp = document.getElementById('cloud-room-input');
+                    if (inp) inp.value = clean;
                     return clean;
                 }
-                const saved = (localStorage.getItem(ROOM_STORAGE_KEY) || '').trim();
-                if (saved) return saved;
-            } catch (_) {}
-            return 'andrea-mariella';
+                const saved = sanitizeRoomCode(localStorage.getItem(ROOM_STORAGE_KEY) || 'andrea-mariella');
+                const inp = document.getElementById('cloud-room-input');
+                if (inp && inp.value !== saved) inp.value = saved;
+                return saved;
+            } catch (_) {
+                return 'andrea-mariella';
+            }
         }
 
-        function setRoomCode(code) {
-            const clean = String(code || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-') || 'andrea-mariella';
+        function setRoomCode(raw) {
+            const clean = sanitizeRoomCode(raw);
             try {
                 localStorage.setItem(ROOM_STORAGE_KEY, clean);
             } catch (_) {}
-            const input = document.getElementById('cloud-room-input');
-            if (input) input.value = clean;
+            const inp = document.getElementById('cloud-room-input');
+            if (inp) inp.value = clean;
             return clean;
         }
 
-        function getStoredBinIdForRoom(roomCode) {
+        function getStoredBinIdForRoom(room) {
             try {
                 const map = JSON.parse(localStorage.getItem(BIN_MAP_STORAGE_KEY) || '{}');
-                return String(map[roomCode] || '').trim();
+                return map[room] || '';
             } catch (_) {
                 return '';
             }
         }
 
-        function setStoredBinIdForRoom(roomCode, binId) {
+        function setStoredBinIdForRoom(room, binId) {
+            if (!room || !binId) return;
             try {
                 const map = JSON.parse(localStorage.getItem(BIN_MAP_STORAGE_KEY) || '{}');
-                if (binId) {
-                    map[roomCode] = binId;
-                } else {
-                    delete map[roomCode];
-                }
+                map[room] = binId;
                 localStorage.setItem(BIN_MAP_STORAGE_KEY, JSON.stringify(map));
             } catch (_) {}
         }
 
-        // Aggiorna l'indicatore visivo dello stato cloud
-        function updateCloudStatusUI(mode, label) {
-            const dot = document.getElementById('cloud-status-dot');
-            const text = document.getElementById('cloud-status-text');
-            if (text && label) text.textContent = label;
-            if (!dot) return;
+        // Normalizza e valida lo stato ricevuto (locale o remoto)
+        function normalizeState(raw) {
+            if (!raw || typeof raw !== 'object') return null;
 
-            dot.classList.remove('bg-emerald-500', 'bg-amber-400', 'bg-rose-500', 'animate-pulse');
-            if (mode === 'live') {
-                dot.classList.add('bg-emerald-500');
-            } else if (mode === 'syncing') {
-                dot.classList.add('bg-amber-400', 'animate-pulse');
-            } else {
-                dot.classList.add('bg-rose-500');
+            const initialBalance = Number.isFinite(Number(raw.initialBalance)) ? Number(raw.initialBalance) : 800;
+
+            const cats = Array.isArray(raw.categories)
+                ? raw.categories
+                    .filter(c => c && typeof c === 'object' && String(c.name || '').trim())
+                    .map((c, idx) => ({
+                        id: String(c.id || `cat-${idx}-${Date.now()}`),
+                        name: String(c.name).trim(),
+                        icon: String(c.icon || suggestIconForCategoryName(c.name)).trim() || '✨',
+                        type: c.type === 'income' ? 'income' : 'expense'
+                    }))
+                : DEFAULT_CATEGORIES.map(c => ({ ...c }));
+
+            // Assicura che la categoria di uscita "Bombole" sia presente tra i comandi rapidi
+            if (!cats.some(c => c.name.toLowerCase() === 'bombole')) {
+                cats.splice(Math.min(2, cats.length), 0, {
+                    id: 'cat-bombole',
+                    name: 'Bombole',
+                    icon: '🔥',
+                    type: 'expense'
+                });
             }
+
+            const txs = Array.isArray(raw.transactions)
+                ? raw.transactions
+                    .filter(t => t && typeof t === 'object' && Number.isFinite(Number(t.amount)))
+                    .map((t, idx) => ({
+                        id: String(t.id || `tx-${idx}-${Date.now()}`),
+                        type: t.type === 'income' ? 'income' : 'expense',
+                        category: String(t.category || 'Spesa').trim() || 'Spesa',
+                        amount: Math.abs(Number(t.amount)),
+                        date: String(t.date || getTodayISO()),
+                        note: String(t.note || '').trim()
+                    }))
+                : [];
+
+            return {
+                initialBalance,
+                categories: cats,
+                transactions: txs,
+                updatedAt: Number(raw.updatedAt) || 0
+            };
         }
 
-        // Recupera o crea un record condiviso su restful-api.dev / keyvalue per la stanza indicata
-        async function ensureRestfulObjectForRoom(roomCode, payload) {
-            const existingId = getStoredBinIdForRoom(roomCode);
-            const recordBody = {
-                name: `casasmart_${roomCode}`,
-                data: payload
-            };
-
-            const fetchWithTimeout = async (url, options = {}) => {
-                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timeoutId = controller
-                    ? setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS)
-                    : null;
-                try {
-                    return await fetch(url, {
-                        ...options,
-                        cache: 'no-store',
-                        signal: controller ? controller.signal : undefined
-                    });
-                } finally {
-                    if (timeoutId) clearTimeout(timeoutId);
-                }
-            };
-
-            let updatedAny = false;
-
-            if (existingId && !existingId.startsWith('kv:')) {
-                try {
-                    const putRes = await fetchWithTimeout(`${CLOUD_ENDPOINTS[0]}/${encodeURIComponent(existingId)}`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(recordBody)
-                    });
-                    if (putRes.ok) {
-                        updatedAny = true;
-                    }
-                } catch (_) {}
-            }
-
-            if (!updatedAny) {
-                try {
-                    const postRes = await fetchWithTimeout(CLOUD_ENDPOINTS[0], {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(recordBody)
-                    });
-                    if (postRes.ok) {
-                        const created = await postRes.json();
-                        if (created && created.id) {
-                            const newId = String(created.id);
-                            setStoredBinIdForRoom(roomCode, newId);
-                            cloudJsonBinId = newId;
-                            updatedAny = true;
-                        }
-                    }
-                } catch (_) {}
-            }
-
-            // Scrive anche sul canale KeyValue condiviso così tutti i dispositivi con la stessa stanza lo trovano
+        // Salvataggio e caricamento locale per la stanza corrente
+        function saveLocalState() {
             try {
-                const slotKey = cloudSharedKey || await getRoomSharedKey(roomCode);
-                cloudSharedKey = slotKey;
-                const kvRes = await fetchWithTimeout(
-                    `${CLOUD_ENDPOINTS[1]}/update/${encodeURIComponent(slotKey)}/${encodeURIComponent(JSON.stringify(payload))}`,
-                    { method: 'POST' }
-                );
-                if (kvRes.ok) {
-                    if (!updatedAny) {
-                        return `kv:${slotKey}`;
-                    }
-                    updatedAny = true;
+                const room = getRoomCode();
+                localStorage.setItem(LOCAL_STATE_PREFIX + room, JSON.stringify(state));
+            } catch (_) {}
+        }
+
+        function loadLocalState() {
+            try {
+                const room = getRoomCode();
+                const rawStr = localStorage.getItem(LOCAL_STATE_PREFIX + room);
+                if (!rawStr) {
+                    state = {
+                        initialBalance: 800,
+                        categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+                        transactions: [],
+                        updatedAt: 0
+                    };
+                    return false;
+                }
+                const parsed = normalizeState(JSON.parse(rawStr));
+                if (parsed) {
+                    state = parsed;
+                    lastRemoteStamp = Math.max(lastRemoteStamp, state.updatedAt || 0);
+                    return true;
                 }
             } catch (_) {}
-
-            if (updatedAny) {
-                return cloudJsonBinId || getStoredBinIdForRoom(roomCode) || 'cloud-ok';
-            }
-
-            return '';
-        }
-
-        // Invia lo stato corrente al cloud e salva in locale
-        async function pushStateToCloud() {
-            saveLocalState();
-            const roomCode = getRoomCode();
-            const payload = buildCloudPayload();
-            state.updatedAt = payload.updatedAt;
-            saveLocalState();
-
-            const fetchJsonWithTimeout = async (url, options = {}) => {
-                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timeoutId = controller
-                    ? setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS)
-                    : null;
-                try {
-                    return await fetch(url, {
-                        ...options,
-                        cache: 'no-store',
-                        signal: controller ? controller.signal : undefined
-                    });
-                } finally {
-                    if (timeoutId) clearTimeout(timeoutId);
-                }
-            };
-
-            updateCloudStatusUI('syncing', `Sync • ${roomCode}`);
-
-            // 1. Se l'utente ha configurato un URL Realtime Database personalizzato, usa quello in priorità
-            if (cloudRealtimeUrl) {
-                try {
-                    const res = await fetchJsonWithTimeout(
-                        `${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json`,
-                        {
-                            method: 'PUT',
-                            headers: { 'Content-Type': 'application/json' },
-                            body: JSON.stringify(payload)
-                        }
-                    );
-                    if (res.ok) {
-                        activeRtdbBaseUrl = cloudRealtimeUrl;
-                        lastRemoteStamp = payload.updatedAt;
-                        updateCloudStatusUI('live', `Live • ${roomCode}`);
-                        return true;
-                    }
-                } catch (_) {}
-                updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
-                showToast('Errore salvataggio su Realtime DB');
-                return false;
-            }
-
-            // 2. Canale cloud principale stabile: Firestore sul progetto bilancio-familiare-39bd4
-            let syncedOk = false;
-            if (cloudDb && window.__fsSetDoc && window.__fsDoc) {
-                try {
-                    await window.__fsSetDoc(
-                        window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
-                        payload,
-                        { merge: false }
-                    );
-                    lastRemoteStamp = payload.updatedAt;
-                    syncedOk = true;
-                } catch (_) {
-                    syncedOk = false;
-                }
-            }
-
-            // 3. Fallback su endpoint pubblici solo se Firestore non ha risposto
-            if (!syncedOk && cloudAutoPublicSync) {
-                const restId = await ensureRestfulObjectForRoom(roomCode, payload);
-                if (restId) {
-                    cloudJsonBinId = restId;
-                    lastRemoteStamp = payload.updatedAt;
-                    syncedOk = true;
-                }
-            }
-
-            if (syncedOk) {
-                updateCloudStatusUI('live', `Live • ${roomCode}`);
-                return true;
-            }
-
-            updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
             return false;
         }
 
-        // Legge una volta lo stato remoto (Firestore in priorità, poi RTDB personalizzato o fallback)
-        async function pullRealtimeRoomOnce() {
-            if (isRemotePullInFlight) return;
-            isRemotePullInFlight = true;
-            const roomCode = getRoomCode();
+        // Aggiorna indicatore stato Cloud nell'header
+        function updateCloudStatusUI(status, detailText) {
+            const dot = document.getElementById('cloud-status-dot');
+            const text = document.getElementById('cloud-status-text');
+            if (!dot || !text) return;
 
-            const fetchRemoteWithTimeout = async (url) => {
-                const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-                const timeoutId = controller
-                    ? setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS)
-                    : null;
-                try {
-                    return await fetch(url, {
-                        cache: 'no-store',
-                        signal: controller ? controller.signal : undefined
-                    });
-                } finally {
-                    if (timeoutId) clearTimeout(timeoutId);
-                }
+            if (status === 'live') {
+                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
+            } else if (status === 'error') {
+                dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.9)]';
+            } else {
+                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.8)]';
+            }
+            text.textContent = detailText;
+        }
+
+        // Applica stato remoto se più recente
+        function applyRemoteState(remoteRaw) {
+            const normalized = normalizeState(remoteRaw);
+            if (!normalized) return false;
+            if (normalized.updatedAt > 0 && normalized.updatedAt <= lastRemoteStamp) {
+                return false;
+            }
+            state = normalized;
+            lastRemoteStamp = Math.max(lastRemoteStamp, normalized.updatedAt || Date.now());
+            saveLocalState();
+            renderAll();
+            return true;
+        }
+
+        function getCustomRtdbUrl() {
+            try {
+                const raw = (localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '').trim();
+                return raw ? raw.replace(/\/+$/, '') : '';
+            } catch (_) {
+                return '';
+            }
+        }
+
+        async function fetchWithTimeout(url, options = {}) {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS);
+            try {
+                return await fetch(url, { ...options, signal: controller.signal });
+            } finally {
+                clearTimeout(timer);
+            }
+        }
+
+        // Invia stato al cloud (Firestore + eventuale RTDB personalizzato)
+        async function pushStateToCloud() {
+            const room = getRoomCode();
+            const stamp = Date.now();
+            state.updatedAt = stamp;
+            lastRemoteStamp = stamp;
+            saveLocalState();
+
+            const payload = {
+                initialBalance: state.initialBalance,
+                categories: state.categories,
+                transactions: state.transactions,
+                updatedAt: stamp
             };
 
-            try {
-                // 1. Se configurato un URL Realtime Database esplicito, usa quello
-                if (cloudRealtimeUrl) {
-                    try {
-                        const res = await fetchRemoteWithTimeout(
-                            `${cloudRealtimeUrl}/casasmart_rooms/${encodeURIComponent(roomCode)}.json?t=${Date.now()}`
-                        );
-                        if (res.ok) {
-                            activeRtdbBaseUrl = cloudRealtimeUrl;
-                            const data = await res.json();
-                            if (data && typeof data === 'object') {
-                                const stamp = Number(data.updatedAt) || 0;
-                                if (stamp > lastRemoteStamp) {
-                                    lastRemoteStamp = stamp;
-                                    applyRemoteState(data, { silent: true });
-                                }
-                            } else if (Array.isArray(state.transactions) && state.transactions.length > 0) {
-                                await pushStateToCloud();
-                            }
-                            updateCloudStatusUI('live', `Live • ${roomCode}`);
-                            return;
-                        }
-                    } catch (_) {}
-                    updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
-                    return;
-                }
+            let synced = false;
 
-                // 2. Canale principale: Firestore del progetto bilancio-familiare-39bd4
-                if (cloudDb && window.__fsGetDoc && window.__fsDoc) {
-                    try {
-                        const snap = await window.__fsGetDoc(
-                            window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode)
-                        );
-                        if (snap.exists()) {
-                            const data = snap.data();
-                            const stamp = Number(data?.updatedAt) || 0;
-                            if (stamp > lastRemoteStamp) {
-                                lastRemoteStamp = stamp;
-                                applyRemoteState(data, { silent: true });
-                            }
-                        } else if (Array.isArray(state.transactions) && state.transactions.length > 0) {
-                            await pushStateToCloud();
-                        }
-                        updateCloudStatusUI('live', `Live • ${roomCode}`);
-                        return;
-                    } catch (_) {
-                        // Se Firestore non è ancora attivo o ha restituito errore, passa al fallback
-                    }
-                }
-
-                let gotRemote = false;
-
-                // 3. Fallback su endpoint condivisi
-                const binId = cloudJsonBinId || getStoredBinIdForRoom(roomCode);
-                if (binId && !binId.startsWith('kv:')) {
-                    cloudJsonBinId = binId;
-                    try {
-                        const res = await fetchRemoteWithTimeout(`${CLOUD_ENDPOINTS[0]}/${encodeURIComponent(binId)}?t=${Date.now()}`);
-                        if (res.ok) {
-                            const obj = await res.json();
-                            const data = obj && obj.data && typeof obj.data === 'object' ? obj.data : null;
-                            if (data) {
-                                gotRemote = true;
-                                const stamp = Number(data.updatedAt) || 0;
-                                if (stamp > lastRemoteStamp) {
-                                    lastRemoteStamp = stamp;
-                                    applyRemoteState(data, { silent: true });
-                                }
-                            }
-                        } else if (res.status === 404) {
-                            setStoredBinIdForRoom(roomCode, '');
-                            cloudJsonBinId = '';
-                        }
-                    } catch (_) {}
-                }
-
+            // 1. Canale RTDB personalizzato se configurato
+            const customRtdb = getCustomRtdbUrl();
+            if (customRtdb) {
                 try {
-                    const slotKey = cloudSharedKey || await getRoomSharedKey(roomCode);
-                    cloudSharedKey = slotKey;
-                    const kvRes = await fetchRemoteWithTimeout(`${CLOUD_ENDPOINTS[1]}/get/${encodeURIComponent(slotKey)}?t=${Date.now()}`);
-                    if (kvRes.ok) {
-                        const rawText = await kvRes.text();
-                        const parsedOuter = rawText ? JSON.parse(rawText) : null;
-                        const candidate = parsedOuter && typeof parsedOuter === 'object' && parsedOuter.data
-                            ? parsedOuter.data
-                            : (typeof parsedOuter === 'string' ? JSON.parse(parsedOuter) : parsedOuter);
-                        if (candidate && typeof candidate === 'object' && Array.isArray(candidate.transactions)) {
-                            gotRemote = true;
-                            const stamp = Number(candidate.updatedAt) || 0;
-                            if (stamp > lastRemoteStamp) {
-                                lastRemoteStamp = stamp;
-                                applyRemoteState(candidate, { silent: true });
-                            }
-                        }
-                    }
-                } catch (_) {}
-
-                if (gotRemote) {
-                    updateCloudStatusUI('live', `Live • ${roomCode}`);
-                } else {
-                    updateCloudStatusUI('needs_setup', `Cloud Non Raggiungibile • ${roomCode}`);
-                }
-            } finally {
-                isRemotePullInFlight = false;
-            }
-        }
-
-        // Sottoscrizione in tempo reale sulla stanza Cloud
-        async function subscribeCloudRoom() {
-            if (cloudPollTimer) {
-                clearInterval(cloudPollTimer);
-                cloudPollTimer = null;
-            }
-            if (typeof cloudUnsubscribe === 'function') {
-                cloudUnsubscribe();
-                cloudUnsubscribe = null;
-            }
-            closeRealtimeStream();
-
-            const roomCode = getRoomCode();
-            cloudSharedKey = await getRoomSharedKey(roomCode);
-            lastRemoteStamp = 0;
-
-            updateCloudStatusUI('syncing', `Sync Live • ${roomCode}`);
-            await pullRealtimeRoomOnce();
-
-            if (cloudRealtimeUrl) {
-                startRealtimeStream(cloudRealtimeUrl, roomCode);
-            }
-
-            cloudPollTimer = setInterval(pullRealtimeRoomOnce, 3000);
-
-            if (cloudDb && window.__fsOnSnapshot && window.__fsDoc) {
-                try {
-                    cloudUnsubscribe = window.__fsOnSnapshot(
-                        window.__fsDoc(cloudDb, 'artifacts', 'casasmart-finance', 'public', 'data', 'rooms', roomCode),
-                        (docSnap) => {
-                            if (!docSnap.exists()) return;
-                            const data = docSnap.data();
-                            const stamp = Number(data?.updatedAt) || 0;
-                            if (stamp > lastRemoteStamp) {
-                                lastRemoteStamp = stamp;
-                                applyRemoteState(data, { silent: true });
-                            }
-                            updateCloudStatusUI('live', `Live • ${roomCode}`);
-                        },
-                        () => {}
-                    );
+                    const res = await fetchWithTimeout(`${customRtdb}/rooms/${encodeURIComponent(room)}.json`, {
+                        method: 'PUT',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (res.ok) synced = true;
                 } catch (_) {}
             }
-        }
 
-        // Inizializza la sincronizzazione cloud all'avvio o al cambio stanza
-        async function initCloudSync() {
-            const roomCode = getRoomCode();
-            const roomInput = document.getElementById('cloud-room-input');
-            if (roomInput) roomInput.value = roomCode;
-
-            let customRaw = '';
+            // 2. Canale principale Firestore
             try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const urlCloud = (urlParams.get('cloudUrl') || '').trim();
-                const urlBin = (urlParams.get('bin') || '').trim();
-                if (urlCloud) {
-                    localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, urlCloud);
+                const fb = await window.__firebaseReadyPromise;
+                if (fb && fb.db && window.__fsDoc && window.__fsSetDoc) {
+                    const docRef = window.__fsDoc(fb.db, 'casasmart_rooms', room);
+                    await window.__fsSetDoc(docRef, payload, { merge: true });
+                    synced = true;
                 }
-                if (urlBin) {
-                    setStoredBinIdForRoom(roomCode, urlBin);
-                }
-                customRaw = String(localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '').trim();
             } catch (_) {}
 
-            if (/^https?:\/\//i.test(customRaw)) {
-                cloudRealtimeUrl = customRaw.replace(/\/+$/, '');
-                activeRtdbBaseUrl = cloudRealtimeUrl;
-                cloudAutoPublicSync = false;
-                await subscribeCloudRoom();
-                return;
+            if (synced) {
+                updateCloudStatusUI('live', `Live • ${room}`);
+            } else {
+                updateCloudStatusUI('error', `Locale • ${room}`);
             }
+        }
 
-            cloudRealtimeUrl = '';
-            activeRtdbBaseUrl = '';
-            cloudJsonBinId = getStoredBinIdForRoom(roomCode);
-            cloudAutoPublicSync = true;
+        // Controllo periodico Firestore / RTDB
+        async function pullCloudRoomOnce() {
+            const room = getRoomCode();
+            const customRtdb = getCustomRtdbUrl();
 
-            if (window.__firebaseReadyPromise) {
+            if (customRtdb) {
                 try {
-                    const fb = await window.__firebaseReadyPromise;
-                    if (fb && fb.db) {
-                        cloudDb = fb.db;
-                        cloudAuth = fb.auth || null;
-                        cloudUser = fb.user || null;
+                    const res = await fetchWithTimeout(`${customRtdb}/rooms/${encodeURIComponent(room)}.json`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data) applyRemoteState(data);
+                        updateCloudStatusUI('live', `Live • ${room}`);
+                        return true;
                     }
                 } catch (_) {}
             }
 
-            await subscribeCloudRoom();
+            try {
+                const fb = await window.__firebaseReadyPromise;
+                if (fb && fb.db && window.__fsDoc && window.__fsGetDoc) {
+                    const docRef = window.__fsDoc(fb.db, 'casasmart_rooms', room);
+                    const snap = await window.__fsGetDoc(docRef);
+                    if (snap.exists()) {
+                        applyRemoteState(snap.data());
+                    }
+                    updateCloudStatusUI('live', `Live • ${room}`);
+                    return true;
+                }
+            } catch (_) {}
+
+            return false;
         }
 
-        // Calcola disponibilità attuale, entrate e uscite del mese corrente
+        // Avvia ascolto in tempo reale sul cloud
+        async function initCloudSync() {
+            const room = getRoomCode();
+            cloudJsonBinId = getStoredBinIdForRoom(room);
+            updateCloudStatusUI('syncing', `Sync • ${room}...`);
+
+            if (firestoreUnsubscribe) {
+                try { firestoreUnsubscribe(); } catch (_) {}
+                firestoreUnsubscribe = null;
+            }
+            if (cloudPollIntervalId) {
+                clearInterval(cloudPollIntervalId);
+                cloudPollIntervalId = null;
+            }
+
+            try {
+                const fb = await window.__firebaseReadyPromise;
+                if (fb && fb.db && window.__fsDoc && window.__fsOnSnapshot) {
+                    const docRef = window.__fsDoc(fb.db, 'casasmart_rooms', room);
+                    firestoreUnsubscribe = window.__fsOnSnapshot(
+                        docRef,
+                        (snap) => {
+                            if (snap.exists()) {
+                                applyRemoteState(snap.data());
+                            }
+                            updateCloudStatusUI('live', `Live • ${room}`);
+                        },
+                        () => {
+                            updateCloudStatusUI('error', `Locale • ${room}`);
+                        }
+                    );
+                }
+            } catch (_) {}
+
+            await pullCloudRoomOnce();
+            cloudPollIntervalId = setInterval(() => {
+                pullCloudRoomOnce();
+            }, 3500);
+        }
+
+        // Suggerimento automatico icona in base al nome categoria
+        function suggestIconForCategoryName(name) {
+            const lower = String(name || '').toLowerCase();
+            const rules = [
+                { keys: ['bombola', 'bombole', 'gpl', 'propano', 'butano'], icon: '🔥' },
+                { keys: ['spesa', 'supermercato', 'carrello', 'alimentari', 'market', 'conad', 'esselunga', 'lidl'], icon: '🛒' },
+                { keys: ['palestra', 'fitness', 'allenamento', 'sport', 'piscina', 'calcio', 'tennis', 'corsa'], icon: '🏋️' },
+                { keys: ['bolletta', 'luce', 'gas', 'acqua', 'enel', 'energia', 'telefono', 'internet', 'fibra'], icon: '💡' },
+                { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'mobili', 'arredo', 'brico'], icon: '🏠' },
+                { keys: ['ristorante', 'pizza', 'pizzeria', 'cena', 'pranzo', 'sushi', 'panino', 'trattoria'], icon: '🍕' },
+                { keys: ['aperitivo', 'bar', 'caffe', 'caffè', 'colazione', 'birra', 'drink', 'pub'], icon: '🥂' },
+                { keys: ['farmacia', 'medico', 'dottore', 'visita', 'dentista', 'salute', 'clinica', 'logopedista', 'medicina'], icon: '🩺' },
+                { keys: ['sale', 'grotta'], icon: '🧂' },
+                { keys: ['auto', 'macchina', 'benzina', 'carburante', 'diesel', 'assicurazione', 'bollo', 'parcheggio', 'meccanico'], icon: '⛽' },
+                { keys: ['stipendio', 'entrata', 'bonifico', 'incasso', 'pensione', 'bonus', 'regalo'], icon: '💰' },
+                { keys: ['abbigliamento', 'vestiti', 'scarpe', 'shopping', 'moda'], icon: '👕' },
+                { keys: ['viaggio', 'vacanza', 'hotel', 'volo', 'treno', 'aereo'], icon: '✈️' },
+                { keys: ['bambini', 'scuola', 'asilo', 'libri', 'giochi'], icon: '🎒' },
+                { keys: ['animale', 'cane', 'gatto', 'veterinario', 'crocchette'], icon: '🐾' }
+            ];
+            for (const rule of rules) {
+                if (rule.keys.some(k => lower.includes(k))) {
+                    return rule.icon;
+                }
+            }
+            return '✨';
+        }
+
+        // Calcolo disponibilità totale ed entrate/uscite del mese corrente
         function computeSummary() {
             const currentMonth = getCurrentMonthKey();
             let totalIncome = 0;
@@ -1325,24 +1028,24 @@
 
             for (const tx of state.transactions) {
                 const amt = Number(tx.amount) || 0;
+                const isCurMonth = String(tx.date || '').startsWith(currentMonth);
                 if (tx.type === 'income') {
                     totalIncome += amt;
-                    if ((tx.date || '').startsWith(currentMonth)) {
+                    if (isCurMonth) {
                         monthIncome += amt;
-                        monthIncomeCount += 1;
+                        monthIncomeCount++;
                     }
                 } else {
                     totalExpense += amt;
-                    if ((tx.date || '').startsWith(currentMonth)) {
+                    if (isCurMonth) {
                         monthExpense += amt;
-                        monthExpenseCount += 1;
+                        monthExpenseCount++;
                     }
                 }
             }
 
-            const availableBalance = (Number(state.initialBalance) || 0) + totalIncome - totalExpense;
             return {
-                availableBalance,
+                available: (Number(state.initialBalance) || 0) + totalIncome - totalExpense,
                 monthIncome,
                 monthExpense,
                 monthIncomeCount,
@@ -1350,29 +1053,29 @@
             };
         }
 
-        // Renderizza la Gold Card e i riquadri Entrate / Uscite
+        // Aggiorna la Gold Card e i riquadri Entrate/Uscite
         function renderCardAndSummary() {
             const summary = computeSummary();
             const availEl = document.getElementById('available-balance-display');
             const initEl = document.getElementById('initial-balance-display');
-            const incEl = document.getElementById('month-income-display');
-            const incCountEl = document.getElementById('month-income-count');
-            const expEl = document.getElementById('month-expense-display');
-            const expCountEl = document.getElementById('month-expense-count');
+            const mIncEl = document.getElementById('month-income-display');
+            const mIncCntEl = document.getElementById('month-income-count');
+            const mExpEl = document.getElementById('month-expense-display');
+            const mExpCntEl = document.getElementById('month-expense-count');
 
-            if (availEl) availEl.textContent = formatEuro(summary.availableBalance);
+            if (availEl) availEl.textContent = formatEuro(summary.available);
             if (initEl) initEl.textContent = formatEuro(state.initialBalance);
-            if (incEl) incEl.textContent = formatEuro(summary.monthIncome);
-            if (incCountEl) {
-                incCountEl.textContent = `${summary.monthIncomeCount} ${summary.monthIncomeCount === 1 ? 'entrata' : 'entrate'} nel mese`;
+            if (mIncEl) mIncEl.textContent = formatEuro(summary.monthIncome);
+            if (mIncCntEl) {
+                mIncCntEl.textContent = `${summary.monthIncomeCount} ${summary.monthIncomeCount === 1 ? 'entrata' : 'entrate'} nel mese`;
             }
-            if (expEl) expEl.textContent = formatEuro(summary.monthExpense);
-            if (expCountEl) {
-                expCountEl.textContent = `${summary.monthExpenseCount} ${summary.monthExpenseCount === 1 ? 'uscita' : 'uscite'} nel mese`;
+            if (mExpEl) mExpEl.textContent = formatEuro(summary.monthExpense);
+            if (mExpCntEl) {
+                mExpCntEl.textContent = `${summary.monthExpenseCount} ${summary.monthExpenseCount === 1 ? 'uscita' : 'uscite'} nel mese`;
             }
         }
 
-        // Renderizza i Comandi Rapidi (compatti, colorati per categoria, senza cifra sotto il nome, con ↑ ↓ ed Elimina)
+        // Renderizza i Comandi Rapidi (quadrati ancora più piccoli, futuristici 3D, con scritte centrali grandi)
         function renderQuickCommands() {
             const grid = document.getElementById('quick-commands-grid');
             const badge = document.getElementById('quick-cat-count');
@@ -1382,7 +1085,7 @@
 
             if (state.categories.length === 0) {
                 grid.innerHTML = `
-                    <div class="col-span-full text-center py-6 text-xs text-stone-500 bg-stone-50 rounded-2xl border border-dashed border-stone-200">
+                    <div class="col-span-full text-center py-6 text-xs text-cyan-200/80 bg-slate-900/70 rounded-2xl border border-dashed border-cyan-500/35">
                         Nessuna categoria rapida presente. Clicca su <strong>+ Categoria</strong> per aggiungerne una.
                     </div>
                 `;
@@ -1390,42 +1093,42 @@
             }
 
             const cardThemes = [
-                { card: 'bg-gradient-to-b from-amber-50 to-amber-100/90 border-amber-300', depth: '#d97706', divider: 'border-amber-300/70', title: 'text-amber-950' },
-                { card: 'bg-gradient-to-b from-sky-50 to-sky-100/90 border-sky-300', depth: '#0284c7', divider: 'border-sky-300/70', title: 'text-sky-950' },
-                { card: 'bg-gradient-to-b from-violet-50 to-violet-100/90 border-violet-300', depth: '#7c3aed', divider: 'border-violet-300/70', title: 'text-violet-950' },
-                { card: 'bg-gradient-to-b from-rose-50 to-rose-100/90 border-rose-300', depth: '#e11d48', divider: 'border-rose-300/70', title: 'text-rose-950' },
-                { card: 'bg-gradient-to-b from-teal-50 to-teal-100/90 border-teal-300', depth: '#0d9488', divider: 'border-teal-300/70', title: 'text-teal-950' },
-                { card: 'bg-gradient-to-b from-orange-50 to-orange-100/90 border-orange-300', depth: '#ea580c', divider: 'border-orange-300/70', title: 'text-orange-950' },
-                { card: 'bg-gradient-to-b from-indigo-50 to-indigo-100/90 border-indigo-300', depth: '#4f46e5', divider: 'border-indigo-300/70', title: 'text-indigo-950' },
-                { card: 'bg-gradient-to-b from-lime-50 to-lime-100/90 border-lime-300', depth: '#65a30d', divider: 'border-lime-300/70', title: 'text-lime-950' }
+                { card: 'bg-gradient-to-b from-amber-500/30 via-slate-900/95 to-slate-950 border-amber-400/55', depth: '#b45309', glow: 'rgba(251, 191, 36, 0.35)', divider: 'border-amber-400/30', title: 'text-amber-100' },
+                { card: 'bg-gradient-to-b from-cyan-500/30 via-slate-900/95 to-slate-950 border-cyan-400/55', depth: '#0369a1', glow: 'rgba(34, 211, 238, 0.35)', divider: 'border-cyan-400/30', title: 'text-cyan-100' },
+                { card: 'bg-gradient-to-b from-fuchsia-500/30 via-slate-900/95 to-slate-950 border-fuchsia-400/55', depth: '#a21caf', glow: 'rgba(232, 121, 249, 0.35)', divider: 'border-fuchsia-400/30', title: 'text-fuchsia-100' },
+                { card: 'bg-gradient-to-b from-rose-500/30 via-slate-900/95 to-slate-950 border-rose-400/55', depth: '#be123c', glow: 'rgba(251, 113, 133, 0.35)', divider: 'border-rose-400/30', title: 'text-rose-100' },
+                { card: 'bg-gradient-to-b from-teal-500/30 via-slate-900/95 to-slate-950 border-teal-400/55', depth: '#0f766e', glow: 'rgba(45, 212, 191, 0.35)', divider: 'border-teal-400/30', title: 'text-teal-100' },
+                { card: 'bg-gradient-to-b from-orange-500/30 via-slate-900/95 to-slate-950 border-orange-400/55', depth: '#c2410c', glow: 'rgba(251, 146, 60, 0.35)', divider: 'border-orange-400/30', title: 'text-orange-100' },
+                { card: 'bg-gradient-to-b from-indigo-500/30 via-slate-900/95 to-slate-950 border-indigo-400/55', depth: '#4338ca', glow: 'rgba(129, 140, 248, 0.35)', divider: 'border-indigo-400/30', title: 'text-indigo-100' },
+                { card: 'bg-gradient-to-b from-lime-500/30 via-slate-900/95 to-slate-950 border-lime-400/55', depth: '#4d7c0f', glow: 'rgba(163, 230, 53, 0.35)', divider: 'border-lime-400/30', title: 'text-lime-100' }
             ];
 
             grid.innerHTML = state.categories.map((cat, idx) => {
                 const isIncome = cat.type === 'income';
                 const theme = isIncome
-                    ? { card: 'bg-gradient-to-b from-emerald-50 to-emerald-100/95 border-emerald-300', depth: '#059669', divider: 'border-emerald-300/70', title: 'text-emerald-950' }
+                    ? { card: 'bg-gradient-to-b from-emerald-500/35 via-slate-900/95 to-slate-950 border-emerald-400/60', depth: '#047857', glow: 'rgba(52, 211, 153, 0.38)', divider: 'border-emerald-400/30', title: 'text-emerald-100' }
                     : cardThemes[idx % cardThemes.length];
                 const signBadgeClass = isIncome
-                    ? 'bg-gradient-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_2px_0_#065f46]'
-                    : 'bg-gradient-to-b from-rose-500 to-rose-600 text-white shadow-[0_2px_0_#9f1239]';
+                    ? 'bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 shadow-[0_2px_0_#065f46]'
+                    : 'bg-gradient-to-b from-rose-400 to-rose-600 text-white shadow-[0_2px_0_#9f1239]';
                 const signSymbol = isIncome ? '+' : '−';
                 const isFirst = idx === 0;
                 const isLast = idx === state.categories.length - 1;
 
                 return `
-                    <div style="--btn-depth: ${theme.depth};" class="btn-3d ${theme.card} aspect-square border rounded-xl p-1 sm:p-1.5 flex flex-col justify-between overflow-hidden">
+                    <div style="--btn-depth: ${theme.depth}; --btn-glow: ${theme.glow};" class="keycap-3d ${theme.card} aspect-square p-1 sm:p-1.5 flex flex-col justify-between overflow-hidden select-none">
                         <button
                             type="button"
                             data-quick-cat-id="${cat.id}"
-                            class="quick-cat-trigger w-full flex-1 min-h-0 flex flex-col items-center justify-between text-center group"
+                            class="quick-cat-trigger w-full flex-1 min-h-0 flex flex-col items-center justify-center text-center gap-0.5 px-0.5"
                         >
-                            <div class="w-full flex items-center justify-between gap-0.5">
-                                <span class="text-sm sm:text-base leading-none shrink-0 drop-shadow-xs">${cat.icon}</span>
-                                <span class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full text-[9px] sm:text-[10px] font-extrabold flex items-center justify-center shrink-0 ${signBadgeClass}">
+                            <div class="flex items-center justify-center gap-0.5">
+                                <span class="text-sm sm:text-base leading-none">${cat.icon}</span>
+                                <span class="w-3.5 h-3.5 rounded-full text-[9px] font-black flex items-center justify-center shrink-0 ${signBadgeClass}">
                                     ${signSymbol}
                                 </span>
                             </div>
-                            <span class="w-full font-extrabold text-[10px] sm:text-[11px] ${theme.title} leading-tight line-clamp-2 px-0.5">
+                            <span class="w-full font-extrabold text-[11px] sm:text-xs ${theme.title} leading-[1.08] tracking-tight line-clamp-2 text-center">
                                 ${escapeHtml(cat.name)}
                             </span>
                         </button>
@@ -1437,7 +1140,7 @@
                                     data-move-dir="up"
                                     data-cat-idx="${idx}"
                                     ${isFirst ? 'disabled' : ''}
-                                    class="move-cat-btn w-4 h-4 sm:w-5 sm:h-5 rounded bg-white/95 border border-black/15 shadow-[0_1px_0_rgba(0,0,0,0.18)] active:translate-y-[1px] text-[9px] font-bold text-stone-700 hover:bg-white disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center"
+                                    class="move-cat-btn w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-slate-800 border border-white/20 active:translate-y-[1px] text-[8px] font-black text-cyan-200 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center"
                                     title="Sposta su"
                                 >
                                     ↑
@@ -1447,7 +1150,7 @@
                                     data-move-dir="down"
                                     data-cat-idx="${idx}"
                                     ${isLast ? 'disabled' : ''}
-                                    class="move-cat-btn w-4 h-4 sm:w-5 sm:h-5 rounded bg-white/95 border border-black/15 shadow-[0_1px_0_rgba(0,0,0,0.18)] active:translate-y-[1px] text-[9px] font-bold text-stone-700 hover:bg-white disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center"
+                                    class="move-cat-btn w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-slate-800 border border-white/20 active:translate-y-[1px] text-[8px] font-black text-cyan-200 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center"
                                     title="Sposta giù"
                                 >
                                     ↓
@@ -1459,7 +1162,7 @@
                                 data-delete-cat-id="${cat.id}"
                                 title="Elimina categoria"
                                 aria-label="Elimina categoria"
-                                class="delete-cat-btn w-4 h-4 sm:w-5 sm:h-5 rounded bg-white/95 text-rose-600 border border-rose-300 shadow-[0_1px_0_rgba(225,29,72,0.25)] active:translate-y-[1px] text-[9px] font-extrabold hover:bg-rose-600 hover:text-white transition flex items-center justify-center"
+                                class="delete-cat-btn w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-rose-950/90 text-rose-300 border border-rose-500/40 active:translate-y-[1px] text-[8px] font-black hover:bg-rose-600 hover:text-white transition flex items-center justify-center"
                             >
                                 ✕
                             </button>
@@ -2249,15 +1952,15 @@
             if (activeTab === 'categories') {
                 cardPage.classList.add('hidden');
                 catPage.classList.remove('hidden');
-                tabCatBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white shadow-sm transition';
-                tabCardBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-stone-600 hover:bg-stone-100 transition';
+                tabCatBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.4)] transition';
+                tabCardBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 transition';
                 renderCategoriesAccordion();
                 renderComparisonPanel();
             } else {
                 catPage.classList.add('hidden');
                 cardPage.classList.remove('hidden');
-                tabCardBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-extrabold bg-stone-900 text-white shadow-sm transition';
-                tabCatBtn.className = 'py-2.5 px-4 rounded-2xl text-xs sm:text-sm font-bold text-stone-600 hover:bg-stone-100 transition';
+                tabCardBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.4)] transition';
+                tabCatBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 transition';
                 renderCardAndSummary();
                 renderQuickCommands();
             }
