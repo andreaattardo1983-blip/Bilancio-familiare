@@ -8,16 +8,15 @@
     <!-- Font Inter e Tailwind CSS -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
-        /* Stili base e design tokens coerenti con l'interfaccia */
         * {
             box-sizing: border-box;
         }
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: radial-gradient(circle at 15% 10%, #172554 0%, #090d16 48%, #030712 100%);
+            background: radial-gradient(circle at 20% 8%, #102042 0%, #070b14 52%, #03060c 100%);
             color: #f8fafc;
             margin: 0;
             padding: 0;
@@ -26,78 +25,46 @@
         .tabular-nums {
             font-variant-numeric: tabular-nums;
         }
-        /* Card dorata futuristica 3D con riflessi olografici e bordo luminoso */
+        /* Gold Card fedele allo screenshot */
         .gold-card {
-            background: linear-gradient(135deg, #1e1b0a 0%, #5c4308 32%, #d4af37 56%, #4a3506 82%, #131108 100%);
-            border-top: 1px solid rgba(253, 224, 71, 0.65);
-            border-left: 1px solid rgba(253, 224, 71, 0.35);
-            border-right: 1px solid rgba(253, 224, 71, 0.2);
-            border-bottom: 4px solid #78350f;
+            background: linear-gradient(125deg, #2b2108 0%, #6b500c 28%, #c99e2c 54%, #6a4f0c 78%, #281f08 100%);
+            border: 1px solid rgba(250, 204, 21, 0.45);
             box-shadow:
-                0 18px 36px -10px rgba(234, 179, 8, 0.32),
-                0 0 24px -4px rgba(250, 204, 21, 0.22),
-                inset 0 1px 1px rgba(254, 249, 195, 0.55),
-                inset 0 -2px 8px rgba(10, 8, 2, 0.65);
-            transform: perspective(900px) rotateX(1.5deg);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+                0 18px 34px -12px rgba(202, 138, 4, 0.35),
+                inset 0 1px 0 rgba(254, 240, 138, 0.4);
         }
-        .gold-card:hover {
-            transform: perspective(900px) rotateX(0deg) translateY(-1px);
-        }
-        /* Effetto pannello futuristico cyber-glass 3D */
+        /* Pannello dark cyber-glass */
         .panel-3d {
-            background: rgba(15, 23, 42, 0.78);
+            background: rgba(13, 20, 36, 0.86);
             backdrop-filter: blur(14px);
-            border-color: rgba(56, 189, 248, 0.24);
-            border-top: 1px solid rgba(125, 211, 252, 0.42);
-            border-bottom: 3px solid rgba(2, 132, 199, 0.45);
+            border: 1px solid rgba(56, 189, 248, 0.2);
             box-shadow:
-                0 14px 28px -10px rgba(0, 0, 0, 0.65),
-                0 0 20px -6px rgba(56, 189, 248, 0.18),
-                inset 0 1px 0 rgba(255, 255, 255, 0.12);
+                0 14px 30px -10px rgba(0, 0, 0, 0.7),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
-        /* Effetto tasto 3D tattile con bagliore neon al clic */
-        .btn-3d {
-            transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.12s ease;
+        /* Tasto rapido dark-glass con bordo neon colorato come nello screenshot */
+        .neon-tile {
+            background: linear-gradient(180deg, var(--tile-top, rgba(30, 41, 59, 0.85)) 0%, rgba(10, 16, 28, 0.96) 100%);
+            border: 1.5px solid var(--tile-border, rgba(56, 189, 248, 0.45));
             box-shadow:
-                0 3px 0 var(--btn-depth, #0284c7),
-                0 6px 14px -4px rgba(0, 0, 0, 0.55),
-                inset 0 1px 0 rgba(255, 255, 255, 0.35);
+                0 8px 18px -6px rgba(0, 0, 0, 0.75),
+                0 0 14px -4px var(--tile-glow, rgba(56, 189, 248, 0.25)),
+                inset 0 1px 0 rgba(255, 255, 255, 0.14);
+            transition: transform 0.1s ease, filter 0.15s ease;
+        }
+        .neon-tile:hover {
+            filter: brightness(1.08);
+        }
+        .neon-tile:active {
+            transform: scale(0.97);
+        }
+        .btn-3d {
+            transition: transform 0.1s ease, filter 0.12s ease;
+            box-shadow: 0 3px 0 var(--btn-depth, #0284c7), 0 6px 14px -4px rgba(0, 0, 0, 0.55);
         }
         .btn-3d:active {
             transform: translateY(2px);
-            box-shadow:
-                0 1px 0 var(--btn-depth, #0284c7),
-                0 2px 5px -2px rgba(0, 0, 0, 0.6),
-                inset 0 1px 0 rgba(255, 255, 255, 0.2);
         }
-        /* Tasto fisico 3D futuristico ultra-compatto per i Comandi Rapidi */
-        .keycap-3d {
-            position: relative;
-            border-radius: 13px;
-            border-top: 1.5px solid rgba(255, 255, 255, 0.45);
-            border-left: 1px solid rgba(255, 255, 255, 0.25);
-            border-right: 1px solid rgba(0, 0, 0, 0.45);
-            border-bottom: 1px solid rgba(0, 0, 0, 0.55);
-            box-shadow:
-                0 4px 0 var(--btn-depth, #0284c7),
-                0 8px 14px -4px rgba(0, 0, 0, 0.65),
-                0 0 14px -3px var(--btn-glow, rgba(56, 189, 248, 0.35)),
-                inset 0 1px 2px rgba(255, 255, 255, 0.35),
-                inset 0 -3px 6px rgba(0, 0, 0, 0.38);
-            transition: transform 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.08s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.12s ease;
-        }
-        .keycap-3d:hover {
-            filter: brightness(1.08);
-        }
-        .keycap-3d:active {
-            transform: translateY(3px);
-            box-shadow:
-                0 1px 0 var(--btn-depth, #0284c7),
-                0 2px 5px -2px rgba(0, 0, 0, 0.7),
-                inset 0 2px 4px rgba(0, 0, 0, 0.45);
-        }
-        /* Animazione leggera per le modali */
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(6px); }
             to { opacity: 1; transform: translateY(0); }
@@ -107,32 +74,31 @@
         }
     </style>
 </head>
-<body class="min-h-screen pb-16 sm:pb-24">
+<body class="min-h-screen pb-20 sm:pb-24">
 
-    <!-- Contenitore principale centrato e fluido -->
-    <div class="max-w-3xl mx-auto px-2.5 sm:px-6 pt-2 sm:pt-6 space-y-2.5 sm:space-y-4">
+    <div class="max-w-3xl mx-auto px-2.5 sm:px-5 pt-2.5 sm:pt-5 space-y-3 sm:space-y-4">
 
-        <!-- Barra superiore compatta per Stanza Cloud e sincronizzazione dispositivi -->
-        <header class="panel-3d border rounded-xl sm:rounded-2xl p-2 sm:p-3 flex items-center justify-between gap-1.5 sm:gap-2.5">
-            <div class="flex items-center gap-1.5 min-w-0 shrink">
-                <span id="cloud-status-dot" class="w-2 h-2 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.8)]"></span>
-                <span id="cloud-status-text" class="text-[11px] sm:text-xs font-semibold text-sky-100 truncate">Cloud • Sync...</span>
+        <!-- Barra superiore Stanza Cloud identica allo screenshot -->
+        <header class="panel-3d rounded-2xl px-3 py-2 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+                <span id="cloud-status-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.9)]"></span>
+                <span id="cloud-status-text" class="text-[11px] sm:text-xs font-bold text-slate-100 truncate">Live • andrea-mariella</span>
             </div>
 
-            <div class="flex items-center gap-1 sm:gap-2 shrink-0">
+            <div class="flex items-center gap-1.5 shrink-0">
                 <label for="cloud-room-input" class="hidden sm:inline text-[11px] font-medium text-sky-300/80">Stanza:</label>
                 <input
                     id="cloud-room-input"
                     type="text"
                     value="andrea-mariella"
-                    class="w-24 sm:w-40 text-[11px] sm:text-xs font-semibold bg-slate-900/90 border border-sky-500/35 rounded-lg sm:rounded-xl px-2 py-1 sm:px-2.5 sm:py-1.5 text-sky-100 focus:outline-none focus:ring-2 focus:ring-cyan-400"
+                    class="w-24 sm:w-36 text-[11px] sm:text-xs font-semibold bg-slate-950/90 border border-sky-500/30 rounded-xl px-2.5 py-1 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400"
                     placeholder="stanza"
                 >
                 <button
                     type="button"
                     id="cloud-apply-room-btn"
                     style="--btn-depth: #0369a1;"
-                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-gradient-to-b from-cyan-500 to-sky-600 text-slate-950 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl"
+                    class="btn-3d text-[11px] sm:text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-600 text-slate-950 px-2.5 py-1 rounded-xl"
                 >
                     Collega
                 </button>
@@ -140,7 +106,7 @@
                     type="button"
                     id="cloud-copy-link-btn"
                     style="--btn-depth: #b45309;"
-                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 border border-amber-200/60 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg sm:rounded-xl"
+                    class="btn-3d text-[11px] sm:text-xs font-extrabold bg-gradient-to-b from-amber-300 to-amber-500 text-slate-950 px-2.5 py-1 rounded-xl"
                 >
                     Link
                 </button>
@@ -149,49 +115,49 @@
                     id="cloud-open-cfg-btn"
                     title="Impostazioni Cloud"
                     style="--btn-depth: #1e293b;"
-                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-slate-800 text-sky-200 border border-sky-500/30 px-1.5 py-1 sm:px-2.5 sm:py-1.5 rounded-lg sm:rounded-xl"
+                    class="btn-3d text-[11px] sm:text-xs font-semibold bg-slate-800 text-sky-200 border border-sky-500/30 px-2 py-1 rounded-xl"
                 >
                     ⚙️
                 </button>
             </div>
         </header>
 
-        <!-- ==================== PAGINA 1: CARD & +/− ==================== -->
-        <main id="page-card" class="space-y-2 sm:space-y-4">
+        <!-- ==================== PAGINA 1: CARD & +/− (IDENTICA ALLA FOTO) ==================== -->
+        <main id="page-card" class="space-y-3 sm:space-y-4">
 
             <!-- Gold Card Disponibilità & Saldo Iniziale -->
-            <section class="gold-card rounded-2xl sm:rounded-3xl p-3 sm:p-7 text-white relative overflow-hidden">
+            <section class="gold-card rounded-2xl sm:rounded-3xl p-4 sm:p-6 text-white relative overflow-hidden">
                 <div class="flex items-start justify-between gap-2">
                     <div>
-                        <p class="text-[9px] sm:text-xs font-semibold tracking-[0.14em] text-amber-200/90 uppercase">
+                        <p class="text-[10px] sm:text-xs font-bold tracking-[0.12em] text-amber-100/85 uppercase">
                             Disponibilità Attuale
                         </p>
-                        <h1 id="available-balance-display" class="text-2xl sm:text-5xl font-extrabold tracking-tight tabular-nums mt-0.5 sm:mt-1">
+                        <h1 id="available-balance-display" class="text-3xl sm:text-5xl font-extrabold tracking-tight tabular-nums mt-1">
                             800,00 €
                         </h1>
                     </div>
-                    <span class="px-2 py-0.5 sm:px-3 sm:py-1 rounded-full text-[9px] sm:text-[11px] font-bold tracking-wider uppercase bg-white/15 border border-white/25 text-amber-100">
+                    <span class="px-2.5 py-1 rounded-full text-[9px] sm:text-[11px] font-extrabold tracking-wider uppercase bg-white/15 border border-white/25 text-amber-100">
                         Gold Card
                     </span>
                 </div>
 
-                <div class="mt-2.5 sm:mt-8 pt-2 sm:pt-4 border-t border-white/15 flex items-end justify-between gap-2">
+                <div class="mt-5 sm:mt-7 pt-3 border-t border-white/15 flex items-end justify-between gap-2">
                     <div>
-                        <p class="text-[8px] sm:text-[10px] font-semibold tracking-widest text-amber-200/75 uppercase">
+                        <p class="text-[9px] sm:text-[10px] font-bold tracking-widest text-amber-100/75 uppercase">
                             Intestatari
                         </p>
-                        <p class="text-[11px] sm:text-base font-bold tracking-wide text-white mt-0.5">
+                        <p class="text-xs sm:text-base font-extrabold tracking-wide text-white mt-0.5">
                             ANDREA &amp; MARIELLA
                         </p>
                     </div>
                     <div class="text-right">
-                        <p class="text-[8px] sm:text-[10px] font-semibold tracking-widest text-amber-200/75 uppercase">
+                        <p class="text-[9px] sm:text-[10px] font-bold tracking-widest text-amber-100/75 uppercase">
                             Saldo Iniziale
                         </p>
                         <button
                             type="button"
                             id="edit-initial-balance-btn"
-                            class="text-[11px] sm:text-base font-bold underline decoration-amber-300/80 underline-offset-2 sm:underline-offset-4 text-amber-100 hover:text-white tabular-nums mt-0.5 transition"
+                            class="text-xs sm:text-base font-extrabold underline decoration-amber-200/80 underline-offset-4 text-white hover:text-amber-100 tabular-nums mt-0.5 transition"
                         >
                             <span id="initial-balance-display">800,00 €</span>
                         </button>
@@ -200,15 +166,15 @@
             </section>
 
             <!-- Riquadri Entrate (+) e Uscite (−) -->
-            <section class="grid grid-cols-2 gap-2 sm:gap-3.5">
+            <section class="grid grid-cols-2 gap-2.5 sm:gap-3.5">
                 <!-- Entrate -->
-                <div style="border-bottom: 3px solid #10b981; box-shadow: 0 10px 20px -8px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(110, 231, 183, 0.35);" class="bg-gradient-to-b from-emerald-950/90 to-slate-900/95 border border-emerald-500/40 rounded-xl sm:rounded-3xl p-2 sm:p-5 flex items-center justify-between gap-1.5">
+                <div style="box-shadow: 0 10px 22px -8px rgba(16, 185, 129, 0.25), inset 0 1px 0 rgba(52, 211, 153, 0.25);" class="bg-gradient-to-br from-emerald-950/90 via-slate-900/95 to-slate-950 border border-emerald-500/45 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[10px] sm:text-xs font-bold tracking-wider text-emerald-300 uppercase">Entrate</p>
-                        <p id="month-income-display" class="text-base sm:text-3xl font-extrabold text-emerald-400 tabular-nums mt-0.5 truncate drop-shadow-[0_0_8px_rgba(52,211,153,0.35)]">
+                        <p class="text-[10px] sm:text-xs font-extrabold tracking-wider text-emerald-300 uppercase">Entrate</p>
+                        <p id="month-income-display" class="text-lg sm:text-3xl font-extrabold text-emerald-400 tabular-nums mt-0.5 truncate">
                             0,00 €
                         </p>
-                        <p id="month-income-count" class="text-[10px] sm:text-xs text-emerald-200/75 truncate">
+                        <p id="month-income-count" class="text-[10px] sm:text-xs text-slate-300/80 truncate mt-0.5">
                             0 entrate nel mese
                         </p>
                     </div>
@@ -217,20 +183,20 @@
                         id="quick-add-income-btn"
                         aria-label="Nuova entrata"
                         style="--btn-depth: #065f46;"
-                        class="btn-3d w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 text-base sm:text-xl font-black flex items-center justify-center shrink-0"
+                        class="btn-3d w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-emerald-400 to-emerald-500 text-slate-950 text-lg sm:text-xl font-black flex items-center justify-center shrink-0"
                     >
                         +
                     </button>
                 </div>
 
                 <!-- Uscite -->
-                <div style="border-bottom: 3px solid #f43f5e; box-shadow: 0 10px 20px -8px rgba(244, 63, 94, 0.3), inset 0 1px 0 rgba(253, 164, 175, 0.35);" class="bg-gradient-to-b from-rose-950/90 to-slate-900/95 border border-rose-500/40 rounded-xl sm:rounded-3xl p-2 sm:p-5 flex items-center justify-between gap-1.5">
+                <div style="box-shadow: 0 10px 22px -8px rgba(244, 63, 94, 0.25), inset 0 1px 0 rgba(251, 113, 133, 0.25);" class="bg-gradient-to-br from-rose-950/90 via-slate-900/95 to-slate-950 border border-rose-500/45 rounded-2xl p-3 sm:p-4 flex items-center justify-between gap-2">
                     <div class="min-w-0">
-                        <p class="text-[10px] sm:text-xs font-bold tracking-wider text-rose-300 uppercase">Uscite</p>
-                        <p id="month-expense-display" class="text-base sm:text-3xl font-extrabold text-rose-400 tabular-nums mt-0.5 truncate drop-shadow-[0_0_8px_rgba(251,113,133,0.35)]">
+                        <p class="text-[10px] sm:text-xs font-extrabold tracking-wider text-rose-300 uppercase">Uscite</p>
+                        <p id="month-expense-display" class="text-lg sm:text-3xl font-extrabold text-rose-400 tabular-nums mt-0.5 truncate">
                             0,00 €
                         </p>
-                        <p id="month-expense-count" class="text-[10px] sm:text-xs text-rose-200/75 truncate">
+                        <p id="month-expense-count" class="text-[10px] sm:text-xs text-slate-300/80 truncate mt-0.5">
                             0 uscite nel mese
                         </p>
                     </div>
@@ -239,111 +205,131 @@
                         id="quick-add-expense-btn"
                         aria-label="Nuova uscita"
                         style="--btn-depth: #9f1239;"
-                        class="btn-3d w-8 h-8 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-rose-400 to-rose-600 text-white text-base sm:text-xl font-black flex items-center justify-center shrink-0"
+                        class="btn-3d w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-gradient-to-b from-rose-400 to-rose-600 text-white text-lg sm:text-xl font-black flex items-center justify-center shrink-0"
                     >
                         −
                     </button>
                 </div>
             </section>
 
-            <!-- Sezione Comandi Rapidi: riordinabili, aggiungibili, eliminabili, senza cifra sotto il nome -->
-            <section class="panel-3d border rounded-2xl sm:rounded-3xl p-2 sm:p-5 space-y-2 sm:space-y-3">
+            <!-- Comandi Rapidi con card dark neon, badge +/− vicino all'icona e frecce/elimina sul fondo -->
+            <section class="panel-3d rounded-2xl sm:rounded-3xl p-3 sm:p-5 space-y-3">
                 <div class="flex items-center justify-between gap-2">
-                    <div class="flex items-center gap-1.5">
-                        <h2 class="text-xs sm:text-lg font-extrabold tracking-wider text-cyan-200 uppercase">
+                    <div class="flex items-center gap-2">
+                        <h2 class="text-xs sm:text-base font-extrabold tracking-wider text-cyan-200 uppercase">
                             Comandi Rapidi
                         </h2>
-                        <span id="quick-cat-count" class="px-1.5 py-0.5 rounded-full text-[10px] font-bold bg-cyan-500/20 text-cyan-200 border border-cyan-400/30 tabular-nums">
-                            0
+                        <span id="quick-cat-count" class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-800 text-cyan-200 border border-cyan-400/30 tabular-nums">
+                            12
                         </span>
                     </div>
                     <button
                         type="button"
                         id="open-new-category-btn"
                         style="--btn-depth: #0284c7;"
-                        class="btn-3d px-2.5 py-1 rounded-lg sm:rounded-xl text-[11px] sm:text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-500 text-slate-950 border border-cyan-200/60"
+                        class="btn-3d px-3 py-1 rounded-full text-[11px] sm:text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-500 text-slate-950"
                     >
                         + Categoria
                     </button>
                 </div>
 
-                <!-- Griglia Comandi Rapidi: quadrati ancora più piccoli (4 colonne su mobile) e futuristici -->
-                <div id="quick-commands-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-1.5 sm:gap-2.5 pb-1">
+                <!-- Griglia 4 colonne su smartphone e 5 su tablet/desktop come nella foto -->
+                <div id="quick-commands-grid" class="grid grid-cols-4 sm:grid-cols-5 gap-2 sm:gap-2.5">
                     <!-- Popolato dinamicamente via JS -->
                 </div>
             </section>
         </main>
 
-        <!-- ==================== PAGINA 2: CATEGORIE & CONFRONTO ==================== -->
+        <!-- ==================== PAGINA 2: CATEGORIE, DIAGRAMMI MENSILI & CONFRONTO ==================== -->
         <section id="page-categories" class="hidden space-y-3 sm:space-y-4">
-            <div class="panel-3d border rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-4 sm:space-y-5">
-                <div class="flex flex-wrap items-start justify-between gap-2">
+            <div class="panel-3d rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-4">
+                <div class="flex items-start justify-between gap-2">
                     <div>
-                        <h2 class="text-base sm:text-xl font-extrabold tracking-wider text-cyan-200 uppercase">
+                        <h2 class="text-sm sm:text-lg font-extrabold tracking-wider text-cyan-200 uppercase">
                             Categorie &amp; Voci Registrate
                         </h2>
-                        <p class="text-[11px] sm:text-xs text-sky-200/75 mt-0.5">
+                        <p class="text-[11px] sm:text-xs text-slate-300/80 mt-0.5">
                             Tocca una categoria per aprire o chiudere le operazioni, modificarle o eliminarle
                         </p>
                     </div>
-                    <span id="categories-tx-badge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-extrabold bg-cyan-500/20 text-cyan-200 border border-cyan-400/35 tabular-nums">
-                        0 voci
+                    <span id="categories-tx-badge" class="px-2.5 py-1 rounded-full text-[10px] sm:text-xs font-extrabold bg-slate-900 text-cyan-200 border border-cyan-400/30 tabular-nums shrink-0">
+                        0 voci • 0 cat.
                     </span>
                 </div>
 
-                <!-- Selettore USC / ENT in stile 3D -->
-                <div class="inline-flex bg-slate-950/90 p-1 rounded-2xl border border-cyan-500/30 shadow-inner">
+                <!-- Selettore USC / ENT identico alla foto -->
+                <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-white/10">
                     <button
                         type="button"
                         id="filter-type-expense"
-                        style="--btn-depth: #9f1239;"
-                        class="btn-3d px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-gradient-to-b from-rose-500 to-rose-600 text-white transition"
+                        class="px-3.5 py-1 rounded-lg text-xs font-extrabold tracking-wide bg-rose-600 text-white transition"
                     >
                         USC
                     </button>
                     <button
                         type="button"
                         id="filter-type-income"
-                        class="px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition"
+                        class="px-3.5 py-1 rounded-lg text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition"
                     >
                         ENT
                     </button>
                 </div>
 
-                <!-- Mini KPI 3D sintetici per il tipo selezionato -->
+                <!-- 3 Card KPI (CATEGORIE | OPERAZIONI | MEDIA VOCE) come nella foto -->
                 <div id="category-kpis-strip" class="grid grid-cols-3 gap-2 sm:gap-3">
                     <!-- Popolato dinamicamente via JS -->
                 </div>
 
-                <!-- Diagramma a Torta + Ripartizione in stile cyber-glass 3D -->
-                <div class="bg-slate-950/75 border border-cyan-500/30 rounded-2xl p-3.5 sm:p-5 shadow-[inset_0_1px_0_rgba(125,211,252,0.18)]">
+                <!-- Diagramma a Ciambella Categorie come nella foto -->
+                <div class="bg-slate-950/75 border border-white/10 rounded-2xl p-3.5 sm:p-4">
                     <div class="flex items-center justify-between gap-2 mb-3">
-                        <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-cyan-300/90 uppercase">
+                        <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-cyan-300 uppercase">
                             Diagramma a Torta Categorie
                         </span>
-                        <span id="pie-total-label" class="text-xs sm:text-sm font-extrabold text-rose-400 tabular-nums drop-shadow-[0_0_6px_rgba(251,113,133,0.4)]">
+                        <span id="pie-total-label" class="text-xs sm:text-sm font-extrabold text-rose-400 tabular-nums">
                             Totale: 0,00 €
                         </span>
                     </div>
                     <div id="pie-chart-container" class="flex flex-col sm:flex-row items-center gap-4">
-                        <!-- Diagramma a torta e legenda popolate via JS -->
+                        <!-- Ciambella SVG e legenda popolate via JS -->
                     </div>
                 </div>
 
-                <!-- Elenco unico categorie con linea orizzontale, totale a destra e apertura voci al clic -->
+                <!-- NUOVO: Diagrammi Mensili (Entrate e Uscite mese per mese) -->
+                <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 sm:p-4 space-y-3">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] sm:text-xs font-extrabold tracking-wider text-cyan-300 uppercase block">
+                                Diagrammi Mensili • Entrate &amp; Uscite
+                            </span>
+                            <span class="text-[10px] sm:text-[11px] text-slate-400">
+                                Andamento singolo mese di spese ed entrate registrate
+                            </span>
+                        </div>
+                        <select id="monthly-chart-year-select" aria-label="Anno diagrammi mensili" class="rounded-xl bg-slate-900 border border-cyan-500/30 px-2.5 py-1 text-xs font-extrabold text-cyan-200 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                            <!-- Popolato via JS -->
+                        </select>
+                    </div>
+
+                    <div id="monthly-charts-container" class="space-y-3">
+                        <!-- Grafico a barre mensile Entrate vs Uscite + dettaglio singolo mese -->
+                    </div>
+                </div>
+
+                <!-- Elenco categorie con barra sfumata orizzontale come nella foto -->
                 <div id="categories-accordion-list" class="space-y-2.5">
                     <!-- Popolato dinamicamente via JS -->
                 </div>
             </div>
 
-            <!-- Pannello Confronto Periodi 3D a scomparsa posizionato sotto -->
-            <div class="panel-3d border rounded-2xl sm:rounded-3xl p-3.5 sm:p-6 space-y-4">
-                <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- Pannello Confronto Periodi identico alla foto -->
+            <div class="panel-3d rounded-2xl sm:rounded-3xl p-3.5 sm:p-5 space-y-4">
+                <div class="flex items-center justify-between gap-2">
                     <div>
-                        <h3 class="text-sm sm:text-lg font-extrabold tracking-wide text-amber-200 uppercase">
+                        <h3 class="text-xs sm:text-base font-extrabold tracking-wide text-amber-300 uppercase">
                             Confronto Periodi
                         </h3>
-                        <p class="text-[11px] sm:text-xs text-sky-200/75">
+                        <p class="text-[11px] sm:text-xs text-slate-300/80">
                             Confronta entrate, uscite e saldo netto tra mesi, anni o periodi
                         </p>
                     </div>
@@ -352,28 +338,51 @@
                         id="toggle-compare-panel-btn"
                         aria-expanded="false"
                         style="--btn-depth: #0284c7;"
-                        class="btn-3d px-3.5 py-2 rounded-2xl text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-500 text-slate-950 border border-cyan-200/60 flex items-center gap-1.5"
+                        class="btn-3d px-3.5 py-1.5 rounded-full text-xs font-extrabold bg-gradient-to-b from-cyan-400 to-sky-500 text-slate-950 flex items-center gap-1.5 shrink-0"
                     >
                         <span id="toggle-compare-label">Apri Confronto</span>
                         <span id="toggle-compare-arrow">▼</span>
                     </button>
                 </div>
 
-                <div id="compare-collapsible-body" class="hidden space-y-4 pt-3 border-t border-cyan-500/25">
+                <div id="compare-collapsible-body" class="hidden space-y-3.5 pt-3 border-t border-white/10">
                     <div class="flex flex-wrap items-center justify-between gap-2">
-                        <span class="text-xs font-bold text-sky-200">Modalità confronto:</span>
-                        <div class="inline-flex bg-slate-950/90 p-1 rounded-xl border border-cyan-500/30">
-                            <button type="button" data-compare-mode="range" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950">Dal–Al vs Dal–Al</button>
+                        <span class="text-xs font-bold text-slate-200">Modalità confronto:</span>
+                        <div class="inline-flex bg-slate-950 p-1 rounded-xl border border-white/10">
+                            <button type="button" data-compare-mode="range" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-cyan-400 text-slate-950">Dal–Al vs Dal–Al</button>
                             <button type="button" data-compare-mode="month" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Mese</button>
                             <button type="button" data-compare-mode="year" class="compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white">Anno</button>
                         </div>
                     </div>
 
-                    <div id="compare-controls" class="space-y-3">
-                        <!-- Controlli dinamici per Dal–Al vs Dal–Al / Mese / Anno -->
+                    <div id="compare-controls" class="space-y-2.5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <div class="bg-slate-900/90 border border-cyan-500/20 rounded-xl p-2.5 space-y-1.5">
+                                <p class="text-[11px] font-extrabold text-cyan-300 uppercase">Periodo A</p>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <input id="range-a-start" type="date" class="rounded-lg bg-slate-950 border border-white/15 px-2 py-1 text-xs text-white">
+                                    <input id="range-a-end" type="date" class="rounded-lg bg-slate-950 border border-white/15 px-2 py-1 text-xs text-white">
+                                </div>
+                            </div>
+                            <div class="bg-slate-900/90 border border-amber-500/20 rounded-xl p-2.5 space-y-1.5">
+                                <p class="text-[11px] font-extrabold text-amber-300 uppercase">Periodo B</p>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <input id="range-b-start" type="date" class="rounded-lg bg-slate-950 border border-white/15 px-2 py-1 text-xs text-white">
+                                    <input id="range-b-end" type="date" class="rounded-lg bg-slate-950 border border-white/15 px-2 py-1 text-xs text-white">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="compare-month-row" class="hidden grid grid-cols-2 gap-2.5">
+                            <select id="compare-month-1" class="rounded-lg bg-slate-950 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white"></select>
+                            <select id="compare-month-2" class="rounded-lg bg-slate-950 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white"></select>
+                        </div>
+                        <div id="compare-year-row" class="hidden grid grid-cols-2 gap-2.5">
+                            <select id="compare-year-1" class="rounded-lg bg-slate-950 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white"></select>
+                            <select id="compare-year-2" class="rounded-lg bg-slate-950 border border-white/15 px-2.5 py-1.5 text-xs font-bold text-white"></select>
+                        </div>
                     </div>
 
-                    <div id="compare-result-box" class="space-y-3 pt-1">
+                    <div id="compare-result-box" class="space-y-2.5 pt-1">
                         <!-- Risultati confronto -->
                     </div>
                 </div>
@@ -381,25 +390,32 @@
         </section>
     </div>
 
-    <!-- Barra di navigazione inferiore fissa (Card & +/− | Categorie & Confronto) -->
-    <nav class="fixed bottom-0 inset-x-0 bg-slate-950/90 backdrop-blur-md border-t border-cyan-500/25 px-2.5 py-1.5 sm:py-2.5 z-30">
-        <div class="max-w-3xl mx-auto grid grid-cols-2 gap-1.5 sm:gap-2">
+    <!-- Barra di navigazione inferiore identica allo screenshot -->
+    <nav class="fixed bottom-0 inset-x-0 bg-slate-950/95 backdrop-blur-md border-t border-white/10 px-3 py-2 z-30">
+        <div class="max-w-3xl mx-auto grid grid-cols-2 gap-2">
             <button
                 type="button"
                 id="nav-tab-card"
-                class="py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.4)] transition"
+                class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)] transition"
             >
                 Card &amp; +/−
             </button>
             <button
                 type="button"
                 id="nav-tab-categories"
-                class="py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 transition"
+                class="py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-800/70 transition"
             >
                 Categorie &amp; Confronto
             </button>
         </div>
     </nav>
+
+    <!-- Toast avvisi -->
+    <div id="toast-box" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+        <div id="toast-text" class="px-4 py-2 rounded-full bg-slate-900 text-cyan-100 border border-cyan-400/50 text-xs font-extrabold shadow-2xl whitespace-nowrap">
+            Salvato
+        </div>
+    </div>
 
     <!-- ==================== MODALE REGISTRA / MODIFICA MOVIMENTO ==================== -->
     <div id="movement-modal" class="fixed inset-0 bg-black/70 backdrop-blur-[3px] hidden items-center justify-center p-4 z-50">
@@ -416,7 +432,6 @@
             <form id="movement-form" class="space-y-3.5">
                 <input type="hidden" id="movement-edit-id">
 
-                <!-- Scelta Uscita / Entrata -->
                 <div class="grid grid-cols-2 gap-2 bg-stone-100 p-1 rounded-2xl">
                     <button type="button" id="modal-type-expense" class="py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white transition">
                         Uscita (−)
@@ -429,7 +444,6 @@
                 <div>
                     <label for="movement-category" class="block text-xs font-bold text-stone-600 mb-1">Categoria</label>
                     <select id="movement-category" class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
-                        <!-- Opzioni popolate dinamicamente -->
                     </select>
                 </div>
 
@@ -500,12 +514,12 @@
                         class="w-full rounded-2xl border border-stone-200 bg-white px-3.5 py-2.5 text-sm font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
                     >
                     <p class="text-[11px] text-stone-500 mt-1">
-                        Icona suggerita in base al testo: <span id="suggested-icon-preview" class="font-bold text-stone-800">✨</span>
+                        Icona suggerita: <span id="suggested-icon-preview" class="font-bold text-stone-800">✨</span>
                     </p>
                 </div>
 
                 <div>
-                    <label for="new-cat-icon" class="block text-xs font-bold text-stone-600 mb-1">Icona (automatica o personalizzabile)</label>
+                    <label for="new-cat-icon" class="block text-xs font-bold text-stone-600 mb-1">Icona</label>
                     <input
                         id="new-cat-icon"
                         type="text"
@@ -570,74 +584,54 @@
         <div class="modal-animate bg-white text-stone-900 w-full max-w-md rounded-3xl p-5 sm:p-6 shadow-2xl space-y-4">
             <div class="flex items-center justify-between">
                 <h3 class="text-lg font-extrabold text-stone-900">Sincronizzazione Cloud</h3>
-                <button type="button" id="close-cloud-cfg-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold">
+                <button type="button" id="close-cloud-config-btn" class="w-8 h-8 rounded-full bg-stone-100 text-stone-600 font-bold hover:bg-stone-200">
                     ✕
                 </button>
             </div>
             <p class="text-xs text-stone-600 leading-relaxed">
-                L'app usa il tuo progetto Firebase (<span class="font-semibold">bilancio-familiare-39bd4</span>) per sincronizzare la stanza in tempo reale tra dispositivi. Puoi anche opzionalmente incollare un URL Realtime Database personalizzato.
+                I dati vengono salvati in locale per la stanza scelta. Puoi inserire un URL Realtime Database opzionale per sincronizzare automaticamente tra più dispositivi.
             </p>
-            <form id="cloud-config-form" class="space-y-3">
-                <div>
-                    <label for="cloud-custom-config-input" class="block text-xs font-bold text-stone-600 mb-1">
-                        URL Database Realtime opzionale (lascia vuoto per Firebase predefinito)
-                    </label>
-                    <input
-                        id="cloud-custom-config-input"
-                        type="url"
-                        placeholder="https://tuo-db.firebasedatabase.app"
-                        class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-medium text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
-                    >
-                </div>
-                <div class="flex justify-end gap-2 pt-1">
-                    <button type="button" id="cancel-cloud-cfg-btn" class="px-4 py-2 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700">
-                        Chiudi
-                    </button>
-                    <button type="submit" class="px-5 py-2 rounded-2xl text-xs font-extrabold bg-stone-900 text-white">
-                        Salva e Sincronizza
-                    </button>
-                </div>
-            </form>
+            <div>
+                <label for="cloud-rtdb-url-input" class="block text-xs font-bold text-stone-700 mb-1">URL Realtime Database (opzionale)</label>
+                <input
+                    id="cloud-rtdb-url-input"
+                    type="url"
+                    placeholder="https://tuo-db.firebasedatabase.app"
+                    class="w-full rounded-2xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-semibold text-stone-900 focus:outline-none focus:ring-2 focus:ring-amber-500"
+                >
+            </div>
+            <div class="flex justify-end gap-2 pt-1">
+                <button type="button" id="cancel-cloud-config-btn" class="px-4 py-2 rounded-2xl text-xs font-bold bg-stone-100 text-stone-700">
+                    Chiudi
+                </button>
+                <button type="button" id="save-cloud-config-btn" class="px-5 py-2 rounded-2xl text-xs font-extrabold bg-stone-900 text-white">
+                    Salva e Sincronizza
+                </button>
+            </div>
         </div>
     </div>
 
-    <!-- Banner / Toast non bloccante (nessun alert) -->
-    <div id="toast-banner" class="fixed top-4 right-4 max-w-xs bg-stone-900 text-white text-xs font-semibold px-4 py-2.5 rounded-2xl shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 z-50">
-        Messaggio
-    </div>
-
     <script>
-        // Chiavi di memorizzazione locale per stanza e fallback
-        const ROOM_STORAGE_KEY = 'casasmart_active_room_v1';
-        const LOCAL_STATE_PREFIX = 'casasmart_state_room_';
-        const CLOUD_CONFIG_STORAGE_KEY = 'casasmart_custom_cloud_url_v1';
-        const BIN_MAP_STORAGE_KEY = 'casasmart_room_bins_v1';
-        const DEFAULT_FIREBASE_RTDB_URLS = [
-            'https://bilancio-familiare-39bd4-default-rtdb.europe-west1.firebasedatabase.app',
-            'https://bilancio-familiare-39bd4-default-rtdb.firebaseio.com'
-        ];
-        // Endpoint pubblici usati solo come ultima risorsa se Firestore non è disponibile
-        const CLOUD_ENDPOINTS = [
-            'https://api.restful-api.dev/objects',
-            'https://keyvalue.immanuel.chat/api/v1/keyvalue'
-        ];
-        const CLOUD_REQUEST_TIMEOUT_MS = 4500;
-
-        // Categorie rapide predefinite in linea con le categorie dell'utente (senza cifre sotto il nome)
+        // Categorie predefinite come nella foto (inclusa Bombole)
         const DEFAULT_CATEGORIES = [
-            { id: 'cat-spesa', name: 'Spesa', icon: '🛒', type: 'expense' },
-            { id: 'cat-bolletta', name: 'Bolletta', icon: '💡', type: 'expense' },
-            { id: 'cat-bombole', name: 'Bombole', icon: '🔥', type: 'expense' },
-            { id: 'cat-casa', name: 'Casa', icon: '🏠', type: 'expense' },
-            { id: 'cat-ristorante', name: 'Ristorante', icon: '🍕', type: 'expense' },
-            { id: 'cat-aperitivo', name: 'Aperitivo', icon: '🥂', type: 'expense' },
-            { id: 'cat-logopedista', name: 'Logopedista', icon: '🏷️', type: 'expense' },
-            { id: 'cat-clinica', name: 'Clinica del Sale', icon: '🧂', type: 'expense' },
-            { id: 'cat-palestra', name: 'Palestra Tommaso', icon: '🏋️', type: 'expense' },
-            { id: 'cat-entrata', name: 'Entrata Mensile', icon: '💰', type: 'income' }
+            { name: 'Spesa', icon: '🛒', type: 'expense', accent: 'amber' },
+            { name: 'Bolletta', icon: '💡', type: 'expense', accent: 'cyan' },
+            { name: 'Casa', icon: '🏠', type: 'expense', accent: 'violet' },
+            { name: 'Ristorante', icon: '🍕', type: 'expense', accent: 'rose' },
+            { name: 'Aperitivo', icon: '🥂', type: 'expense', accent: 'teal' },
+            { name: 'Logopedista', icon: '🏷️', type: 'expense', accent: 'amber' },
+            { name: 'Clinica del Sale', icon: '🧂', type: 'expense', accent: 'indigo' },
+            { name: 'Palestra Tommaso', icon: '🏋️', type: 'expense', accent: 'lime' },
+            { name: 'Bombole', icon: '🏷️', type: 'expense', accent: 'amber' },
+            { name: 'Pagamenti Bancomat', icon: '✨', type: 'expense', accent: 'cyan' },
+            { name: 'Farmacia', icon: '🩺', type: 'expense', accent: 'violet' },
+            { name: 'Entrata Mensile', icon: '💰', type: 'income', accent: 'emerald' }
         ];
 
-        // Stato globale dell'applicazione
+        const MONTH_LABELS = ['Gen', 'Feb', 'Mar', 'Apr', 'Mag', 'Giu', 'Lug', 'Ago', 'Set', 'Ott', 'Nov', 'Dic'];
+        const STORAGE_PREFIX = 'casasmart_neon_v1_';
+        const RTDB_PREF_KEY = 'casasmart_custom_rtdb_url';
+
         let state = {
             initialBalance: 800,
             categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
@@ -648,592 +642,23 @@
         let activeTab = 'card';
         let activeCategoryFilterType = 'expense';
         let expandedCategoryNames = new Set();
-        let isComparePanelOpen = false;
+        let selectedChartYear = String(new Date().getFullYear());
+        let isCompareOpen = false;
         let compareMode = 'range';
         let modalMovementType = 'expense';
-        let newCatModalType = 'expense';
+        let newCatType = 'expense';
+        let syncIntervalId = null;
 
-        let firestoreUnsubscribe = null;
-        let cloudPollIntervalId = null;
-        let cloudJsonBinId = '';
-        let lastRemoteStamp = 0;
-
-        // Formattazione valuta italiana
-        function formatEuro(amount) {
-            const num = Number(amount) || 0;
-            return num.toLocaleString('it-IT', {
-                minimumFractionDigits: 2,
-                maximumFractionDigits: 2
-            }) + ' €';
-        }
-
-        // Data odierna YYYY-MM-DD
         function getTodayISO() {
             const now = new Date();
-            const y = now.getFullYear();
-            const m = String(now.getMonth() + 1).padStart(2, '0');
-            const d = String(now.getDate()).padStart(2, '0');
-            return `${y}-${m}-${d}`;
+            return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
         }
 
-        // Mese corrente YYYY-MM
-        function getCurrentMonthKey() {
-            return getTodayISO().slice(0, 7);
+        function formatEuro(val) {
+            const num = Number.isFinite(Number(val)) ? Number(val) : 0;
+            return num.toLocaleString('it-IT', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' €';
         }
 
-        // Mostra toast non bloccante
-        let toastTimer = null;
-        function showToast(msg) {
-            const el = document.getElementById('toast-banner');
-            if (!el) return;
-            el.textContent = msg;
-            el.classList.remove('opacity-0');
-            el.classList.add('opacity-100');
-            if (toastTimer) clearTimeout(toastTimer);
-            toastTimer = setTimeout(() => {
-                el.classList.remove('opacity-100');
-                el.classList.add('opacity-0');
-            }, 2400);
-        }
-
-        // Gestione codice stanza attivo (da URL o localStorage)
-        function sanitizeRoomCode(raw) {
-            const clean = String(raw || '').trim().toLowerCase().replace(/[^a-z0-9_-]/g, '-').replace(/-+/g, '-').replace(/^-|-$/g, '');
-            return clean || 'andrea-mariella';
-        }
-
-        function getRoomCode() {
-            try {
-                const urlParams = new URLSearchParams(window.location.search);
-                const urlRoom = urlParams.get('room');
-                const urlBin = urlParams.get('bin');
-                if (urlRoom) {
-                    const clean = sanitizeRoomCode(urlRoom);
-                    localStorage.setItem(ROOM_STORAGE_KEY, clean);
-                    if (urlBin) setStoredBinIdForRoom(clean, urlBin);
-                    const inp = document.getElementById('cloud-room-input');
-                    if (inp) inp.value = clean;
-                    return clean;
-                }
-                const saved = sanitizeRoomCode(localStorage.getItem(ROOM_STORAGE_KEY) || 'andrea-mariella');
-                const inp = document.getElementById('cloud-room-input');
-                if (inp && inp.value !== saved) inp.value = saved;
-                return saved;
-            } catch (_) {
-                return 'andrea-mariella';
-            }
-        }
-
-        function setRoomCode(raw) {
-            const clean = sanitizeRoomCode(raw);
-            try {
-                localStorage.setItem(ROOM_STORAGE_KEY, clean);
-            } catch (_) {}
-            const inp = document.getElementById('cloud-room-input');
-            if (inp) inp.value = clean;
-            return clean;
-        }
-
-        function getStoredBinIdForRoom(room) {
-            try {
-                const map = JSON.parse(localStorage.getItem(BIN_MAP_STORAGE_KEY) || '{}');
-                return map[room] || '';
-            } catch (_) {
-                return '';
-            }
-        }
-
-        function setStoredBinIdForRoom(room, binId) {
-            if (!room || !binId) return;
-            try {
-                const map = JSON.parse(localStorage.getItem(BIN_MAP_STORAGE_KEY) || '{}');
-                map[room] = binId;
-                localStorage.setItem(BIN_MAP_STORAGE_KEY, JSON.stringify(map));
-            } catch (_) {}
-        }
-
-        // Normalizza e valida lo stato ricevuto (locale o remoto)
-        function normalizeState(raw) {
-            if (!raw || typeof raw !== 'object') return null;
-
-            const initialBalance = Number.isFinite(Number(raw.initialBalance)) ? Number(raw.initialBalance) : 800;
-
-            const cats = Array.isArray(raw.categories)
-                ? raw.categories
-                    .filter(c => c && typeof c === 'object' && String(c.name || '').trim())
-                    .map((c, idx) => ({
-                        id: String(c.id || `cat-${idx}-${Date.now()}`),
-                        name: String(c.name).trim(),
-                        icon: String(c.icon || suggestIconForCategoryName(c.name)).trim() || '✨',
-                        type: c.type === 'income' ? 'income' : 'expense'
-                    }))
-                : DEFAULT_CATEGORIES.map(c => ({ ...c }));
-
-            // Assicura che la categoria di uscita "Bombole" sia presente tra i comandi rapidi
-            if (!cats.some(c => c.name.toLowerCase() === 'bombole')) {
-                cats.splice(Math.min(2, cats.length), 0, {
-                    id: 'cat-bombole',
-                    name: 'Bombole',
-                    icon: '🔥',
-                    type: 'expense'
-                });
-            }
-
-            const txs = Array.isArray(raw.transactions)
-                ? raw.transactions
-                    .filter(t => t && typeof t === 'object' && Number.isFinite(Number(t.amount)))
-                    .map((t, idx) => ({
-                        id: String(t.id || `tx-${idx}-${Date.now()}`),
-                        type: t.type === 'income' ? 'income' : 'expense',
-                        category: String(t.category || 'Spesa').trim() || 'Spesa',
-                        amount: Math.abs(Number(t.amount)),
-                        date: String(t.date || getTodayISO()),
-                        note: String(t.note || '').trim()
-                    }))
-                : [];
-
-            return {
-                initialBalance,
-                categories: cats,
-                transactions: txs,
-                updatedAt: Number(raw.updatedAt) || 0
-            };
-        }
-
-        // Salvataggio e caricamento locale per la stanza corrente
-        function saveLocalState() {
-            try {
-                const room = getRoomCode();
-                localStorage.setItem(LOCAL_STATE_PREFIX + room, JSON.stringify(state));
-            } catch (_) {}
-        }
-
-        function loadLocalState() {
-            try {
-                const room = getRoomCode();
-                const rawStr = localStorage.getItem(LOCAL_STATE_PREFIX + room);
-                if (!rawStr) {
-                    state = {
-                        initialBalance: 800,
-                        categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
-                        transactions: [],
-                        updatedAt: 0
-                    };
-                    return false;
-                }
-                const parsed = normalizeState(JSON.parse(rawStr));
-                if (parsed) {
-                    state = parsed;
-                    lastRemoteStamp = Math.max(lastRemoteStamp, state.updatedAt || 0);
-                    return true;
-                }
-            } catch (_) {}
-            return false;
-        }
-
-        // Aggiorna indicatore stato Cloud nell'header
-        function updateCloudStatusUI(status, detailText) {
-            const dot = document.getElementById('cloud-status-dot');
-            const text = document.getElementById('cloud-status-text');
-            if (!dot || !text) return;
-
-            if (status === 'live') {
-                dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shrink-0 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
-            } else if (status === 'error') {
-                dot.className = 'w-2 h-2 rounded-full bg-rose-500 shrink-0 shadow-[0_0_8px_rgba(244,63,94,0.9)]';
-            } else {
-                dot.className = 'w-2 h-2 rounded-full bg-amber-400 shrink-0 shadow-[0_0_8px_rgba(251,191,36,0.8)]';
-            }
-            text.textContent = detailText;
-        }
-
-        // Applica stato remoto se più recente
-        function applyRemoteState(remoteRaw) {
-            const normalized = normalizeState(remoteRaw);
-            if (!normalized) return false;
-            if (normalized.updatedAt > 0 && normalized.updatedAt <= lastRemoteStamp) {
-                return false;
-            }
-            state = normalized;
-            lastRemoteStamp = Math.max(lastRemoteStamp, normalized.updatedAt || Date.now());
-            saveLocalState();
-            renderAll();
-            return true;
-        }
-
-        function getCustomRtdbUrl() {
-            try {
-                const raw = (localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '').trim();
-                return raw ? raw.replace(/\/+$/, '') : '';
-            } catch (_) {
-                return '';
-            }
-        }
-
-        async function fetchWithTimeout(url, options = {}) {
-            const controller = new AbortController();
-            const timer = setTimeout(() => controller.abort(), CLOUD_REQUEST_TIMEOUT_MS);
-            try {
-                return await fetch(url, { ...options, signal: controller.signal });
-            } finally {
-                clearTimeout(timer);
-            }
-        }
-
-        // Invia stato al cloud (Firestore + eventuale RTDB personalizzato)
-        async function pushStateToCloud() {
-            const room = getRoomCode();
-            const stamp = Date.now();
-            state.updatedAt = stamp;
-            lastRemoteStamp = stamp;
-            saveLocalState();
-
-            const payload = {
-                initialBalance: state.initialBalance,
-                categories: state.categories,
-                transactions: state.transactions,
-                updatedAt: stamp
-            };
-
-            let synced = false;
-
-            // 1. Canale RTDB personalizzato se configurato
-            const customRtdb = getCustomRtdbUrl();
-            if (customRtdb) {
-                try {
-                    const res = await fetchWithTimeout(`${customRtdb}/rooms/${encodeURIComponent(room)}.json`, {
-                        method: 'PUT',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    });
-                    if (res.ok) synced = true;
-                } catch (_) {}
-            }
-
-            // 2. Canale principale Firestore
-            try {
-                const fb = await window.__firebaseReadyPromise;
-                if (fb && fb.db && window.__fsDoc && window.__fsSetDoc) {
-                    const docRef = window.__fsDoc(fb.db, 'casasmart_rooms', room);
-                    await window.__fsSetDoc(docRef, payload, { merge: true });
-                    synced = true;
-                }
-            } catch (_) {}
-
-            if (synced) {
-                updateCloudStatusUI('live', `Live • ${room}`);
-            } else {
-                updateCloudStatusUI('error', `Locale • ${room}`);
-            }
-        }
-
-        // Controllo periodico Firestore / RTDB
-        async function pullCloudRoomOnce() {
-            const room = getRoomCode();
-            const customRtdb = getCustomRtdbUrl();
-
-            if (customRtdb) {
-                try {
-                    const res = await fetchWithTimeout(`${customRtdb}/rooms/${encodeURIComponent(room)}.json`);
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data) applyRemoteState(data);
-                        updateCloudStatusUI('live', `Live • ${room}`);
-                        return true;
-                    }
-                } catch (_) {}
-            }
-
-            try {
-                const fb = await window.__firebaseReadyPromise;
-                if (fb && fb.db && window.__fsDoc && window.__fsGetDoc) {
-                    const docRef = window.__fsDoc(fb.db, 'casasmart_rooms', room);
-                    const snap = await window.__fsGetDoc(docRef);
-                    if (snap.exists()) {
-                        applyRemoteState(snap.data());
-                    }
-                    updateCloudStatusUI('live', `Live • ${room}`);
-                    return true;
-                }
-            } catch (_) {}
-
-            return false;
-        }
-
-        // Avvia ascolto in tempo reale sul cloud
-        async function initCloudSync() {
-            const room = getRoomCode();
-            cloudJsonBinId = getStoredBinIdForRoom(room);
-            updateCloudStatusUI('syncing', `Sync • ${room}...`);
-
-            if (firestoreUnsubscribe) {
-                try { firestoreUnsubscribe(); } catch (_) {}
-                firestoreUnsubscribe = null;
-            }
-            if (cloudPollIntervalId) {
-                clearInterval(cloudPollIntervalId);
-                cloudPollIntervalId = null;
-            }
-
-            try {
-                const fb = await window.__firebaseReadyPromise;
-                if (fb && fb.db && window.__fsDoc && window.__fsOnSnapshot) {
-                    const docRef = window.__fsDoc(fb.db, 'casasmart_rooms', room);
-                    firestoreUnsubscribe = window.__fsOnSnapshot(
-                        docRef,
-                        (snap) => {
-                            if (snap.exists()) {
-                                applyRemoteState(snap.data());
-                            }
-                            updateCloudStatusUI('live', `Live • ${room}`);
-                        },
-                        () => {
-                            updateCloudStatusUI('error', `Locale • ${room}`);
-                        }
-                    );
-                }
-            } catch (_) {}
-
-            await pullCloudRoomOnce();
-            cloudPollIntervalId = setInterval(() => {
-                pullCloudRoomOnce();
-            }, 3500);
-        }
-
-        // Suggerimento automatico icona in base al nome categoria
-        function suggestIconForCategoryName(name) {
-            const lower = String(name || '').toLowerCase();
-            const rules = [
-                { keys: ['bombola', 'bombole', 'gpl', 'propano', 'butano'], icon: '🔥' },
-                { keys: ['spesa', 'supermercato', 'carrello', 'alimentari', 'market', 'conad', 'esselunga', 'lidl'], icon: '🛒' },
-                { keys: ['palestra', 'fitness', 'allenamento', 'sport', 'piscina', 'calcio', 'tennis', 'corsa'], icon: '🏋️' },
-                { keys: ['bolletta', 'luce', 'gas', 'acqua', 'enel', 'energia', 'telefono', 'internet', 'fibra'], icon: '💡' },
-                { keys: ['casa', 'affitto', 'mutuo', 'condominio', 'mobili', 'arredo', 'brico'], icon: '🏠' },
-                { keys: ['ristorante', 'pizza', 'pizzeria', 'cena', 'pranzo', 'sushi', 'panino', 'trattoria'], icon: '🍕' },
-                { keys: ['aperitivo', 'bar', 'caffe', 'caffè', 'colazione', 'birra', 'drink', 'pub'], icon: '🥂' },
-                { keys: ['farmacia', 'medico', 'dottore', 'visita', 'dentista', 'salute', 'clinica', 'logopedista', 'medicina'], icon: '🩺' },
-                { keys: ['sale', 'grotta'], icon: '🧂' },
-                { keys: ['auto', 'macchina', 'benzina', 'carburante', 'diesel', 'assicurazione', 'bollo', 'parcheggio', 'meccanico'], icon: '⛽' },
-                { keys: ['stipendio', 'entrata', 'bonifico', 'incasso', 'pensione', 'bonus', 'regalo'], icon: '💰' },
-                { keys: ['abbigliamento', 'vestiti', 'scarpe', 'shopping', 'moda'], icon: '👕' },
-                { keys: ['viaggio', 'vacanza', 'hotel', 'volo', 'treno', 'aereo'], icon: '✈️' },
-                { keys: ['bambini', 'scuola', 'asilo', 'libri', 'giochi'], icon: '🎒' },
-                { keys: ['animale', 'cane', 'gatto', 'veterinario', 'crocchette'], icon: '🐾' }
-            ];
-            for (const rule of rules) {
-                if (rule.keys.some(k => lower.includes(k))) {
-                    return rule.icon;
-                }
-            }
-            return '✨';
-        }
-
-        // Calcolo disponibilità totale ed entrate/uscite del mese corrente
-        function computeSummary() {
-            const currentMonth = getCurrentMonthKey();
-            let totalIncome = 0;
-            let totalExpense = 0;
-            let monthIncome = 0;
-            let monthExpense = 0;
-            let monthIncomeCount = 0;
-            let monthExpenseCount = 0;
-
-            for (const tx of state.transactions) {
-                const amt = Number(tx.amount) || 0;
-                const isCurMonth = String(tx.date || '').startsWith(currentMonth);
-                if (tx.type === 'income') {
-                    totalIncome += amt;
-                    if (isCurMonth) {
-                        monthIncome += amt;
-                        monthIncomeCount++;
-                    }
-                } else {
-                    totalExpense += amt;
-                    if (isCurMonth) {
-                        monthExpense += amt;
-                        monthExpenseCount++;
-                    }
-                }
-            }
-
-            return {
-                available: (Number(state.initialBalance) || 0) + totalIncome - totalExpense,
-                monthIncome,
-                monthExpense,
-                monthIncomeCount,
-                monthExpenseCount
-            };
-        }
-
-        // Aggiorna la Gold Card e i riquadri Entrate/Uscite
-        function renderCardAndSummary() {
-            const summary = computeSummary();
-            const availEl = document.getElementById('available-balance-display');
-            const initEl = document.getElementById('initial-balance-display');
-            const mIncEl = document.getElementById('month-income-display');
-            const mIncCntEl = document.getElementById('month-income-count');
-            const mExpEl = document.getElementById('month-expense-display');
-            const mExpCntEl = document.getElementById('month-expense-count');
-
-            if (availEl) availEl.textContent = formatEuro(summary.available);
-            if (initEl) initEl.textContent = formatEuro(state.initialBalance);
-            if (mIncEl) mIncEl.textContent = formatEuro(summary.monthIncome);
-            if (mIncCntEl) {
-                mIncCntEl.textContent = `${summary.monthIncomeCount} ${summary.monthIncomeCount === 1 ? 'entrata' : 'entrate'} nel mese`;
-            }
-            if (mExpEl) mExpEl.textContent = formatEuro(summary.monthExpense);
-            if (mExpCntEl) {
-                mExpCntEl.textContent = `${summary.monthExpenseCount} ${summary.monthExpenseCount === 1 ? 'uscita' : 'uscite'} nel mese`;
-            }
-        }
-
-        // Renderizza i Comandi Rapidi (quadrati ancora più piccoli, futuristici 3D, con scritte centrali grandi)
-        function renderQuickCommands() {
-            const grid = document.getElementById('quick-commands-grid');
-            const badge = document.getElementById('quick-cat-count');
-            if (!grid) return;
-
-            if (badge) badge.textContent = String(state.categories.length);
-
-            if (state.categories.length === 0) {
-                grid.innerHTML = `
-                    <div class="col-span-full text-center py-6 text-xs text-cyan-200/80 bg-slate-900/70 rounded-2xl border border-dashed border-cyan-500/35">
-                        Nessuna categoria rapida presente. Clicca su <strong>+ Categoria</strong> per aggiungerne una.
-                    </div>
-                `;
-                return;
-            }
-
-            const cardThemes = [
-                { card: 'bg-gradient-to-b from-amber-500/30 via-slate-900/95 to-slate-950 border-amber-400/55', depth: '#b45309', glow: 'rgba(251, 191, 36, 0.35)', divider: 'border-amber-400/30', title: 'text-amber-100' },
-                { card: 'bg-gradient-to-b from-cyan-500/30 via-slate-900/95 to-slate-950 border-cyan-400/55', depth: '#0369a1', glow: 'rgba(34, 211, 238, 0.35)', divider: 'border-cyan-400/30', title: 'text-cyan-100' },
-                { card: 'bg-gradient-to-b from-fuchsia-500/30 via-slate-900/95 to-slate-950 border-fuchsia-400/55', depth: '#a21caf', glow: 'rgba(232, 121, 249, 0.35)', divider: 'border-fuchsia-400/30', title: 'text-fuchsia-100' },
-                { card: 'bg-gradient-to-b from-rose-500/30 via-slate-900/95 to-slate-950 border-rose-400/55', depth: '#be123c', glow: 'rgba(251, 113, 133, 0.35)', divider: 'border-rose-400/30', title: 'text-rose-100' },
-                { card: 'bg-gradient-to-b from-teal-500/30 via-slate-900/95 to-slate-950 border-teal-400/55', depth: '#0f766e', glow: 'rgba(45, 212, 191, 0.35)', divider: 'border-teal-400/30', title: 'text-teal-100' },
-                { card: 'bg-gradient-to-b from-orange-500/30 via-slate-900/95 to-slate-950 border-orange-400/55', depth: '#c2410c', glow: 'rgba(251, 146, 60, 0.35)', divider: 'border-orange-400/30', title: 'text-orange-100' },
-                { card: 'bg-gradient-to-b from-indigo-500/30 via-slate-900/95 to-slate-950 border-indigo-400/55', depth: '#4338ca', glow: 'rgba(129, 140, 248, 0.35)', divider: 'border-indigo-400/30', title: 'text-indigo-100' },
-                { card: 'bg-gradient-to-b from-lime-500/30 via-slate-900/95 to-slate-950 border-lime-400/55', depth: '#4d7c0f', glow: 'rgba(163, 230, 53, 0.35)', divider: 'border-lime-400/30', title: 'text-lime-100' }
-            ];
-
-            grid.innerHTML = state.categories.map((cat, idx) => {
-                const isIncome = cat.type === 'income';
-                const theme = isIncome
-                    ? { card: 'bg-gradient-to-b from-emerald-500/35 via-slate-900/95 to-slate-950 border-emerald-400/60', depth: '#047857', glow: 'rgba(52, 211, 153, 0.38)', divider: 'border-emerald-400/30', title: 'text-emerald-100' }
-                    : cardThemes[idx % cardThemes.length];
-                const signBadgeClass = isIncome
-                    ? 'bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 shadow-[0_2px_0_#065f46]'
-                    : 'bg-gradient-to-b from-rose-400 to-rose-600 text-white shadow-[0_2px_0_#9f1239]';
-                const signSymbol = isIncome ? '+' : '−';
-                const isFirst = idx === 0;
-                const isLast = idx === state.categories.length - 1;
-
-                return `
-                    <div style="--btn-depth: ${theme.depth}; --btn-glow: ${theme.glow};" class="keycap-3d ${theme.card} aspect-square p-1 sm:p-1.5 flex flex-col justify-between overflow-hidden select-none">
-                        <button
-                            type="button"
-                            data-quick-cat-id="${cat.id}"
-                            class="quick-cat-trigger w-full flex-1 min-h-0 flex flex-col items-center justify-center text-center gap-0.5 px-0.5"
-                        >
-                            <div class="flex items-center justify-center gap-0.5">
-                                <span class="text-sm sm:text-base leading-none">${cat.icon}</span>
-                                <span class="w-3.5 h-3.5 rounded-full text-[9px] font-black flex items-center justify-center shrink-0 ${signBadgeClass}">
-                                    ${signSymbol}
-                                </span>
-                            </div>
-                            <span class="w-full font-extrabold text-[11px] sm:text-xs ${theme.title} leading-[1.08] tracking-tight line-clamp-2 text-center">
-                                ${escapeHtml(cat.name)}
-                            </span>
-                        </button>
-
-                        <div class="w-full flex items-center justify-between gap-0.5 pt-0.5 border-t ${theme.divider} shrink-0">
-                            <div class="flex items-center gap-0.5">
-                                <button
-                                    type="button"
-                                    data-move-dir="up"
-                                    data-cat-idx="${idx}"
-                                    ${isFirst ? 'disabled' : ''}
-                                    class="move-cat-btn w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-slate-800 border border-white/20 active:translate-y-[1px] text-[8px] font-black text-cyan-200 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center"
-                                    title="Sposta su"
-                                >
-                                    ↑
-                                </button>
-                                <button
-                                    type="button"
-                                    data-move-dir="down"
-                                    data-cat-idx="${idx}"
-                                    ${isLast ? 'disabled' : ''}
-                                    class="move-cat-btn w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-slate-800 border border-white/20 active:translate-y-[1px] text-[8px] font-black text-cyan-200 hover:bg-slate-700 disabled:opacity-30 disabled:pointer-events-none flex items-center justify-center"
-                                    title="Sposta giù"
-                                >
-                                    ↓
-                                </button>
-                            </div>
-
-                            <button
-                                type="button"
-                                data-delete-cat-id="${cat.id}"
-                                title="Elimina categoria"
-                                aria-label="Elimina categoria"
-                                class="delete-cat-btn w-3.5 h-3.5 sm:w-4 sm:h-4 rounded bg-rose-950/90 text-rose-300 border border-rose-500/40 active:translate-y-[1px] text-[8px] font-black hover:bg-rose-600 hover:text-white transition flex items-center justify-center"
-                            >
-                                ✕
-                            </button>
-                        </div>
-                    </div>
-                `;
-            }).join('');
-
-            // Associa click apertura comando rapido (con importo sempre azzerato)
-            grid.querySelectorAll('.quick-cat-trigger').forEach(btn => {
-                btn.addEventListener('click', () => {
-                    const catId = btn.getAttribute('data-quick-cat-id');
-                    const found = state.categories.find(c => c.id === catId);
-                    if (found) {
-                        openMovementModal({
-                            type: found.type || 'expense',
-                            category: found.name,
-                            resetAmount: true
-                        });
-                    }
-                });
-            });
-
-            // Associa riordino ↑ / ↓
-            grid.querySelectorAll('.move-cat-btn').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    e.stopPropagation();
-                    const idx = Number(btn.getAttribute('data-cat-idx'));
-                    const dir = btn.getAttribute('data-move-dir');
-                    const targetIdx = dir === 'up' ? idx - 1 : idx + 1;
-                    if (targetIdx < 0 || targetIdx >= state.categories.length) return;
-
-                    const copy = state.categories.slice();
-                    const temp = copy[idx];
-                    copy[idx] = copy[targetIdx];
-                    copy[targetIdx] = temp;
-                    state.categories = copy;
-
-                    renderQuickCommands();
-                    populateCategorySelect();
-                    await pushStateToCloud();
-                });
-            });
-
-            // Associa eliminazione categoria rapida
-            grid.querySelectorAll('.delete-cat-btn').forEach(btn => {
-                btn.addEventListener('click', async (e) => {
-                    e.stopPropagation();
-                    const catId = btn.getAttribute('data-delete-cat-id');
-                    state.categories = state.categories.filter(c => c.id !== catId);
-                    renderQuickCommands();
-                    populateCategorySelect();
-                    await pushStateToCloud();
-                    showToast('Categoria eliminata');
-                });
-            });
-        }
-
-        // Escape HTML per evitare XSS
         function escapeHtml(str) {
             return String(str || '')
                 .replace(/&/g, '&amp;')
@@ -1242,165 +667,534 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Raggruppa le operazioni per categoria in base al tipo selezionato (USC o ENT)
-        function groupTransactionsByCategory(type) {
-            const map = new Map();
-            for (const tx of state.transactions) {
-                if (tx.type !== type) continue;
-                const catName = String(tx.category || 'Altro').trim() || 'Altro';
-                if (!map.has(catName)) {
-                    const matchedCat = state.categories.find(c => c.name.toLowerCase() === catName.toLowerCase());
-                    map.set(catName, {
-                        name: catName,
-                        icon: matchedCat ? matchedCat.icon : suggestIconForCategoryName(catName),
-                        total: 0,
-                        items: []
-                    });
-                }
-                const entry = map.get(catName);
-                entry.total += Number(tx.amount) || 0;
-                entry.items.push(tx);
-            }
-
-            return Array.from(map.values()).sort((a, b) => b.total - a.total);
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            const txt = document.getElementById('toast-text');
+            if (!box || !txt) return;
+            txt.textContent = msg;
+            box.classList.remove('opacity-0', 'translate-y-2');
+            box.classList.add('opacity-100', 'translate-y-0');
+            clearTimeout(showToast._t);
+            showToast._t = setTimeout(() => {
+                box.classList.remove('opacity-100', 'translate-y-0');
+                box.classList.add('opacity-0', 'translate-y-2');
+            }, 2200);
         }
 
-        // Renderizza il diagramma a torta SVG nella seconda pagina
-        function renderCategoryPieChart(groups, total) {
-            const container = document.getElementById('pie-chart-container');
-            const totalLabel = document.getElementById('pie-total-label');
-            const isIncome = activeCategoryFilterType === 'income';
+        function getRoomCode() {
+            const input = document.getElementById('cloud-room-input');
+            const raw = input ? input.value : 'andrea-mariella';
+            const clean = String(raw || 'andrea-mariella')
+                .trim()
+                .toLowerCase()
+                .replace(/[^a-z0-9_-]+/g, '-')
+                .replace(/^-+|-+$/g, '') || 'andrea-mariella';
+            if (input && input.value !== clean) input.value = clean;
+            return clean;
+        }
 
-            if (totalLabel) {
-                totalLabel.textContent = `Totale: ${formatEuro(total)}`;
-                totalLabel.className = `text-xs sm:text-sm font-extrabold tabular-nums ${isIncome ? 'text-emerald-400 drop-shadow-[0_0_6px_rgba(52,211,153,0.4)]' : 'text-rose-400 drop-shadow-[0_0_6px_rgba(251,113,133,0.4)]'}`;
+        function ensureBomboleCategory(cats) {
+            const list = Array.isArray(cats) ? cats.filter(c => c && c.name) : [];
+            const exists = list.some(c => String(c.name).trim().toLowerCase() === 'bombole');
+            if (!exists) {
+                list.push({ name: 'Bombole', icon: '🏷️', type: 'expense', accent: 'amber' });
+            }
+            return list;
+        }
+
+        function normalizeState(raw) {
+            if (!raw || typeof raw !== 'object') {
+                return {
+                    initialBalance: 800,
+                    categories: DEFAULT_CATEGORIES.map(c => ({ ...c })),
+                    transactions: [],
+                    updatedAt: 0
+                };
+            }
+            const cats = ensureBomboleCategory(
+                Array.isArray(raw.categories) && raw.categories.length > 0
+                    ? raw.categories.map((c, i) => ({
+                        name: String(c.name || `Cat ${i + 1}`).trim(),
+                        icon: String(c.icon || '✨').trim() || '✨',
+                        type: c.type === 'income' ? 'income' : 'expense',
+                        accent: String(c.accent || (c.type === 'income' ? 'emerald' : 'cyan'))
+                    }))
+                    : DEFAULT_CATEGORIES.map(c => ({ ...c }))
+            );
+            const txs = Array.isArray(raw.transactions)
+                ? raw.transactions
+                    .filter(t => t && typeof t === 'object' && Number.isFinite(Number(t.amount)))
+                    .map((t, i) => ({
+                        id: String(t.id || `tx-${i}-${Date.now()}`),
+                        type: t.type === 'income' ? 'income' : 'expense',
+                        category: String(t.category || 'Spesa').trim() || 'Spesa',
+                        amount: Math.abs(Number(t.amount)),
+                        date: String(t.date || getTodayISO()),
+                        note: String(t.note || '').trim()
+                    }))
+                : [];
+            return {
+                initialBalance: Number.isFinite(Number(raw.initialBalance)) ? Number(raw.initialBalance) : 800,
+                categories: cats,
+                transactions: txs,
+                updatedAt: Number(raw.updatedAt) || 0
+            };
+        }
+
+        function saveLocalState() {
+            try {
+                localStorage.setItem(STORAGE_PREFIX + getRoomCode(), JSON.stringify(state));
+            } catch (_) {}
+        }
+
+        function loadLocalState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_PREFIX + getRoomCode());
+                return normalizeState(raw ? JSON.parse(raw) : null);
+            } catch (_) {
+                return normalizeState(null);
+            }
+        }
+
+        function getCustomRtdbUrl() {
+            try {
+                return (localStorage.getItem(RTDB_PREF_KEY) || '').trim().replace(/\/+$/, '');
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function updateCloudStatus(mode, text) {
+            const dot = document.getElementById('cloud-status-dot');
+            const label = document.getElementById('cloud-status-text');
+            if (label && text) label.textContent = text;
+            if (!dot) return;
+            dot.className = 'w-2.5 h-2.5 rounded-full shrink-0 ';
+            if (mode === 'error') {
+                dot.className += 'bg-rose-500 shadow-[0_0_8px_rgba(244,63,94,0.9)]';
+            } else {
+                dot.className += 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]';
+            }
+        }
+
+        async function pushStateToCloud() {
+            state.updatedAt = Date.now();
+            saveLocalState();
+            const room = getRoomCode();
+            const rtdb = getCustomRtdbUrl();
+            if (!rtdb) {
+                updateCloudStatus('live', `Live • ${room}`);
+                return;
+            }
+            try {
+                const res = await fetch(`${rtdb}/rooms/${encodeURIComponent(room)}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state)
+                });
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                updateCloudStatus('live', `Live • ${room}`);
+            } catch (_) {
+                updateCloudStatus('error', `Offline • ${room}`);
+            }
+        }
+
+        async function pullCloudOnce() {
+            const room = getRoomCode();
+            const rtdb = getCustomRtdbUrl();
+            if (!rtdb) {
+                updateCloudStatus('live', `Live • ${room}`);
+                return;
+            }
+            try {
+                const res = await fetch(`${rtdb}/rooms/${encodeURIComponent(room)}.json`);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (data && typeof data === 'object') {
+                    const remote = normalizeState(data);
+                    if (remote.updatedAt > (Number(state.updatedAt) || 0)) {
+                        state = remote;
+                        saveLocalState();
+                        renderAll();
+                    }
+                }
+                updateCloudStatus('live', `Live • ${room}`);
+            } catch (_) {
+                updateCloudStatus('error', `Offline • ${room}`);
+            }
+        }
+
+        function initCloudSync() {
+            if (syncIntervalId) clearInterval(syncIntervalId);
+            const room = getRoomCode();
+            const rtdb = getCustomRtdbUrl();
+            updateCloudStatus('live', `Live • ${room}`);
+            if (!rtdb) return;
+            pullCloudOnce();
+            syncIntervalId = setInterval(pullCloudOnce, 4000);
+        }
+
+        function computeSummary() {
+            const now = new Date();
+            const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            let totalInc = 0;
+            let totalExp = 0;
+            let monthInc = 0;
+            let monthExp = 0;
+            let incCount = 0;
+            let expCount = 0;
+
+            for (const tx of state.transactions) {
+                const amt = Number(tx.amount) || 0;
+                const sameMonth = String(tx.date || '').startsWith(curYM);
+                if (tx.type === 'income') {
+                    totalInc += amt;
+                    if (sameMonth) {
+                        monthInc += amt;
+                        incCount += 1;
+                    }
+                } else {
+                    totalExp += amt;
+                    if (sameMonth) {
+                        monthExp += amt;
+                        expCount += 1;
+                    }
+                }
             }
 
-            if (!container) return;
+            return {
+                available: (Number(state.initialBalance) || 0) + totalInc - totalExp,
+                monthInc,
+                monthExp,
+                incCount,
+                expCount
+            };
+        }
 
-            if (!groups.length || total <= 0) {
-                container.innerHTML = `
-                    <div class="w-full py-6 text-center text-xs text-sky-200/70">
-                        Nessuna ${isIncome ? 'entrata' : 'uscita'} registrata da mostrare nel diagramma.
+        function renderCardAndSummary() {
+            const s = computeSummary();
+            document.getElementById('available-balance-display').textContent = formatEuro(s.available);
+            document.getElementById('initial-balance-display').textContent = formatEuro(state.initialBalance);
+            document.getElementById('month-income-display').textContent = formatEuro(s.monthInc);
+            document.getElementById('month-expense-display').textContent = formatEuro(s.monthExp);
+            document.getElementById('month-income-count').textContent = `${s.incCount} ${s.incCount === 1 ? 'entrata' : 'entrate'} nel mese`;
+            document.getElementById('month-expense-count').textContent = `${s.expCount} ${s.expCount === 1 ? 'uscita' : 'uscite'} nel mese`;
+            document.getElementById('quick-cat-count').textContent = String(state.categories.length);
+        }
+
+        function getTileNeonTokens(accent, type) {
+            const key = accent || (type === 'income' ? 'emerald' : 'cyan');
+            switch (key) {
+                case 'amber':
+                    return { top: 'rgba(120, 63, 14, 0.55)', border: 'rgba(245, 158, 11, 0.65)', glow: 'rgba(245, 158, 11, 0.25)' };
+                case 'violet':
+                    return { top: 'rgba(88, 28, 135, 0.55)', border: 'rgba(192, 132, 252, 0.65)', glow: 'rgba(192, 132, 252, 0.25)' };
+                case 'rose':
+                    return { top: 'rgba(136, 19, 55, 0.55)', border: 'rgba(244, 63, 94, 0.65)', glow: 'rgba(244, 63, 94, 0.25)' };
+                case 'teal':
+                    return { top: 'rgba(17, 94, 89, 0.55)', border: 'rgba(45, 212, 191, 0.65)', glow: 'rgba(45, 212, 191, 0.25)' };
+                case 'indigo':
+                    return { top: 'rgba(55, 48, 163, 0.55)', border: 'rgba(129, 140, 248, 0.65)', glow: 'rgba(129, 140, 248, 0.25)' };
+                case 'lime':
+                    return { top: 'rgba(63, 98, 18, 0.55)', border: 'rgba(163, 230, 53, 0.65)', glow: 'rgba(163, 230, 53, 0.25)' };
+                case 'emerald':
+                    return { top: 'rgba(6, 95, 70, 0.6)', border: 'rgba(52, 211, 153, 0.7)', glow: 'rgba(52, 211, 153, 0.28)' };
+                default:
+                    return { top: 'rgba(14, 116, 144, 0.55)', border: 'rgba(56, 189, 248, 0.65)', glow: 'rgba(56, 189, 248, 0.25)' };
+            }
+        }
+
+        function renderQuickCommands() {
+            const grid = document.getElementById('quick-commands-grid');
+            if (!grid) return;
+
+            grid.innerHTML = state.categories.map((cat, idx) => {
+                const tok = getTileNeonTokens(cat.accent, cat.type);
+                const isInc = cat.type === 'income';
+                const badgeCls = isInc ? 'bg-emerald-400 text-slate-950' : 'bg-rose-500 text-white';
+                const badgeSym = isInc ? '+' : '−';
+                const canUp = idx > 0;
+                const canDown = idx < state.categories.length - 1;
+
+                return `
+                    <div
+                        data-cat-idx="${idx}"
+                        style="--tile-top: ${tok.top}; --tile-border: ${tok.border}; --tile-glow: ${tok.glow};"
+                        class="quick-key-tile neon-tile aspect-square rounded-2xl p-1.5 sm:p-2 flex flex-col justify-between cursor-pointer select-none"
+                    >
+                        <div class="h-1"></div>
+
+                        <div class="flex-1 flex flex-col items-center justify-center text-center px-0.5 min-h-0">
+                            <div class="inline-flex items-center justify-center gap-1 mb-1">
+                                <span class="text-base sm:text-lg leading-none">${escapeHtml(cat.icon)}</span>
+                                <span class="w-3.5 h-3.5 rounded-full ${badgeCls} text-[9px] font-black flex items-center justify-center leading-none">${badgeSym}</span>
+                            </div>
+                            <span class="text-[10px] sm:text-xs font-bold text-slate-100 leading-tight line-clamp-2 break-words">
+                                ${escapeHtml(cat.name)}
+                            </span>
+                        </div>
+
+                        <div class="flex items-center justify-between gap-1 pt-0.5">
+                            <div class="flex items-center gap-1">
+                                <button type="button" data-move-idx="${idx}" data-dir="-1" ${!canUp ? 'disabled' : ''} class="move-cat-btn w-4 h-4 rounded bg-white/10 hover:bg-white/20 disabled:opacity-25 text-[9px] text-slate-200 font-bold flex items-center justify-center">↑</button>
+                                <button type="button" data-move-idx="${idx}" data-dir="1" ${!canDown ? 'disabled' : ''} class="move-cat-btn w-4 h-4 rounded bg-white/10 hover:bg-white/20 disabled:opacity-25 text-[9px] text-slate-200 font-bold flex items-center justify-center">↓</button>
+                            </div>
+                            <button type="button" data-del-idx="${idx}" class="del-cat-btn w-4 h-4 rounded bg-rose-500/20 border border-rose-500/40 hover:bg-rose-600 text-rose-300 hover:text-white text-[9px] font-bold flex items-center justify-center">✕</button>
+                        </div>
                     </div>
                 `;
+            }).join('');
+
+            grid.querySelectorAll('.quick-key-tile').forEach(tile => {
+                tile.addEventListener('click', () => {
+                    const idx = Number(tile.getAttribute('data-cat-idx'));
+                    const cat = state.categories[idx];
+                    if (cat) openMovementModal({ type: cat.type, category: cat.name });
+                });
+            });
+
+            grid.querySelectorAll('.move-cat-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-move-idx'));
+                    const dir = Number(btn.getAttribute('data-dir'));
+                    const target = idx + dir;
+                    if (idx < 0 || target < 0 || target >= state.categories.length) return;
+                    const copy = state.categories.slice();
+                    const [moved] = copy.splice(idx, 1);
+                    copy.splice(target, 0, moved);
+                    state.categories = copy;
+                    renderQuickCommands();
+                    populateCategorySelect();
+                    await pushStateToCloud();
+                });
+            });
+
+            grid.querySelectorAll('.del-cat-btn').forEach(btn => {
+                btn.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    const idx = Number(btn.getAttribute('data-del-idx'));
+                    const removed = state.categories[idx];
+                    if (!removed) return;
+                    state.categories = state.categories.filter((_, i) => i !== idx);
+                    renderAll();
+                    await pushStateToCloud();
+                    showToast(`Rimossa "${removed.name}"`);
+                });
+            });
+        }
+
+        // Diagramma a ciambella (donut chart) con percentuali a destra come nella foto
+        function renderPieChart(groups, totalAmount) {
+            const container = document.getElementById('pie-chart-container');
+            const totalLabel = document.getElementById('pie-total-label');
+            if (!container) return;
+
+            if (totalLabel) {
+                totalLabel.textContent = `Totale: ${formatEuro(totalAmount)}`;
+                totalLabel.className = `text-xs sm:text-sm font-extrabold tabular-nums ${
+                    activeCategoryFilterType === 'income' ? 'text-emerald-400' : 'text-rose-400'
+                }`;
+            }
+
+            const activeGroups = groups.filter(g => g.total > 0);
+            if (totalAmount <= 0 || activeGroups.length === 0) {
+                container.innerHTML = `<p class="text-xs text-slate-400 py-2">Nessun importo registrato per questo filtro.</p>`;
                 return;
             }
 
-            const palette = isIncome
-                ? ['#10b981', '#34d399', '#2dd4bf', '#38bdf8', '#a3e635', '#4ade80']
-                : ['#f43f5e', '#fb7185', '#f59e0b', '#38bdf8', '#e879f9', '#fb923c'];
+            const palette = ['#f43f5e', '#fb7185', '#f59e0b', '#22d3ee', '#a78bfa', '#34d399', '#38bdf8'];
+            let acc = 0;
+            const stops = activeGroups.map((g, i) => {
+                const start = acc;
+                const pct = (g.total / totalAmount) * 100;
+                acc += pct;
+                const color = palette[i % palette.length];
+                return `${color} ${start.toFixed(2)}% ${acc.toFixed(2)}%`;
+            });
 
-            const radius = 54;
-            const circumference = 2 * Math.PI * radius;
-            let offsetAcc = 0;
-
-            const circlesSvg = groups.map((g, idx) => {
-                const pct = g.total / total;
-                const dash = pct * circumference;
-                const color = palette[idx % palette.length];
-                const circle = `
-                    <circle
-                        cx="68" cy="68" r="${radius}"
-                        fill="transparent"
-                        stroke="${color}"
-                        stroke-width="22"
-                        stroke-dasharray="${dash.toFixed(2)} ${circumference.toFixed(2)}"
-                        stroke-dashoffset="${(-offsetAcc).toFixed(2)}"
-                        transform="rotate(-90 68 68)"
-                    />
-                `;
-                offsetAcc += dash;
-                return circle;
-            }).join('');
-
-            const legendHtml = groups.map((g, idx) => {
-                const color = palette[idx % palette.length];
-                const pctText = ((g.total / total) * 100).toFixed(1).replace('.', ',');
+            const legendHtml = activeGroups.map((g, i) => {
+                const color = palette[i % palette.length];
+                const pct = ((g.total / totalAmount) * 100).toFixed(1).replace('.', ',');
                 return `
-                    <div class="flex items-center justify-between gap-3 text-xs bg-slate-900/70 border border-white/10 rounded-xl px-2.5 py-1.5">
-                        <span class="flex items-center gap-2 min-w-0">
-                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}; box-shadow: 0 0 8px ${color};"></span>
-                            <span class="font-bold text-slate-100 truncate">${g.icon} ${escapeHtml(g.name)}</span>
-                        </span>
-                        <span class="font-extrabold text-cyan-200 tabular-nums shrink-0">${pctText}%</span>
+                    <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-white/5 rounded-xl px-3 py-2 text-xs">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${color}"></span>
+                            <span class="font-bold text-slate-100 truncate">${escapeHtml(g.icon)} ${escapeHtml(g.name)}</span>
+                        </div>
+                        <span class="font-extrabold text-cyan-200 tabular-nums shrink-0">${pct}%</span>
                     </div>
                 `;
             }).join('');
 
             container.innerHTML = `
-                <svg width="136" height="136" viewBox="0 0 136 136" class="shrink-0 drop-shadow-[0_0_12px_rgba(56,189,248,0.28)]">
-                    <circle cx="68" cy="68" r="${radius}" fill="transparent" stroke="#1e293b" stroke-width="22" />
-                    ${circlesSvg}
-                </svg>
-                <div class="flex-1 w-full space-y-1.5">
-                    ${legendHtml}
+                <div class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full shrink-0 flex items-center justify-center shadow-lg" style="background: conic-gradient(${stops.join(', ')});">
+                    <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#090f1d] border border-white/10"></div>
+                </div>
+                <div class="flex-1 w-full space-y-1.5">${legendHtml}</div>
+            `;
+        }
+
+        // Diagrammi Mensili: permette di vedere per singolo mese quanto si è speso o è entrato
+        function renderMonthlyCharts() {
+            const yearSel = document.getElementById('monthly-chart-year-select');
+            const container = document.getElementById('monthly-charts-container');
+            if (!yearSel || !container) return;
+
+            const currentYear = String(new Date().getFullYear());
+            const yearsSet = new Set([currentYear]);
+            for (const tx of state.transactions) {
+                const d = String(tx.date || '');
+                if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+                    yearsSet.add(d.slice(0, 4));
+                }
+            }
+            const sortedYears = Array.from(yearsSet).sort().reverse();
+            if (!sortedYears.includes(selectedChartYear)) {
+                selectedChartYear = sortedYears[0] || currentYear;
+            }
+            yearSel.innerHTML = sortedYears.map(y => `<option value="${y}">${y}</option>`).join('');
+            yearSel.value = selectedChartYear;
+
+            const monthlyData = MONTH_LABELS.map((label, idx) => {
+                const ym = `${selectedChartYear}-${String(idx + 1).padStart(2, '0')}`;
+                let income = 0;
+                let expense = 0;
+                for (const tx of state.transactions) {
+                    if (String(tx.date || '').startsWith(ym)) {
+                        const amt = Number(tx.amount) || 0;
+                        if (tx.type === 'income') income += amt;
+                        else expense += amt;
+                    }
+                }
+                return { label, ym, income, expense, net: income - expense };
+            });
+
+            const maxVal = Math.max(1, ...monthlyData.map(m => Math.max(m.income, m.expense)));
+            const activeMonths = monthlyData.filter(m => m.income > 0 || m.expense > 0);
+
+            const barsHtml = monthlyData.map(m => {
+                const incPct = m.income > 0 ? Math.max(6, Math.round((m.income / maxVal) * 100)) : 0;
+                const expPct = m.expense > 0 ? Math.max(6, Math.round((m.expense / maxVal) * 100)) : 0;
+                return `
+                    <div class="flex flex-col items-center gap-1 min-w-0">
+                        <div class="w-full h-24 sm:h-28 bg-slate-900/90 border border-white/5 rounded-xl p-1 flex items-end justify-center gap-1">
+                            <div title="Entrate ${m.label}: ${formatEuro(m.income)}" class="w-2.5 sm:w-3 rounded-t bg-gradient-to-t from-emerald-600 to-emerald-400 transition-all" style="height: ${incPct}%"></div>
+                            <div title="Uscite ${m.label}: ${formatEuro(m.expense)}" class="w-2.5 sm:w-3 rounded-t bg-gradient-to-t from-rose-600 to-rose-400 transition-all" style="height: ${expPct}%"></div>
+                        </div>
+                        <span class="text-[10px] font-bold text-slate-300">${m.label}</span>
+                    </div>
+                `;
+            }).join('');
+
+            const breakdownRowsHtml = activeMonths.length > 0
+                ? activeMonths.slice().reverse().map(m => `
+                    <div class="flex items-center justify-between gap-2 bg-slate-900/90 border border-white/10 rounded-xl px-3 py-2 text-xs">
+                        <span class="font-extrabold text-cyan-200">${m.label} ${selectedChartYear}</span>
+                        <div class="flex items-center gap-3 tabular-nums">
+                            <span class="font-bold text-emerald-400">+${formatEuro(m.income)}</span>
+                            <span class="font-bold text-rose-400">−${formatEuro(m.expense)}</span>
+                        </div>
+                    </div>
+                `).join('')
+                : `<p class="text-xs text-slate-400">Nessun movimento registrato nell'anno ${selectedChartYear}.</p>`;
+
+            container.innerHTML = `
+                <div class="flex items-center gap-4 text-[11px] font-bold">
+                    <span class="inline-flex items-center gap-1.5 text-emerald-300"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-400"></span>Entrate (+)</span>
+                    <span class="inline-flex items-center gap-1.5 text-rose-300"><span class="w-2.5 h-2.5 rounded-sm bg-rose-500"></span>Uscite (−)</span>
+                </div>
+                <div class="grid grid-cols-6 sm:grid-cols-12 gap-1.5">
+                    ${barsHtml}
+                </div>
+                <div class="space-y-1.5 pt-1">
+                    ${breakdownRowsHtml}
                 </div>
             `;
         }
 
-        // Renderizza l'elenco unico espandibile con linea orizzontale, info extra 3D e totale a destra
-        function renderCategoriesAccordion() {
+        function renderCategoriesPage() {
+            const kpiStrip = document.getElementById('category-kpis-strip');
+            const badge = document.getElementById('categories-tx-badge');
             const listEl = document.getElementById('categories-accordion-list');
-            const kpiEl = document.getElementById('category-kpis-strip');
-            const badgeEl = document.getElementById('categories-tx-badge');
+
+            const filteredTx = state.transactions.filter(t => t.type === activeCategoryFilterType);
+            const totalFiltered = filteredTx.reduce((s, t) => s + (Number(t.amount) || 0), 0);
+            const avgVal = filteredTx.length > 0 ? totalFiltered / filteredTx.length : 0;
+
+            const map = new Map();
+            for (const tx of filteredTx) {
+                const catMeta = state.categories.find(c => c.name === tx.category);
+                if (!map.has(tx.category)) {
+                    map.set(tx.category, {
+                        name: tx.category,
+                        icon: catMeta ? catMeta.icon : '📌',
+                        total: 0,
+                        items: []
+                    });
+                }
+                const g = map.get(tx.category);
+                g.total += Number(tx.amount) || 0;
+                g.items.push(tx);
+            }
+
+            const groups = Array.from(map.values()).sort((a, b) => b.total - a.total);
+
+            if (badge) {
+                badge.textContent = `${filteredTx.length} ${filteredTx.length === 1 ? 'voce' : 'voci'} • ${groups.length} cat.`;
+            }
+
+            if (kpiStrip) {
+                kpiStrip.innerHTML = `
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-400">Categorie</p>
+                        <p class="text-sm sm:text-xl font-black text-cyan-300 tabular-nums mt-0.5">${groups.length}</p>
+                    </div>
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-400">Operazioni</p>
+                        <p class="text-sm sm:text-xl font-black text-amber-300 tabular-nums mt-0.5">${filteredTx.length}</p>
+                    </div>
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-2.5 sm:p-3">
+                        <p class="text-[9px] sm:text-[10px] font-bold uppercase text-slate-400">Media Voce</p>
+                        <p class="text-sm sm:text-xl font-black ${activeCategoryFilterType === 'income' ? 'text-emerald-400' : 'text-rose-400'} tabular-nums mt-0.5 truncate">${formatEuro(avgVal)}</p>
+                    </div>
+                `;
+            }
+
+            const expBtn = document.getElementById('filter-type-expense');
+            const incBtn = document.getElementById('filter-type-income');
+            if (expBtn && incBtn) {
+                if (activeCategoryFilterType === 'expense') {
+                    expBtn.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold tracking-wide bg-rose-600 text-white transition';
+                    incBtn.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition';
+                } else {
+                    incBtn.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold tracking-wide bg-emerald-500 text-slate-950 transition';
+                    expBtn.className = 'px-3.5 py-1 rounded-lg text-xs font-extrabold tracking-wide text-slate-300 hover:text-white transition';
+                }
+            }
+
+            renderPieChart(groups, totalFiltered);
+            renderMonthlyCharts();
+
             if (!listEl) return;
 
-            const isIncome = activeCategoryFilterType === 'income';
-            const groups = groupTransactionsByCategory(activeCategoryFilterType);
-            const grandTotal = groups.reduce((acc, g) => acc + g.total, 0);
-            const totalItemsCount = groups.reduce((acc, g) => acc + g.items.length, 0);
-            const avgPerTx = totalItemsCount > 0 ? grandTotal / totalItemsCount : 0;
-
-            if (badgeEl) {
-                badgeEl.textContent = `${totalItemsCount} ${totalItemsCount === 1 ? 'voce' : 'voci'} • ${groups.length} cat.`;
-            }
-
-            if (kpiEl) {
-                kpiEl.innerHTML = `
-                    <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-2.5 sm:p-3 shadow-inner">
-                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-300/75">Categorie</p>
-                        <p class="text-sm sm:text-lg font-extrabold text-cyan-200 tabular-nums mt-0.5">${groups.length}</p>
-                    </div>
-                    <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-2.5 sm:p-3 shadow-inner">
-                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-300/75">Operazioni</p>
-                        <p class="text-sm sm:text-lg font-extrabold text-amber-200 tabular-nums mt-0.5">${totalItemsCount}</p>
-                    </div>
-                    <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-2.5 sm:p-3 shadow-inner">
-                        <p class="text-[9px] sm:text-[10px] font-bold uppercase tracking-wider text-sky-300/75">Media Voce</p>
-                        <p class="text-sm sm:text-lg font-extrabold ${isIncome ? 'text-emerald-300' : 'text-rose-300'} tabular-nums mt-0.5 truncate">${formatEuro(avgPerTx)}</p>
-                    </div>
-                `;
-            }
-
-            renderCategoryPieChart(groups, grandTotal);
-
-            if (!groups.length) {
-                listEl.innerHTML = `
-                    <div class="text-center py-8 text-xs sm:text-sm text-sky-200/70 bg-slate-950/70 rounded-2xl border border-dashed border-cyan-500/30">
-                        Nessuna voce registrata per ${isIncome ? 'le entrate' : 'le uscite'}.
-                    </div>
-                `;
+            if (groups.length === 0) {
+                listEl.innerHTML = `<p class="text-xs text-slate-400 text-center py-3">Nessuna voce registrata per questa selezione.</p>`;
+                populateCompareSelectors();
+                renderCompareResult();
                 return;
             }
 
-            const barFillClass = isIncome
-                ? 'bg-gradient-to-r from-emerald-500 to-teal-300 shadow-[0_0_10px_rgba(52,211,153,0.5)]'
-                : 'bg-gradient-to-r from-rose-500 to-amber-400 shadow-[0_0_10px_rgba(251,113,133,0.5)]';
-            const barTrackClass = 'bg-slate-800/90 border border-white/10';
-            const totalColorClass = isIncome ? 'text-emerald-300' : 'text-rose-300';
-
             listEl.innerHTML = groups.map(group => {
-                const isOpen = expandedCategoryNames.has(group.name);
-                const pct = grandTotal > 0 ? (group.total / grandTotal) * 100 : 0;
-                const widthPct = grandTotal > 0 ? Math.max(4, Math.min(100, pct)) : 0;
-                const pctLabel = pct.toFixed(0) + '%';
+                const pct = totalFiltered > 0 ? Math.round((group.total / totalFiltered) * 100) : 0;
+                const isExpanded = expandedCategoryNames.has(group.name);
+                const amountColor = activeCategoryFilterType === 'income' ? 'text-emerald-400' : 'text-rose-400';
 
                 const itemsHtml = group.items
                     .slice()
                     .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
                     .map(tx => `
-                        <div class="flex items-center justify-between gap-2 py-2 px-3 bg-slate-900/95 rounded-xl border border-cyan-500/20">
+                        <div class="flex items-center justify-between gap-2 py-2 px-3 bg-slate-900/95 rounded-xl border border-white/10">
                             <div class="min-w-0">
                                 <p class="text-xs sm:text-sm font-extrabold text-white tabular-nums">
                                     ${formatEuro(tx.amount)}
@@ -1409,75 +1203,58 @@
                                 ${tx.note ? `<p class="text-[11px] text-slate-300 truncate mt-0.5">${escapeHtml(tx.note)}</p>` : ''}
                             </div>
                             <div class="flex items-center gap-1.5 shrink-0">
-                                <button
-                                    type="button"
-                                    data-edit-tx-id="${tx.id}"
-                                    style="--btn-depth: #1e293b;"
-                                    class="btn-3d edit-tx-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-cyan-200 border border-cyan-500/30 hover:bg-slate-700 transition"
-                                >
-                                    Modifica
-                                </button>
-                                <button
-                                    type="button"
-                                    data-del-tx-id="${tx.id}"
-                                    style="--btn-depth: #881337;"
-                                    class="btn-3d del-tx-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/40 hover:bg-rose-600 hover:text-white transition"
-                                >
-                                    Elimina
-                                </button>
+                                <button type="button" data-edit-tx-id="${tx.id}" class="edit-tx-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-slate-800 text-cyan-200 border border-cyan-500/30 hover:bg-slate-700">Modifica</button>
+                                <button type="button" data-del-tx-id="${tx.id}" class="del-tx-btn px-2.5 py-1 rounded-lg text-[11px] font-bold bg-rose-950 text-rose-300 border border-rose-500/40 hover:bg-rose-600 hover:text-white">Elimina</button>
                             </div>
                         </div>
                     `).join('');
 
                 return `
-                    <div style="border-bottom: 2px solid rgba(56, 189, 248, 0.28);" class="bg-slate-900/85 border border-cyan-500/25 rounded-2xl overflow-hidden shadow-[0_8px_18px_-10px_rgba(0,0,0,0.75)] transition">
+                    <div class="bg-slate-950/80 border border-white/10 rounded-2xl p-3 space-y-2">
                         <button
                             type="button"
                             data-toggle-cat="${escapeHtml(group.name)}"
-                            class="accordion-cat-btn w-full p-3 sm:p-4 flex items-center justify-between gap-2.5 text-left hover:bg-slate-800/70 transition"
+                            class="toggle-cat-btn w-full flex items-center gap-3 text-left"
                         >
-                            <div class="flex items-center gap-1.5 min-w-0 w-32 sm:w-44 shrink-0">
-                                <span class="text-[10px] text-cyan-400 font-extrabold">${isOpen ? '▼' : '▶'}</span>
-                                <span class="text-sm sm:text-base">${group.icon}</span>
+                            <div class="flex items-center gap-2 w-32 sm:w-44 shrink-0 min-w-0">
+                                <span class="text-cyan-400 text-[10px]">${isExpanded ? '▼' : '▶'}</span>
+                                <span class="text-base shrink-0">${escapeHtml(group.icon)}</span>
                                 <div class="min-w-0">
-                                    <p class="font-extrabold text-xs sm:text-sm text-white truncate">${escapeHtml(group.name)}</p>
-                                    <p class="text-[10px] text-sky-300/70 tabular-nums">${group.items.length} ${group.items.length === 1 ? 'voce' : 'voci'} • ${pctLabel}</p>
+                                    <p class="text-xs sm:text-sm font-extrabold text-white truncate">${escapeHtml(group.name)}</p>
+                                    <p class="text-[10px] text-slate-400">${group.items.length} ${group.items.length === 1 ? 'voce' : 'voci'} • ${pct}%</p>
                                 </div>
                             </div>
 
-                            <div class="flex-1 h-2.5 rounded-full overflow-hidden ${barTrackClass}">
-                                <div class="h-full rounded-full ${barFillClass} transition-all duration-300" style="width:${widthPct.toFixed(1)}%"></div>
+                            <div class="flex-1 h-2 bg-slate-900 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-rose-500 via-amber-400 to-cyan-400 rounded-full" style="width: ${Math.min(100, pct)}%"></div>
                             </div>
 
-                            <span class="text-xs sm:text-base font-extrabold tabular-nums shrink-0 ${totalColorClass}">
+                            <span class="text-xs sm:text-sm font-extrabold ${amountColor} tabular-nums shrink-0">
                                 ${formatEuro(group.total)}
                             </span>
                         </button>
 
-                        ${isOpen ? `<div class="px-3 pb-3 pt-2 space-y-2 border-t border-cyan-500/20 bg-slate-950/70">${itemsHtml}</div>` : ''}
+                        <div class="${isExpanded ? 'space-y-1.5 pt-2 border-t border-white/10' : 'hidden'}">
+                            ${itemsHtml}
+                        </div>
                     </div>
                 `;
             }).join('');
 
-            // Apertura/chiusura categoria al clic
-            listEl.querySelectorAll('.accordion-cat-btn').forEach(btn => {
+            listEl.querySelectorAll('.toggle-cat-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
-                    const catName = btn.getAttribute('data-toggle-cat');
-                    if (expandedCategoryNames.has(catName)) {
-                        expandedCategoryNames.delete(catName);
-                    } else {
-                        expandedCategoryNames.add(catName);
-                    }
-                    renderCategoriesAccordion();
+                    const name = btn.getAttribute('data-toggle-cat') || '';
+                    if (expandedCategoryNames.has(name)) expandedCategoryNames.delete(name);
+                    else expandedCategoryNames.add(name);
+                    renderCategoriesPage();
                 });
             });
 
-            // Modifica operazione
             listEl.querySelectorAll('.edit-tx-btn').forEach(btn => {
                 btn.addEventListener('click', (e) => {
                     e.stopPropagation();
-                    const txId = btn.getAttribute('data-edit-tx-id');
-                    const tx = state.transactions.find(item => item.id === txId);
+                    const id = btn.getAttribute('data-edit-tx-id');
+                    const tx = state.transactions.find(t => t.id === id);
                     if (tx) {
                         openMovementModal({
                             editId: tx.id,
@@ -1491,518 +1268,248 @@
                 });
             });
 
-            // Elimina singola operazione
             listEl.querySelectorAll('.del-tx-btn').forEach(btn => {
                 btn.addEventListener('click', async (e) => {
                     e.stopPropagation();
-                    const txId = btn.getAttribute('data-del-tx-id');
-                    state.transactions = state.transactions.filter(item => item.id !== txId);
+                    const id = btn.getAttribute('data-del-tx-id');
+                    state.transactions = state.transactions.filter(t => t.id !== id);
                     renderAll();
                     await pushStateToCloud();
-                    showToast('Operazione eliminata');
+                    showToast('Voce eliminata');
                 });
             });
+
+            populateCompareSelectors();
+            renderCompareResult();
         }
 
-        // Renderizza il pannello Confronto (Mese / Anno / Periodo) solo se aperto
-        function renderComparisonPanel() {
-            const bodyEl = document.getElementById('compare-collapsible-body');
-            const labelEl = document.getElementById('toggle-compare-label');
-            const arrowEl = document.getElementById('toggle-compare-arrow');
-            const toggleBtn = document.getElementById('toggle-compare-panel-btn');
-            const controlsEl = document.getElementById('compare-controls');
-            const resultEl = document.getElementById('compare-result-box');
+        function populateCompareSelectors() {
+            const m1 = document.getElementById('compare-month-1');
+            const m2 = document.getElementById('compare-month-2');
+            const y1 = document.getElementById('compare-year-1');
+            const y2 = document.getElementById('compare-year-2');
+            if (!m1 || !m2 || !y1 || !y2) return;
 
-            if (bodyEl) {
-                bodyEl.classList.toggle('hidden', !isComparePanelOpen);
+            const months = new Set();
+            const years = new Set();
+            const now = new Date();
+            const curYM = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}`;
+            const prev = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+            const prevYM = `${prev.getFullYear()}-${String(prev.getMonth() + 1).padStart(2, '0')}`;
+
+            months.add(curYM);
+            months.add(prevYM);
+            years.add(String(now.getFullYear()));
+            years.add(String(now.getFullYear() - 1));
+
+            for (const tx of state.transactions) {
+                const d = String(tx.date || '');
+                if (/^\d{4}-\d{2}-\d{2}$/.test(d)) {
+                    months.add(d.slice(0, 7));
+                    years.add(d.slice(0, 4));
+                }
             }
-            if (labelEl) {
-                labelEl.textContent = isComparePanelOpen ? 'Nascondi Confronto' : 'Apri Confronto';
-            }
-            if (arrowEl) {
-                arrowEl.textContent = isComparePanelOpen ? '▲' : '▼';
-            }
-            if (toggleBtn) {
-                toggleBtn.setAttribute('aria-expanded', String(isComparePanelOpen));
-            }
 
-            if (!isComparePanelOpen || !controlsEl || !resultEl) return;
+            const sortedM = Array.from(months).sort().reverse();
+            const sortedY = Array.from(years).sort().reverse();
 
-            const currentMonth = getCurrentMonthKey();
-            const currentYear = String(new Date().getFullYear());
-            const today = getTodayISO();
+            const prevM1 = m1.value;
+            const prevM2 = m2.value;
+            m1.innerHTML = sortedM.map(v => `<option value="${v}">${v}</option>`).join('');
+            m2.innerHTML = sortedM.map(v => `<option value="${v}">${v}</option>`).join('');
+            m1.value = sortedM.includes(prevM1) ? prevM1 : (sortedM[0] || curYM);
+            m2.value = sortedM.includes(prevM2) ? prevM2 : (sortedM[1] || prevYM);
 
-            // Calcola mese precedente di default per il confronto Mese 1 vs Mese 2
-            const [curY, curM] = currentMonth.split('-').map(Number);
-            const prevDate = new Date(curY, (curM || 1) - 2, 1);
-            const defaultPrevMonth = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
-            const defaultPrevYear = String((Number(currentYear) || 2026) - 1);
+            const prevY1 = y1.value;
+            const prevY2 = y2.value;
+            y1.innerHTML = sortedY.map(v => `<option value="${v}">${v}</option>`).join('');
+            y2.innerHTML = sortedY.map(v => `<option value="${v}">${v}</option>`).join('');
+            y1.value = sortedY.includes(prevY1) ? prevY1 : (sortedY[0] || String(now.getFullYear()));
+            y2.value = sortedY.includes(prevY2) ? prevY2 : (sortedY[1] || String(now.getFullYear() - 1));
+        }
 
-            const formatPctDelta = (curr, prev) => {
-                if (prev === 0) return curr === 0 ? '0%' : (curr > 0 ? '+100%' : '−100%');
-                const pct = ((curr - prev) / Math.abs(prev)) * 100;
-                return `${pct > 0 ? '+' : ''}${pct.toFixed(1).replace('.', ',')}%`;
-            };
+        function renderCompareResult() {
+            const box = document.getElementById('compare-result-box');
+            if (!box) return;
 
-            const renderTwoPeriodResults = (title1, p1, title2, p2, expLabel, netLabel) => {
-                const diffExp = p2.exp - p1.exp;
-                const diffNet = p2.net - p1.net;
-                const pctExp = formatPctDelta(p2.exp, p1.exp);
-
-                resultEl.innerHTML = `
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div class="bg-slate-950/80 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2 shadow-inner">
-                            <div class="flex items-center justify-between gap-2">
-                                <p class="text-xs font-extrabold text-cyan-200 truncate">${escapeHtml(title1)}</p>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/25 tabular-nums">${p1.count} op.</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-400 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-300 tabular-nums">${formatEuro(p1.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-400 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-300 tabular-nums">${formatEuro(p1.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-white/10">
-                                <span class="text-slate-300 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${p1.net >= 0 ? 'text-emerald-300' : 'text-rose-300'} tabular-nums">${formatEuro(p1.net)}</span>
-                            </div>
-                        </div>
-
-                        <div class="bg-slate-950/80 border border-amber-400/30 rounded-2xl p-3.5 space-y-2 shadow-inner">
-                            <div class="flex items-center justify-between gap-2">
-                                <p class="text-xs font-extrabold text-amber-200 truncate">${escapeHtml(title2)}</p>
-                                <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-400/15 text-amber-200 border border-amber-300/25 tabular-nums">${p2.count} op.</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-emerald-400 font-bold">Entrate:</span>
-                                <span class="font-extrabold text-emerald-300 tabular-nums">${formatEuro(p2.inc)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs">
-                                <span class="text-rose-400 font-bold">Uscite:</span>
-                                <span class="font-extrabold text-rose-300 tabular-nums">${formatEuro(p2.exp)}</span>
-                            </div>
-                            <div class="flex items-center justify-between text-xs pt-1.5 border-t border-white/10">
-                                <span class="text-slate-300 font-bold">Saldo Netto:</span>
-                                <span class="font-extrabold ${p2.net >= 0 ? 'text-emerald-300' : 'text-rose-300'} tabular-nums">${formatEuro(p2.net)}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <div class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-3 flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-sky-200">${expLabel} <span class="text-[11px] text-cyan-300/80 tabular-nums">(${pctExp})</span></span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffExp <= 0 ? 'text-emerald-300' : 'text-rose-300'}">${diffExp > 0 ? '+' : ''}${formatEuro(diffExp)}</span>
-                        </div>
-                        <div class="bg-slate-950/90 border border-cyan-500/25 rounded-2xl p-3 flex items-center justify-between gap-2">
-                            <span class="text-xs font-bold text-sky-200">${netLabel}</span>
-                            <span class="text-sm font-extrabold tabular-nums ${diffNet >= 0 ? 'text-emerald-300' : 'text-rose-300'}">${diffNet > 0 ? '+' : ''}${formatEuro(diffNet)}</span>
-                        </div>
-                    </div>
-                `;
-            };
+            const pool = state.transactions.filter(t => t.type === activeCategoryFilterType);
+            let labelA = 'Periodo A';
+            let labelB = 'Periodo B';
+            let sumA = 0;
+            let sumB = 0;
 
             if (compareMode === 'range') {
-                const aFromDefault = document.getElementById('cmp-a-from')?.value || `${currentMonth}-01`;
-                const aToDefault = document.getElementById('cmp-a-to')?.value || today;
-                const bFromDefault = document.getElementById('cmp-b-from')?.value || `${currentMonth}-01`;
-                const bToDefault = document.getElementById('cmp-b-to')?.value || today;
-
-                controlsEl.className = 'grid grid-cols-1 md:grid-cols-2 gap-3';
-                controlsEl.innerHTML = `
-                    <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2.5">
-                        <p class="text-xs font-extrabold text-cyan-300 uppercase tracking-wide">Periodo 1</p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label for="cmp-a-from" class="block text-[11px] font-bold text-sky-200/80 mb-1">Dal</label>
-                                <input id="cmp-a-from" type="date" value="${aFromDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
-                            </div>
-                            <div>
-                                <label for="cmp-a-to" class="block text-[11px] font-bold text-sky-200/80 mb-1">Al</label>
-                                <input id="cmp-a-to" type="date" value="${aToDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-3.5 space-y-2.5">
-                        <p class="text-xs font-extrabold text-amber-300 uppercase tracking-wide">Periodo 2</p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label for="cmp-b-from" class="block text-[11px] font-bold text-sky-200/80 mb-1">Dal</label>
-                                <input id="cmp-b-from" type="date" value="${bFromDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
-                            </div>
-                            <div>
-                                <label for="cmp-b-to" class="block text-[11px] font-bold text-sky-200/80 mb-1">Al</label>
-                                <input id="cmp-b-to" type="date" value="${bToDefault}" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-2.5 py-2 text-xs sm:text-sm font-semibold text-white">
-                            </div>
-                        </div>
-                    </div>
-                `;
-
-                const aFrom = document.getElementById('cmp-a-from').value;
-                const aTo = document.getElementById('cmp-a-to').value;
-                const bFrom = document.getElementById('cmp-b-from').value;
-                const bTo = document.getElementById('cmp-b-to').value;
-
-                ['cmp-a-from', 'cmp-a-to', 'cmp-b-from', 'cmp-b-to'].forEach(id => {
-                    document.getElementById(id).addEventListener('change', renderComparisonPanel);
-                });
-
-                const calcPeriod = (fromD, toD) => {
-                    const match = t => (!fromD || (t.date || '') >= fromD) && (!toD || (t.date || '') <= toD);
-                    const matched = state.transactions.filter(match);
-                    const inc = matched.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-                    const exp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-                    return { inc, exp, net: inc - exp, count: matched.length };
-                };
-
-                const p1 = calcPeriod(aFrom, aTo);
-                const p2 = calcPeriod(bFrom, bTo);
-                renderTwoPeriodResults(
-                    `Periodo 1 (${aFrom || '...'} → ${aTo || '...'})`,
-                    p1,
-                    `Periodo 2 (${bFrom || '...'} → ${bTo || '...'})`,
-                    p2,
-                    'Differenza Uscite (P2 − P1)',
-                    'Differenza Netto (P2 − P1)'
-                );
+                const aS = document.getElementById('range-a-start')?.value || '';
+                const aE = document.getElementById('range-a-end')?.value || '';
+                const bS = document.getElementById('range-b-start')?.value || '';
+                const bE = document.getElementById('range-b-end')?.value || '';
+                labelA = `${aS || 'inizio'} → ${aE || 'fine'}`;
+                labelB = `${bS || 'inizio'} → ${bE || 'fine'}`;
+                sumA = pool.filter(t => (!aS || t.date >= aS) && (!aE || t.date <= aE)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                sumB = pool.filter(t => (!bS || t.date >= bS) && (!bE || t.date <= bE)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
             } else if (compareMode === 'month') {
-                const monthSet = new Set([currentMonth, defaultPrevMonth]);
-                for (const t of state.transactions) {
-                    if (/^\d{4}-\d{2}/.test(String(t.date || ''))) {
-                        monthSet.add(String(t.date).slice(0, 7));
-                    }
-                }
-                const availableMonths = Array.from(monthSet).sort().reverse();
-
-                const monthAVal = document.getElementById('cmp-month-a')?.value || defaultPrevMonth;
-                const monthBVal = document.getElementById('cmp-month-b')?.value || currentMonth;
-
-                const buildMonthOptions = (selected) => {
-                    const opts = new Set([selected, ...availableMonths]);
-                    return Array.from(opts).sort().reverse().map(m =>
-                        `<option value="${m}" ${m === selected ? 'selected' : ''}>${m}</option>`
-                    ).join('');
-                };
-
-                controlsEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-                controlsEl.innerHTML = `
-                    <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-month-a" class="block text-xs font-extrabold text-cyan-300 uppercase">Mese 1</label>
-                        <select id="cmp-month-a" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
-                            ${buildMonthOptions(monthAVal)}
-                        </select>
-                        <input id="cmp-month-a-custom" type="month" value="${monthAVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
-                    </div>
-                    <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-month-b" class="block text-xs font-extrabold text-amber-300 uppercase">Mese 2</label>
-                        <select id="cmp-month-b" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
-                            ${buildMonthOptions(monthBVal)}
-                        </select>
-                        <input id="cmp-month-b-custom" type="month" value="${monthBVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
-                    </div>
-                `;
-
-                const selectA = document.getElementById('cmp-month-a');
-                const customA = document.getElementById('cmp-month-a-custom');
-                const selectB = document.getElementById('cmp-month-b');
-                const customB = document.getElementById('cmp-month-b-custom');
-
-                selectA.addEventListener('change', () => {
-                    customA.value = selectA.value;
-                    renderComparisonPanel();
-                });
-                customA.addEventListener('change', () => {
-                    if (customA.value) {
-                        const prevEl = document.getElementById('cmp-month-a');
-                        if (prevEl) prevEl.innerHTML = buildMonthOptions(customA.value);
-                        renderComparisonPanel();
-                    }
-                });
-                selectB.addEventListener('change', () => {
-                    customB.value = selectB.value;
-                    renderComparisonPanel();
-                });
-                customB.addEventListener('change', () => {
-                    if (customB.value) {
-                        const prevEl = document.getElementById('cmp-month-b');
-                        if (prevEl) prevEl.innerHTML = buildMonthOptions(customB.value);
-                        renderComparisonPanel();
-                    }
-                });
-
-                const mA = customA.value || selectA.value || defaultPrevMonth;
-                const mB = customB.value || selectB.value || currentMonth;
-
-                const calcMonth = (ym) => {
-                    const matched = state.transactions.filter(t => (t.date || '').startsWith(ym));
-                    const inc = matched.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-                    const exp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-                    return { inc, exp, net: inc - exp, count: matched.length };
-                };
-
-                renderTwoPeriodResults(
-                    `Mese 1 (${mA})`,
-                    calcMonth(mA),
-                    `Mese 2 (${mB})`,
-                    calcMonth(mB),
-                    'Differenza Uscite (M2 − M1)',
-                    'Differenza Netto (M2 − M1)'
-                );
+                const m1 = document.getElementById('compare-month-1')?.value || '';
+                const m2 = document.getElementById('compare-month-2')?.value || '';
+                labelA = `Mese ${m1}`;
+                labelB = `Mese ${m2}`;
+                sumA = pool.filter(t => String(t.date || '').startsWith(m1)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                sumB = pool.filter(t => String(t.date || '').startsWith(m2)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
             } else {
-                const yearSet = new Set([currentYear, defaultPrevYear]);
-                for (const t of state.transactions) {
-                    if (/^\d{4}-\d{2}-\d{2}/.test(String(t.date || ''))) {
-                        yearSet.add(String(t.date).slice(0, 4));
-                    }
-                }
-                const availableYears = Array.from(yearSet).sort().reverse();
-
-                const yearAVal = String(document.getElementById('cmp-year-a')?.value || defaultPrevYear);
-                const yearBVal = String(document.getElementById('cmp-year-b')?.value || currentYear);
-
-                const buildYearOptions = (selected) => {
-                    const opts = new Set([selected, ...availableYears]);
-                    return Array.from(opts).sort().reverse().map(y =>
-                        `<option value="${y}" ${y === selected ? 'selected' : ''}>${y}</option>`
-                    ).join('');
-                };
-
-                controlsEl.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-                controlsEl.innerHTML = `
-                    <div class="bg-slate-950/75 border border-cyan-500/25 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-year-a-select" class="block text-xs font-extrabold text-cyan-300 uppercase">Anno 1</label>
-                        <select id="cmp-year-a-select" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
-                            ${buildYearOptions(yearAVal)}
-                        </select>
-                        <input id="cmp-year-a" type="number" min="2000" max="2099" value="${yearAVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
-                    </div>
-                    <div class="bg-slate-950/75 border border-amber-400/25 rounded-2xl p-3.5 space-y-2">
-                        <label for="cmp-year-b-select" class="block text-xs font-extrabold text-amber-300 uppercase">Anno 2</label>
-                        <select id="cmp-year-b-select" class="w-full rounded-xl border border-cyan-500/30 bg-slate-900 px-3 py-2 text-sm font-semibold text-white">
-                            ${buildYearOptions(yearBVal)}
-                        </select>
-                        <input id="cmp-year-b" type="number" min="2000" max="2099" value="${yearBVal}" class="w-full rounded-xl border border-cyan-500/25 bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-200">
-                    </div>
-                `;
-
-                const selA = document.getElementById('cmp-year-a-select');
-                const inpA = document.getElementById('cmp-year-a');
-                const selB = document.getElementById('cmp-year-b-select');
-                const inpB = document.getElementById('cmp-year-b');
-
-                selA.addEventListener('change', () => {
-                    inpA.value = selA.value;
-                    renderComparisonPanel();
-                });
-                inpA.addEventListener('change', () => {
-                    if (inpA.value) {
-                        const sEl = document.getElementById('cmp-year-a-select');
-                        if (sEl) sEl.innerHTML = buildYearOptions(String(inpA.value));
-                        renderComparisonPanel();
-                    }
-                });
-                selB.addEventListener('change', () => {
-                    inpB.value = selB.value;
-                    renderComparisonPanel();
-                });
-                inpB.addEventListener('change', () => {
-                    if (inpB.value) {
-                        const sEl = document.getElementById('cmp-year-b-select');
-                        if (sEl) sEl.innerHTML = buildYearOptions(String(inpB.value));
-                        renderComparisonPanel();
-                    }
-                });
-
-                const yA = String(inpA.value || selA.value || defaultPrevYear);
-                const yB = String(inpB.value || selB.value || currentYear);
-
-                const calcYear = (yr) => {
-                    const matched = state.transactions.filter(t => (t.date || '').startsWith(yr));
-                    const inc = matched.filter(t => t.type === 'income').reduce((s, t) => s + t.amount, 0);
-                    const exp = matched.filter(t => t.type === 'expense').reduce((s, t) => s + t.amount, 0);
-                    return { inc, exp, net: inc - exp, count: matched.length };
-                };
-
-                renderTwoPeriodResults(
-                    `Anno 1 (${yA})`,
-                    calcYear(yA),
-                    `Anno 2 (${yB})`,
-                    calcYear(yB),
-                    'Differenza Uscite (A2 − A1)',
-                    'Differenza Netto (A2 − A1)'
-                );
+                const y1 = document.getElementById('compare-year-1')?.value || '';
+                const y2 = document.getElementById('compare-year-2')?.value || '';
+                labelA = `Anno ${y1}`;
+                labelB = `Anno ${y2}`;
+                sumA = pool.filter(t => String(t.date || '').startsWith(y1)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
+                sumB = pool.filter(t => String(t.date || '').startsWith(y2)).reduce((s, t) => s + (Number(t.amount) || 0), 0);
             }
-        }
 
-        function renderCompareCards(targetEl, income, expense) {
-            const net = income - expense;
-            targetEl.innerHTML = `
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                    <div class="bg-emerald-50 border border-emerald-200/80 rounded-2xl p-3.5">
-                        <p class="text-[11px] font-bold text-emerald-800 uppercase">Entrate</p>
-                        <p class="text-lg font-extrabold text-emerald-700 tabular-nums mt-0.5">${formatEuro(income)}</p>
+            const diff = sumB - sumA;
+            const pct = sumA > 0 ? `${diff >= 0 ? '+' : ''}${((diff / sumA) * 100).toFixed(1)}%` : 'n/d';
+
+            box.innerHTML = `
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-slate-950/90 rounded-xl p-2.5 border border-cyan-500/20">
+                        <p class="text-[10px] text-cyan-300 font-bold truncate">${escapeHtml(labelA)}</p>
+                        <p class="text-sm font-black text-white tabular-nums mt-0.5">${formatEuro(sumA)}</p>
                     </div>
-                    <div class="bg-rose-50 border border-rose-200/80 rounded-2xl p-3.5">
-                        <p class="text-[11px] font-bold text-rose-800 uppercase">Uscite</p>
-                        <p class="text-lg font-extrabold text-rose-600 tabular-nums mt-0.5">${formatEuro(expense)}</p>
+                    <div class="bg-slate-950/90 rounded-xl p-2.5 border border-amber-500/20">
+                        <p class="text-[10px] text-amber-300 font-bold truncate">${escapeHtml(labelB)}</p>
+                        <p class="text-sm font-black text-white tabular-nums mt-0.5">${formatEuro(sumB)}</p>
                     </div>
-                    <div class="bg-stone-100 border border-stone-200/80 rounded-2xl p-3.5">
-                        <p class="text-[11px] font-bold text-stone-600 uppercase">Bilancio Periodo</p>
-                        <p class="text-lg font-extrabold ${net >= 0 ? 'text-emerald-700' : 'text-rose-600'} tabular-nums mt-0.5">${formatEuro(net)}</p>
-                    </div>
+                </div>
+                <div class="flex items-center justify-between text-xs pt-2 border-t border-white/10">
+                    <span class="text-slate-300 font-bold">Differenza (B − A):</span>
+                    <span class="font-black tabular-nums ${diff > 0 ? 'text-amber-300' : (diff < 0 ? 'text-emerald-300' : 'text-slate-200')}">
+                        ${diff > 0 ? '+' : ''}${formatEuro(diff)} (${pct})
+                    </span>
                 </div>
             `;
         }
 
-        // Popola la select delle categorie nel modale movimento
-        function populateCategorySelect(selectedName) {
-            const select = document.getElementById('movement-category');
-            if (!select) return;
-
-            const namesSet = new Set(state.categories.map(c => c.name));
-            for (const tx of state.transactions) {
-                if (tx.category) namesSet.add(tx.category);
-            }
-            if (selectedName) namesSet.add(selectedName);
-
-            const options = Array.from(namesSet);
-            select.innerHTML = options.map(name => `
-                <option value="${escapeHtml(name)}" ${name === selectedName ? 'selected' : ''}>${escapeHtml(name)}</option>
-            `).join('');
-        }
-
-        // Imposta il tipo (uscita/entrata) all'interno del modale movimento
-        function setModalType(type) {
-            modalMovementType = type === 'income' ? 'income' : 'expense';
-            const expBtn = document.getElementById('modal-type-expense');
-            const incBtn = document.getElementById('modal-type-income');
-
-            if (modalMovementType === 'income') {
-                incBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition';
-                expBtn.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600 transition';
-            } else {
-                expBtn.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white transition';
-                incBtn.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600 transition';
-            }
-        }
-
-        // Apre il modale movimento: quando si clicca su un comando rapido, l'importo è sempre vuoto/azzerato
-        function openMovementModal(opts = {}) {
-            const modal = document.getElementById('movement-modal');
-            const isEdit = Boolean(opts.editId);
-
-            document.getElementById('movement-modal-title').textContent = isEdit
-                ? 'Modifica Operazione'
-                : (opts.category ? `Nuova voce • ${opts.category}` : 'Nuova Operazione');
-
-            document.getElementById('movement-edit-id').value = opts.editId || '';
-            setModalType(opts.type || 'expense');
-            populateCategorySelect(opts.category || (state.categories[0]?.name || 'Spesa'));
-
-            // L'importo viene sempre svuotato per i nuovi inserimenti dai comandi rapidi
-            const amountInput = document.getElementById('movement-amount');
-            const noteInput = document.getElementById('movement-note');
-            const dateInput = document.getElementById('movement-date');
-
-            if (isEdit && typeof opts.amount === 'number') {
-                amountInput.value = String(opts.amount);
-            } else {
-                amountInput.value = '';
-            }
-
-            noteInput.value = isEdit ? (opts.note || '') : '';
-            dateInput.value = opts.date || getTodayISO();
-
-            modal.classList.remove('hidden');
-            modal.classList.add('flex');
-            setTimeout(() => amountInput.focus(), 40);
-        }
-
-        // Chiude e azzera i campi del modale movimento
-        function closeMovementModal() {
-            const modal = document.getElementById('movement-modal');
-            modal.classList.add('hidden');
-            modal.classList.remove('flex');
-            document.getElementById('movement-amount').value = '';
-            document.getElementById('movement-note').value = '';
-            document.getElementById('movement-edit-id').value = '';
-        }
-
-        // Cambia scheda principale tra "Card & +/−" e "Categorie & Confronto"
-        function switchTab(tabName) {
-            activeTab = tabName === 'categories' ? 'categories' : 'card';
-            const cardPage = document.getElementById('page-card');
-            const catPage = document.getElementById('page-categories');
-            const tabCardBtn = document.getElementById('nav-tab-card');
-            const tabCatBtn = document.getElementById('nav-tab-categories');
+        function switchTab(tab) {
+            activeTab = tab === 'categories' ? 'categories' : 'card';
+            const pCard = document.getElementById('page-card');
+            const pCat = document.getElementById('page-categories');
+            const tCard = document.getElementById('nav-tab-card');
+            const tCat = document.getElementById('nav-tab-categories');
 
             if (activeTab === 'categories') {
-                cardPage.classList.add('hidden');
-                catPage.classList.remove('hidden');
-                tabCatBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.4)] transition';
-                tabCardBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 transition';
-                renderCategoriesAccordion();
-                renderComparisonPanel();
+                pCard?.classList.add('hidden');
+                pCat?.classList.remove('hidden');
+                if (tCat) tCat.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)] transition';
+                if (tCard) tCard.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-800/70 transition';
+                renderCategoriesPage();
             } else {
-                catPage.classList.add('hidden');
-                cardPage.classList.remove('hidden');
-                tabCardBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-500 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.4)] transition';
-                tabCatBtn.className = 'py-2 sm:py-2.5 px-3 sm:px-4 rounded-xl sm:rounded-2xl text-xs sm:text-sm font-bold text-slate-300 hover:bg-slate-800/80 transition';
+                pCat?.classList.add('hidden');
+                pCard?.classList.remove('hidden');
+                if (tCard) tCard.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-extrabold bg-gradient-to-r from-cyan-400 to-sky-400 text-slate-950 shadow-[0_0_16px_rgba(34,211,238,0.35)] transition';
+                if (tCat) tCat.className = 'py-2.5 px-4 rounded-full text-xs sm:text-sm font-bold text-slate-200 hover:bg-slate-800/70 transition';
                 renderCardAndSummary();
                 renderQuickCommands();
             }
         }
 
-        // Aggiorna filtro USC / ENT nella seconda pagina
-        function setCategoryFilterType(type) {
-            activeCategoryFilterType = type === 'income' ? 'income' : 'expense';
-            const expBtn = document.getElementById('filter-type-expense');
-            const incBtn = document.getElementById('filter-type-income');
-
-            if (activeCategoryFilterType === 'income') {
-                incBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-emerald-600 text-white shadow-sm transition';
-                expBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-stone-600 hover:text-stone-900 transition';
-            } else {
-                expBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide bg-rose-600 text-white shadow-sm transition';
-                incBtn.className = 'px-4 py-1.5 rounded-xl text-xs font-extrabold tracking-wide text-stone-600 hover:text-stone-900 transition';
+        function populateCategorySelect(selected) {
+            const sel = document.getElementById('movement-category');
+            if (!sel) return;
+            sel.innerHTML = state.categories.map(c =>
+                `<option value="${escapeHtml(c.name)}">${escapeHtml(c.icon)} ${escapeHtml(c.name)}</option>`
+            ).join('');
+            if (selected && state.categories.some(c => c.name === selected)) {
+                sel.value = selected;
             }
-            renderCategoriesAccordion();
         }
 
-        // Renderizza tutti i componenti UI
+        function setModalMovementType(type) {
+            modalMovementType = type === 'income' ? 'income' : 'expense';
+            const exp = document.getElementById('modal-type-expense');
+            const inc = document.getElementById('modal-type-income');
+            if (modalMovementType === 'income') {
+                inc.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white transition';
+                exp.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600 transition';
+            } else {
+                exp.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white transition';
+                inc.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600 transition';
+            }
+        }
+
+        function openMovementModal(opts = {}) {
+            const modal = document.getElementById('movement-modal');
+            const isEdit = Boolean(opts.editId);
+            document.getElementById('movement-modal-title').textContent = isEdit
+                ? 'Modifica Operazione'
+                : (opts.category ? `Nuova voce • ${opts.category}` : 'Nuova Operazione');
+            document.getElementById('movement-edit-id').value = opts.editId || '';
+            setModalMovementType(opts.type || 'expense');
+            populateCategorySelect(opts.category || (state.categories[0]?.name || 'Spesa'));
+
+            const amtEl = document.getElementById('movement-amount');
+            const noteEl = document.getElementById('movement-note');
+            const dateEl = document.getElementById('movement-date');
+
+            amtEl.value = isEdit && typeof opts.amount === 'number' ? String(opts.amount) : '';
+            noteEl.value = isEdit ? (opts.note || '') : '';
+            dateEl.value = opts.date || getTodayISO();
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            setTimeout(() => amtEl.focus(), 40);
+        }
+
+        function closeMovementModal() {
+            const modal = document.getElementById('movement-modal');
+            document.getElementById('movement-amount').value = '';
+            document.getElementById('movement-note').value = '';
+            document.getElementById('movement-edit-id').value = '';
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function suggestIcon(name, type) {
+            const n = String(name || '').toLowerCase();
+            if (n.includes('bombol') || n.includes('gas')) return '🏷️';
+            if (n.includes('spesa') || n.includes('super')) return '🛒';
+            if (n.includes('casa') || n.includes('affitt')) return '🏠';
+            if (n.includes('bollett') || n.includes('luce')) return '💡';
+            if (n.includes('ristor') || n.includes('pizza')) return '🍕';
+            if (n.includes('aperit')) return '🥂';
+            if (n.includes('palestr')) return '🏋️';
+            if (n.includes('farmac')) return '🩺';
+            if (n.includes('stipend') || n.includes('entrat')) return '💰';
+            return type === 'income' ? '💰' : '🏷️';
+        }
+
         function renderAll() {
             renderCardAndSummary();
             renderQuickCommands();
+            populateCategorySelect();
             if (activeTab === 'categories') {
-                renderCategoriesAccordion();
-                renderComparisonPanel();
+                renderCategoriesPage();
             }
         }
 
-        // Collega tutti gli eventi dell'interfaccia
-        function bindEvents() {
-            document.getElementById('nav-tab-card').addEventListener('click', () => switchTab('card'));
-            document.getElementById('nav-tab-categories').addEventListener('click', () => switchTab('categories'));
+        window.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const urlRoom = params.get('room');
+            const roomInput = document.getElementById('cloud-room-input');
+            if (urlRoom && roomInput) roomInput.value = urlRoom;
 
-            document.getElementById('filter-type-expense').addEventListener('click', () => setCategoryFilterType('expense'));
-            document.getElementById('filter-type-income').addEventListener('click', () => setCategoryFilterType('income'));
+            state = loadLocalState();
+            renderAll();
+            initCloudSync();
 
-            document.getElementById('quick-add-income-btn').addEventListener('click', () => {
-                openMovementModal({ type: 'income', resetAmount: true });
-            });
-            document.getElementById('quick-add-expense-btn').addEventListener('click', () => {
-                openMovementModal({ type: 'expense', resetAmount: true });
-            });
+            document.getElementById('nav-tab-card')?.addEventListener('click', () => switchTab('card'));
+            document.getElementById('nav-tab-categories')?.addEventListener('click', () => switchTab('categories'));
 
-            document.getElementById('modal-type-expense').addEventListener('click', () => setModalType('expense'));
-            document.getElementById('modal-type-income').addEventListener('click', () => setModalType('income'));
-            document.getElementById('close-movement-modal-btn').addEventListener('click', closeMovementModal);
-            document.getElementById('cancel-movement-btn').addEventListener('click', closeMovementModal);
+            document.getElementById('quick-add-income-btn')?.addEventListener('click', () => openMovementModal({ type: 'income' }));
+            document.getElementById('quick-add-expense-btn')?.addEventListener('click', () => openMovementModal({ type: 'expense' }));
 
-            // Salvataggio movimento e azzeramento immediato del campo importo
-            document.getElementById('movement-form').addEventListener('submit', async (e) => {
+            document.getElementById('modal-type-expense')?.addEventListener('click', () => setModalMovementType('expense'));
+            document.getElementById('modal-type-income')?.addEventListener('click', () => setModalMovementType('income'));
+            document.getElementById('close-movement-modal-btn')?.addEventListener('click', closeMovementModal);
+            document.getElementById('cancel-movement-btn')?.addEventListener('click', closeMovementModal);
+
+            document.getElementById('movement-form')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
                 const editId = document.getElementById('movement-edit-id').value.trim();
                 const category = document.getElementById('movement-category').value.trim() || 'Spesa';
@@ -2011,15 +1518,13 @@
                 const note = document.getElementById('movement-note').value.trim();
 
                 if (!Number.isFinite(amount) || amount <= 0) {
-                    showToast('Inserisci un importo valido maggiore di 0');
+                    showToast('Inserisci un importo valido');
                     return;
                 }
 
                 if (editId) {
                     state.transactions = state.transactions.map(t =>
-                        t.id === editId
-                            ? { ...t, type: modalMovementType, category, amount, date, note }
-                            : t
+                        t.id === editId ? { ...t, type: modalMovementType, category, amount, date, note } : t
                     );
                 } else {
                     state.transactions.push({
@@ -2032,245 +1537,193 @@
                     });
                 }
 
-                // Azzera esplicitamente i campi prima di chiudere così non restano vecchie cifre
-                document.getElementById('movement-amount').value = '';
-                document.getElementById('movement-note').value = '';
                 closeMovementModal();
-
                 renderAll();
                 await pushStateToCloud();
-                showToast(editId ? 'Operazione aggiornata' : 'Operazione registrata');
+                showToast(editId ? 'Operazione aggiornata' : 'Operazione salvata');
             });
 
-            // Modale Nuova Categoria Rapida con icona automatica in base al nome scritto
-            const newCatModal = document.getElementById('new-category-modal');
-            const newCatNameInput = document.getElementById('new-cat-name');
-            const newCatIconInput = document.getElementById('new-cat-icon');
-            const suggestedPreview = document.getElementById('suggested-icon-preview');
+            const catModal = document.getElementById('new-category-modal');
+            const setNewCatType = (t) => {
+                newCatType = t === 'income' ? 'income' : 'expense';
+                const bExp = document.getElementById('new-cat-type-expense');
+                const bInc = document.getElementById('new-cat-type-income');
+                if (newCatType === 'income') {
+                    bInc.className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white';
+                    bExp.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
+                } else {
+                    bExp.className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white';
+                    bInc.className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
+                }
+                const nameVal = document.getElementById('new-cat-name')?.value || '';
+                const prev = document.getElementById('suggested-icon-preview');
+                if (prev) prev.textContent = suggestIcon(nameVal, newCatType);
+            };
 
-            function openNewCatModal() {
-                newCatModalType = 'expense';
-                document.getElementById('new-cat-type-expense').className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white';
-                document.getElementById('new-cat-type-income').className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
-                newCatNameInput.value = '';
-                newCatIconInput.value = '✨';
-                suggestedPreview.textContent = '✨';
-                newCatModal.classList.remove('hidden');
-                newCatModal.classList.add('flex');
-                setTimeout(() => newCatNameInput.focus(), 40);
-            }
-
-            function closeNewCatModal() {
-                newCatModal.classList.add('hidden');
-                newCatModal.classList.remove('flex');
-            }
-
-            document.getElementById('open-new-category-btn').addEventListener('click', openNewCatModal);
-            document.getElementById('close-new-category-btn').addEventListener('click', closeNewCatModal);
-            document.getElementById('cancel-new-category-btn').addEventListener('click', closeNewCatModal);
-
-            newCatNameInput.addEventListener('input', () => {
-                const icon = suggestIconForCategoryName(newCatNameInput.value);
-                newCatIconInput.value = icon;
-                suggestedPreview.textContent = icon;
+            document.getElementById('open-new-category-btn')?.addEventListener('click', () => {
+                document.getElementById('new-cat-name').value = '';
+                document.getElementById('new-cat-icon').value = '';
+                setNewCatType('expense');
+                catModal.classList.remove('hidden');
+                catModal.classList.add('flex');
+                setTimeout(() => document.getElementById('new-cat-name').focus(), 40);
             });
 
-            document.getElementById('new-cat-type-expense').addEventListener('click', () => {
-                newCatModalType = 'expense';
-                document.getElementById('new-cat-type-expense').className = 'py-2 rounded-xl text-xs font-extrabold bg-rose-600 text-white';
-                document.getElementById('new-cat-type-income').className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
+            const closeCatModal = () => {
+                catModal.classList.add('hidden');
+                catModal.classList.remove('flex');
+            };
+            document.getElementById('close-new-category-btn')?.addEventListener('click', closeCatModal);
+            document.getElementById('cancel-new-category-btn')?.addEventListener('click', closeCatModal);
+            document.getElementById('new-cat-type-expense')?.addEventListener('click', () => setNewCatType('expense'));
+            document.getElementById('new-cat-type-income')?.addEventListener('click', () => setNewCatType('income'));
+            document.getElementById('new-cat-name')?.addEventListener('input', (e) => {
+                const prev = document.getElementById('suggested-icon-preview');
+                if (prev) prev.textContent = suggestIcon(e.target.value, newCatType);
             });
 
-            document.getElementById('new-cat-type-income').addEventListener('click', () => {
-                newCatModalType = 'income';
-                document.getElementById('new-cat-type-income').className = 'py-2 rounded-xl text-xs font-extrabold bg-emerald-600 text-white';
-                document.getElementById('new-cat-type-expense').className = 'py-2 rounded-xl text-xs font-extrabold text-stone-600';
-            });
-
-            document.getElementById('new-category-form').addEventListener('submit', async (e) => {
+            document.getElementById('new-category-form')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const name = newCatNameInput.value.trim();
+                const name = document.getElementById('new-cat-name').value.trim();
+                const rawIcon = document.getElementById('new-cat-icon').value.trim();
                 if (!name) return;
-                const icon = newCatIconInput.value.trim() || suggestIconForCategoryName(name);
+                if (state.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) {
+                    showToast('Categoria già esistente');
+                    return;
+                }
+                const icon = rawIcon || suggestIcon(name, newCatType);
+                const accents = ['amber', 'cyan', 'violet', 'rose', 'teal', 'indigo', 'lime'];
+                const accent = newCatType === 'income' ? 'emerald' : accents[state.categories.length % accents.length];
 
-                state.categories.push({
-                    id: 'cat-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
-                    name,
-                    icon,
-                    type: newCatModalType
-                });
-
-                closeNewCatModal();
-                renderQuickCommands();
-                populateCategorySelect();
+                state.categories.push({ name, icon, type: newCatType, accent });
+                closeCatModal();
+                renderAll();
                 await pushStateToCloud();
                 showToast(`Categoria "${name}" aggiunta`);
             });
 
-            // Modale Saldo Iniziale
-            const initBalModal = document.getElementById('initial-balance-modal');
-            const initBalInput = document.getElementById('initial-balance-input');
-
-            document.getElementById('edit-initial-balance-btn').addEventListener('click', () => {
-                initBalInput.value = String(state.initialBalance);
-                initBalModal.classList.remove('hidden');
-                initBalModal.classList.add('flex');
-                setTimeout(() => initBalInput.focus(), 40);
-            });
-
-            document.getElementById('cancel-initial-balance-btn').addEventListener('click', () => {
-                initBalModal.classList.add('hidden');
-                initBalModal.classList.remove('flex');
-            });
-
-            document.getElementById('initial-balance-form').addEventListener('submit', async (e) => {
+            const balModal = document.getElementById('initial-balance-modal');
+            const openBalModal = () => {
+                document.getElementById('initial-balance-input').value = String(state.initialBalance);
+                balModal.classList.remove('hidden');
+                balModal.classList.add('flex');
+            };
+            const closeBalModal = () => {
+                balModal.classList.add('hidden');
+                balModal.classList.remove('flex');
+            };
+            document.getElementById('edit-initial-balance-btn')?.addEventListener('click', openBalModal);
+            document.getElementById('cancel-initial-balance-btn')?.addEventListener('click', closeBalModal);
+            document.getElementById('initial-balance-form')?.addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const val = parseFloat(initBalInput.value);
+                const val = parseFloat(document.getElementById('initial-balance-input').value);
                 if (!Number.isFinite(val)) return;
                 state.initialBalance = val;
-                initBalModal.classList.add('hidden');
-                initBalModal.classList.remove('flex');
-                renderCardAndSummary();
+                closeBalModal();
+                renderAll();
                 await pushStateToCloud();
-                showToast('Saldo iniziale salvato');
+                showToast('Saldo iniziale aggiornato');
             });
 
-            // Apertura / chiusura a scomparsa del pannello Confronto
-            document.getElementById('toggle-compare-panel-btn').addEventListener('click', () => {
-                isComparePanelOpen = !isComparePanelOpen;
-                renderComparisonPanel();
+            document.getElementById('filter-type-expense')?.addEventListener('click', () => {
+                activeCategoryFilterType = 'expense';
+                renderCategoriesPage();
+            });
+            document.getElementById('filter-type-income')?.addEventListener('click', () => {
+                activeCategoryFilterType = 'income';
+                renderCategoriesPage();
             });
 
-            // Modalità confronto periodi
+            document.getElementById('monthly-chart-year-select')?.addEventListener('change', (e) => {
+                selectedChartYear = e.target.value;
+                renderMonthlyCharts();
+            });
+
+            document.getElementById('toggle-compare-panel-btn')?.addEventListener('click', () => {
+                isCompareOpen = !isCompareOpen;
+                const body = document.getElementById('compare-collapsible-body');
+                const btn = document.getElementById('toggle-compare-panel-btn');
+                const lbl = document.getElementById('toggle-compare-label');
+                const arr = document.getElementById('toggle-compare-arrow');
+                body?.classList.toggle('hidden', !isCompareOpen);
+                btn?.setAttribute('aria-expanded', String(isCompareOpen));
+                if (lbl) lbl.textContent = isCompareOpen ? 'Chiudi Confronto' : 'Apri Confronto';
+                if (arr) arr.textContent = isCompareOpen ? '▲' : '▼';
+                if (isCompareOpen) {
+                    populateCompareSelectors();
+                    renderCompareResult();
+                }
+            });
+
             document.querySelectorAll('.compare-mode-btn').forEach(btn => {
                 btn.addEventListener('click', () => {
                     compareMode = btn.getAttribute('data-compare-mode') || 'range';
                     document.querySelectorAll('.compare-mode-btn').forEach(b => {
-                        if (b === btn) {
-                            b.className = 'compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-stone-900 text-white';
-                        } else {
-                            b.className = 'compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-stone-600';
-                        }
+                        const active = b.getAttribute('data-compare-mode') === compareMode;
+                        b.className = active
+                            ? 'compare-mode-btn px-3 py-1 rounded-lg text-xs font-extrabold bg-cyan-400 text-slate-950'
+                            : 'compare-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-300 hover:text-white';
                     });
-                    renderComparisonPanel();
+                    const rangeBox = document.querySelector('#compare-controls > div:first-child');
+                    rangeBox?.classList.toggle('hidden', compareMode !== 'range');
+                    document.getElementById('compare-month-row')?.classList.toggle('hidden', compareMode !== 'month');
+                    document.getElementById('compare-year-row')?.classList.toggle('hidden', compareMode !== 'year');
+                    renderCompareResult();
                 });
             });
 
-            // Controlli Stanza Cloud e link condivisibile
-            document.getElementById('cloud-apply-room-btn').addEventListener('click', async () => {
-                const rawRoom = document.getElementById('cloud-room-input').value;
-                const cleanRoom = setRoomCode(rawRoom);
-                if (!loadLocalState()) {
-                    renderAll();
-                }
-                await initCloudSync();
-                await pushStateToCloud();
-                showToast(`Collegato alla stanza "${cleanRoom}"`);
+            ['range-a-start', 'range-a-end', 'range-b-start', 'range-b-end', 'compare-month-1', 'compare-month-2', 'compare-year-1', 'compare-year-2'].forEach(id => {
+                document.getElementById(id)?.addEventListener('change', renderCompareResult);
             });
 
-            document.getElementById('cloud-copy-link-btn').addEventListener('click', () => {
-                const roomCode = getRoomCode();
-                const activeBin = cloudJsonBinId || getStoredBinIdForRoom(roomCode);
-                const url = new URL(window.location.href);
-                url.searchParams.set('room', roomCode);
-                if (activeBin) {
-                    url.searchParams.set('bin', activeBin);
-                }
-                const linkStr = url.toString();
+            document.getElementById('cloud-apply-room-btn')?.addEventListener('click', () => {
+                const room = getRoomCode();
+                state = loadLocalState();
+                renderAll();
+                initCloudSync();
+                showToast(`Stanza "${room}" attiva`);
+            });
 
-                const tempInput = document.createElement('input');
-                tempInput.value = linkStr;
-                document.body.appendChild(tempInput);
-                tempInput.select();
+            document.getElementById('cloud-copy-link-btn')?.addEventListener('click', () => {
+                const url = new URL(window.location.href);
+                url.searchParams.set('room', getRoomCode());
+                const tmp = document.createElement('input');
+                tmp.value = url.toString();
+                document.body.appendChild(tmp);
+                tmp.select();
                 try {
                     document.execCommand('copy');
-                    showToast('Link stanza copiato negli appunti');
+                    showToast('Link stanza copiato');
                 } catch (_) {
-                    showToast('Link pronto: ' + linkStr);
-                } finally {
-                    document.body.removeChild(tempInput);
+                    showToast(url.toString());
                 }
+                document.body.removeChild(tmp);
             });
 
             const cloudCfgModal = document.getElementById('cloud-config-modal');
-            function openCloudCfg() {
-                try {
-                    document.getElementById('cloud-custom-config-input').value =
-                        localStorage.getItem(CLOUD_CONFIG_STORAGE_KEY) || '';
-                } catch (_) {}
-                cloudCfgModal.classList.remove('hidden');
-                cloudCfgModal.classList.add('flex');
-            }
-            function closeCloudCfg() {
+            const closeCloudCfg = () => {
                 cloudCfgModal.classList.add('hidden');
                 cloudCfgModal.classList.remove('flex');
-            }
-
-            document.getElementById('cloud-open-cfg-btn').addEventListener('click', openCloudCfg);
-            document.getElementById('close-cloud-cfg-btn').addEventListener('click', closeCloudCfg);
-            document.getElementById('cancel-cloud-cfg-btn').addEventListener('click', closeCloudCfg);
-
-            document.getElementById('cloud-config-form').addEventListener('submit', async (e) => {
-                e.preventDefault();
-                const val = document.getElementById('cloud-custom-config-input').value.trim();
+            };
+            document.getElementById('cloud-open-cfg-btn')?.addEventListener('click', () => {
+                document.getElementById('cloud-rtdb-url-input').value = getCustomRtdbUrl();
+                cloudCfgModal.classList.remove('hidden');
+                cloudCfgModal.classList.add('flex');
+            });
+            document.getElementById('close-cloud-config-btn')?.addEventListener('click', closeCloudCfg);
+            document.getElementById('cancel-cloud-config-btn')?.addEventListener('click', closeCloudCfg);
+            document.getElementById('save-cloud-config-btn')?.addEventListener('click', async () => {
+                const val = (document.getElementById('cloud-rtdb-url-input').value || '').trim().replace(/\/+$/, '');
                 try {
-                    localStorage.setItem(CLOUD_CONFIG_STORAGE_KEY, val);
+                    if (val) localStorage.setItem(RTDB_PREF_KEY, val);
+                    else localStorage.removeItem(RTDB_PREF_KEY);
                 } catch (_) {}
                 closeCloudCfg();
-                await initCloudSync();
+                initCloudSync();
                 await pushStateToCloud();
-                showToast('Impostazioni cloud salvate');
+                showToast(val ? 'RTDB salvato' : 'Modalità locale attiva');
             });
-        }
-
-        // Avvio applicazione
-        window.addEventListener('DOMContentLoaded', async () => {
-            getRoomCode();
-            bindEvents();
-            loadLocalState();
-            renderAll();
-            await initCloudSync();
         });
-    </script>
-
-    <!-- Modulo Firebase ES Module con autenticazione anonima e ascolto in tempo reale Firestore -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        const firebaseConfig = {
-            apiKey: "AIzaSyC6ZFAolvBCoc-ZD8SpclibVwapl3TLJ70",
-            authDomain: "bilancio-familiare-39bd4.firebaseapp.com",
-            projectId: "bilancio-familiare-39bd4",
-            storageBucket: "bilancio-familiare-39bd4.firebasestorage.app",
-            messagingSenderId: "320243941396",
-            appId: "1:320243941396:web:a1e162baf572bb1bd6a701",
-            measurementId: "G-GV32S3W16V"
-        };
-
-        window.__fsDoc = doc;
-        window.__fsGetDoc = getDoc;
-        window.__fsSetDoc = setDoc;
-        window.__fsOnSnapshot = onSnapshot;
-
-        window.__firebaseReadyPromise = (async () => {
-            try {
-                const app = initializeApp(firebaseConfig);
-                const auth = getAuth(app);
-                const db = getFirestore(app);
-                let user = null;
-                try {
-                    const cred = await signInAnonymously(auth);
-                    user = cred.user;
-                } catch (_) {
-                    // Se l'accesso anonimo non è abilitato, Firestore può comunque funzionare con regole aperte
-                }
-                return { app, auth, db, user };
-            } catch (_) {
-                return null;
-            }
-        })();
     </script>
 </body>
 </html>
