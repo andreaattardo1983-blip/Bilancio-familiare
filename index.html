@@ -680,6 +680,8 @@
 
         const STORAGE_PREFIX = 'casasmart_photo_v1_';
         const RTDB_PREF_KEY = 'casasmart_custom_rtdb_url';
+        const CLOUD_SYNC_API = 'https://kvdb.io';
+        const CLOUD_BUCKET_PREFIX = 'casasmart_room_v1_';
         const DEFAULT_RTDB_URL = 'https://bilancio-familiare-wine-default-rtdb.europe-west1.firebasedatabase.app';
         const FALLBACK_RTDB_URLS = [
             'https://bilancio-familiare-wine-default-rtdb.europe-west1.firebasedatabase.app',
@@ -893,11 +895,33 @@
             }
         }
 
+        function getRoomSyncKey(room) {
+            const safeRoom = String(room || 'andrea-mariella').replace(/[^a-z0-9_-]/gi, '_');
+            return `${CLOUD_BUCKET_PREFIX}${safeRoom}`;
+        }
+
         async function pushStateToCloud() {
             state.updatedAt = Date.now();
             saveLocalState();
             const room = getRoomCode();
             setCloudBadge('syncing', room);
+
+            let synced = false;
+
+            // 1. Tentativo su endpoint KV real-time condiviso per stanza
+            try {
+                const syncKey = getRoomSyncKey(room);
+                const res = await fetch(`${CLOUD_SYNC_API}/${encodeURIComponent(syncKey)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(state)
+                });
+                if (res.ok || res.status === 200 || res.status === 201) {
+                    synced = true;
+                }
+            } catch (_) {}
+
+            // 2. Tentativo anche su RTDB configurato/fallback
             for (const base of getCandidateRtdbUrls()) {
                 try {
                     const res = await fetch(`${base}/rooms/${encodeURIComponent(room)}.json`, {
@@ -905,53 +929,112 @@
                         headers: { 'Content-Type': 'application/json' },
                         body: JSON.stringify(state)
                     });
-                    if (!res.ok) continue;
-                    try { localStorage.setItem(RTDB_PREF_KEY, base); } catch (_) {}
-                    setCloudBadge('live', room);
-                    return;
+                    if (res.ok) {
+                        try { localStorage.setItem(RTDB_PREF_KEY, base); } catch (_) {}
+                        synced = true;
+                        break;
+                    }
                 } catch (_) {}
             }
-            setCloudBadge('local', room);
+
+            setCloudBadge(synced ? 'live' : 'local', room);
+            return synced;
         }
 
         async function pullStateFromCloud(silent = false) {
             const room = getRoomCode();
             if (!silent) setCloudBadge('syncing', room);
+
+            let remotePayload = null;
+            let reachedCloud = false;
+
+            // 1. Lettura da endpoint KV condiviso per stanza
+            try {
+                const syncKey = getRoomSyncKey(room);
+                const res = await fetch(`${CLOUD_SYNC_API}/${encodeURIComponent(syncKey)}?_=${Date.now()}`, {
+                    cache: 'no-store'
+                });
+                if (res.ok) {
+                    reachedCloud = true;
+                    const data = await res.json();
+                    if (data && typeof data === 'object' && Array.isArray(data.transactions)) {
+                        remotePayload = data;
+                    }
+                }
+            } catch (_) {}
+
+            // 2. Controllo anche su RTDB se più recente
             for (const base of getCandidateRtdbUrls()) {
                 try {
-                    const res = await fetch(`${base}/rooms/${encodeURIComponent(room)}.json?_=${Date.now()}`, { cache: 'no-store' });
+                    const res = await fetch(`${base}/rooms/${encodeURIComponent(room)}.json?_=${Date.now()}`, {
+                        cache: 'no-store'
+                    });
                     if (!res.ok) continue;
+                    reachedCloud = true;
                     const data = await res.json();
                     try { localStorage.setItem(RTDB_PREF_KEY, base); } catch (_) {}
                     if (data && typeof data === 'object' && Array.isArray(data.transactions)) {
-                        const prevCount = state.transactions.length;
-                        const mergedTx = mergeTransactionsLists(state.transactions, data.transactions);
-                        const remoteIsNewer = (Number(data.updatedAt) || 0) >= (Number(state.updatedAt) || 0);
-                        state = {
-                            initialBalance: remoteIsNewer && Number.isFinite(Number(data.initialBalance)) ? Number(data.initialBalance) : state.initialBalance,
-                            categories: ensureBomboleCategory(remoteIsNewer && Array.isArray(data.categories) && data.categories.length ? data.categories : state.categories),
-                            transactions: mergedTx,
-                            updatedAt: Math.max(Number(state.updatedAt) || 0, Number(data.updatedAt) || 0)
-                        };
-                        saveLocalState();
-                        renderAll();
-                        if (!silent && mergedTx.length > prevCount) {
-                            showToast(`Sincronizzate ${mergedTx.length} voci dal Cloud`);
+                        if (!remotePayload || (Number(data.updatedAt) || 0) > (Number(remotePayload.updatedAt) || 0)) {
+                            remotePayload = data;
                         }
-                    } else if (state.transactions.length > 0) {
-                        await pushStateToCloud();
                     }
-                    setCloudBadge('live', room);
-                    return;
+                    break;
                 } catch (_) {}
             }
-            setCloudBadge('local', room);
+
+            if (remotePayload) {
+                const prevSignature = JSON.stringify({
+                    b: state.initialBalance,
+                    c: state.categories.map(x => x.name),
+                    t: state.transactions.map(x => `${x.id}:${x.amount}:${x.date}:${x.category}:${x.type}:${x.note}`)
+                });
+
+                const mergedTx = mergeTransactionsLists(state.transactions, remotePayload.transactions);
+                const remoteIsNewer = (Number(remotePayload.updatedAt) || 0) >= (Number(state.updatedAt) || 0);
+
+                state = {
+                    initialBalance: remoteIsNewer && Number.isFinite(Number(remotePayload.initialBalance))
+                        ? Number(remotePayload.initialBalance)
+                        : state.initialBalance,
+                    categories: ensureBomboleCategory(
+                        remoteIsNewer && Array.isArray(remotePayload.categories) && remotePayload.categories.length
+                            ? remotePayload.categories
+                            : state.categories
+                    ),
+                    transactions: mergedTx,
+                    updatedAt: Math.max(Number(state.updatedAt) || 0, Number(remotePayload.updatedAt) || 0)
+                };
+
+                const nextSignature = JSON.stringify({
+                    b: state.initialBalance,
+                    c: state.categories.map(x => x.name),
+                    t: state.transactions.map(x => `${x.id}:${x.amount}:${x.date}:${x.category}:${x.type}:${x.note}`)
+                });
+
+                saveLocalState();
+                if (prevSignature !== nextSignature) {
+                    renderAll();
+                    if (!silent) {
+                        showToast(`Aggiornato in tempo reale (${mergedTx.length} voci)`);
+                    }
+                }
+                setCloudBadge('live', room);
+                return;
+            }
+
+            if (reachedCloud && state.transactions.length > 0) {
+                await pushStateToCloud();
+                setCloudBadge('live', room);
+                return;
+            }
+
+            setCloudBadge(reachedCloud ? 'live' : 'local', room);
         }
 
         function startCloudSyncLoop() {
             if (syncTimerId) clearInterval(syncTimerId);
             pullStateFromCloud(true);
-            syncTimerId = setInterval(() => pullStateFromCloud(true), 4500);
+            syncTimerId = setInterval(() => pullStateFromCloud(true), 2500);
         }
 
         function getThemeVars(theme, type) {
@@ -1637,7 +1720,7 @@
             document.addEventListener('visibilitychange', () => {
                 if (!document.hidden) pullStateFromCloud(true);
             });
-
+            window.addEventListener('focus', () => pullStateFromCloud(true));
             document.getElementById('nav-tab-card')?.addEventListener('click', () => switchPage('card'));
             document.getElementById('nav-tab-categories')?.addEventListener('click', () => switchPage('categories'));
 
